@@ -1,6 +1,6 @@
-<!-- dornfels-story: freigegeben -->
+<!-- dornfels-story: automatisch-generiert output-sha256=57ddfcfed27bcbd165871e664072c76ebd90099cec365d09c63960bfe67e32a7 -->
 
-# Zwischen Esse und Zorn
+## Zwischen Esse und Zorn
 
 *Grml.* Was soll ich schon groß erzählen? Ich bin in einer alteingesessenen Zwergenfamilie aufgewachsen. Meine Familie kam aus Gründen, über die niemand gerne sprach, nach Dornfels. Das war allerdings Jahre bevor ich aus dem Stein geformt wurde. Also fragt besser nicht danach!
 

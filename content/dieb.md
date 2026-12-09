@@ -1,6 +1,6 @@
-<!-- dornfels-story: freigegeben -->
+<!-- dornfels-story: automatisch-generiert output-sha256=1d4ec8040adec4c1756173a1b63c3b86017486c6df2030cbf6a47292e02c606f -->
 
-# Hinter dem Ladentisch
+## Hinter dem Ladentisch
 
 Ich wurde in das unbeschwerte Leben einer fahrenden Hobbit-Händlerfamilie hineingeboren. Als das Familienoberhaupt starb und mein Vater die Verantwortung übernahm, beschlossen meine Eltern, sich niederzulassen. Ihre Wahl fiel auf Dornfels. Die Dorfbewohner konnten sich glücklich schätzen – auch wenn ihnen das damals vermutlich gar nicht bewusst war. Aus dem Leben auf Reisen wurde ein Alltag in einem kleinen Laden, in dem Waren, Menschen und Geschichten zusammenkamen.
 
