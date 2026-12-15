@@ -1,0 +1,720 @@
+{
+  "schemaVersion": 2,
+  "profile": {
+    "id": "krieger",
+    "name": "Der Krieger",
+    "title": "Der Krieger",
+    "people": "Zwerg",
+    "profession": "Krieger"
+  },
+  "sourceData": {
+    "source": "02_Charaktere/08.01_Zwerg_Krieger.md",
+    "tables": [
+      {
+        "section": [
+          "A. Charakterprofil"
+        ],
+        "headers": [
+          "Feld",
+          "Wert"
+        ],
+        "rows": [
+          {
+            "Feld": "Rasse",
+            "Wert": "Zwerg"
+          },
+          {
+            "Feld": "Beruf",
+            "Wert": "Krieger"
+          },
+          {
+            "Feld": "Alter",
+            "Wert": "45 Jahre"
+          },
+          {
+            "Feld": "Religion",
+            "Wert": "Aulë"
+          }
+        ]
+      },
+      {
+        "section": [
+          "A. Charakterprofil",
+          "Körperdaten"
+        ],
+        "headers": [
+          "Merkmal",
+          "Minimum",
+          "Maximum"
+        ],
+        "rows": [
+          {
+            "Merkmal": "Größe",
+            "Minimum": "1,06 m",
+            "Maximum": "1,20 m"
+          },
+          {
+            "Merkmal": "Gewicht",
+            "Minimum": "32,46 kg",
+            "Maximum": "47,10 kg"
+          }
+        ]
+      },
+      {
+        "section": [
+          "B. Eigenschaften und Grundwerte"
+        ],
+        "headers": [
+          "Eigenschaft",
+          "Grundwert",
+          "Weitere Boni",
+          "Weitere Mali",
+          "Belastungsmalus",
+          "Behinderungsmalus"
+        ],
+        "rows": [
+          {
+            "Eigenschaft": "Stärke",
+            "Grundwert": "16",
+            "Weitere Boni": "0",
+            "Weitere Mali": "0",
+            "Belastungsmalus": "0",
+            "Behinderungsmalus": "0"
+          },
+          {
+            "Eigenschaft": "Ausdauer",
+            "Grundwert": "16",
+            "Weitere Boni": "0",
+            "Weitere Mali": "0",
+            "Belastungsmalus": "0",
+            "Behinderungsmalus": "0"
+          },
+          {
+            "Eigenschaft": "Geschick/ Gewandtheit",
+            "Grundwert": "14",
+            "Weitere Boni": "0",
+            "Weitere Mali": "0",
+            "Belastungsmalus": "0",
+            "Behinderungsmalus": "−1"
+          },
+          {
+            "Eigenschaft": "Intelligenz",
+            "Grundwert": "13",
+            "Weitere Boni": "0",
+            "Weitere Mali": "0",
+            "Belastungsmalus": "0",
+            "Behinderungsmalus": "0"
+          },
+          {
+            "Eigenschaft": "Intuition",
+            "Grundwert": "9",
+            "Weitere Boni": "0",
+            "Weitere Mali": "0",
+            "Belastungsmalus": "0",
+            "Behinderungsmalus": "0"
+          },
+          {
+            "Eigenschaft": "Erscheinung",
+            "Grundwert": "8",
+            "Weitere Boni": "0",
+            "Weitere Mali": "0",
+            "Belastungsmalus": "0",
+            "Behinderungsmalus": "0"
+          },
+          {
+            "Eigenschaft": "Größe",
+            "Grundwert": "9",
+            "Weitere Boni": "0",
+            "Weitere Mali": "0",
+            "Belastungsmalus": "0",
+            "Behinderungsmalus": "0"
+          },
+          {
+            "Eigenschaft": "Reaktion",
+            "Grundwert": "14",
+            "Weitere Boni": "0",
+            "Weitere Mali": "0",
+            "Belastungsmalus": "0",
+            "Behinderungsmalus": "0"
+          },
+          {
+            "Eigenschaft": "Initiative",
+            "Grundwert": "1W6 + 15",
+            "Weitere Boni": "0",
+            "Weitere Mali": "0",
+            "Belastungsmalus": "0",
+            "Behinderungsmalus": "0"
+          },
+          {
+            "Eigenschaft": "Ausweichen",
+            "Grundwert": "10",
+            "Weitere Boni": "0",
+            "Weitere Mali": "0",
+            "Belastungsmalus": "0",
+            "Behinderungsmalus": "0"
+          },
+          {
+            "Eigenschaft": "Bewegungsreichweite",
+            "Grundwert": "107,80 m/min",
+            "Weitere Boni": "0",
+            "Weitere Mali": "0",
+            "Belastungsmalus": "0",
+            "Behinderungsmalus": "0"
+          },
+          {
+            "Eigenschaft": "Tragkraft",
+            "Grundwert": "48",
+            "Weitere Boni": "0",
+            "Weitere Mali": "0",
+            "Belastungsmalus": "0",
+            "Behinderungsmalus": "0"
+          }
+        ]
+      },
+      {
+        "section": [
+          "B. Eigenschaften und Grundwerte",
+          "Lebenswerte"
+        ],
+        "headers": [
+          "Lebenswert",
+          "Wert"
+        ],
+        "rows": [
+          {
+            "Lebenswert": "Lebenspunkte",
+            "Wert": "33"
+          },
+          {
+            "Lebenswert": "Astralpunkte",
+            "Wert": "12"
+          }
+        ]
+      },
+      {
+        "section": [
+          "C. Fertigkeiten",
+          "Modifikatoren der Fertigkeitsgruppen"
+        ],
+        "headers": [
+          "Fertigkeitsgruppe",
+          "Gruppenbonus",
+          "Weitere Boni",
+          "Weitere Mali",
+          "Belastungsmalus",
+          "Behinderungsmalus"
+        ],
+        "rows": [
+          {
+            "Fertigkeitsgruppe": "Beweglichkeit",
+            "Gruppenbonus": "+5",
+            "Weitere Boni": "+3",
+            "Weitere Mali": "0",
+            "Belastungsmalus": "0",
+            "Behinderungsmalus": "−10"
+          },
+          {
+            "Fertigkeitsgruppe": "Wissen",
+            "Gruppenbonus": "+1",
+            "Weitere Boni": "0",
+            "Weitere Mali": "0",
+            "Belastungsmalus": "0",
+            "Behinderungsmalus": "0"
+          },
+          {
+            "Fertigkeitsgruppe": "Beeinflussung",
+            "Gruppenbonus": "+1",
+            "Weitere Boni": "0",
+            "Weitere Mali": "0",
+            "Belastungsmalus": "0",
+            "Behinderungsmalus": "0"
+          },
+          {
+            "Fertigkeitsgruppe": "Wahrnehmung",
+            "Gruppenbonus": "+2",
+            "Weitere Boni": "+10 in Höhlen/Stollen (Orientierung)",
+            "Weitere Mali": "0",
+            "Belastungsmalus": "0",
+            "Behinderungsmalus": "0"
+          }
+        ]
+      },
+      {
+        "section": [
+          "C. Fertigkeiten",
+          "Fertigkeiten"
+        ],
+        "headers": [
+          "Fertigkeitsgruppe",
+          "Fertigkeit",
+          "Grundwert",
+          "Berufs-/Rassenbonus",
+          "Individuelle Steigerungen"
+        ],
+        "rows": [
+          {
+            "Fertigkeitsgruppe": "Beweglichkeit",
+            "Fertigkeit": "Boot",
+            "Grundwert": "5",
+            "Berufs-/Rassenbonus": "+3",
+            "Individuelle Steigerungen": "0"
+          },
+          {
+            "Fertigkeitsgruppe": "Beweglichkeit",
+            "Fertigkeit": "Klettern",
+            "Grundwert": "50",
+            "Berufs-/Rassenbonus": "+3",
+            "Individuelle Steigerungen": "0"
+          },
+          {
+            "Fertigkeitsgruppe": "Beweglichkeit",
+            "Fertigkeit": "Springen",
+            "Grundwert": "25",
+            "Berufs-/Rassenbonus": "+3",
+            "Individuelle Steigerungen": "0"
+          },
+          {
+            "Fertigkeitsgruppe": "Beweglichkeit",
+            "Fertigkeit": "Reiten",
+            "Grundwert": "10",
+            "Berufs-/Rassenbonus": "+3",
+            "Individuelle Steigerungen": "0"
+          },
+          {
+            "Fertigkeitsgruppe": "Beweglichkeit",
+            "Fertigkeit": "Schwimmen",
+            "Grundwert": "1",
+            "Berufs-/Rassenbonus": "+3",
+            "Individuelle Steigerungen": "0"
+          },
+          {
+            "Fertigkeitsgruppe": "Beweglichkeit",
+            "Fertigkeit": "Werfen",
+            "Grundwert": "25",
+            "Berufs-/Rassenbonus": "+3",
+            "Individuelle Steigerungen": "0"
+          },
+          {
+            "Fertigkeitsgruppe": "Beweglichkeit",
+            "Fertigkeit": "Verstecken",
+            "Grundwert": "25",
+            "Berufs-/Rassenbonus": "+3",
+            "Individuelle Steigerungen": "0"
+          },
+          {
+            "Fertigkeitsgruppe": "Beweglichkeit",
+            "Fertigkeit": "Schleichen",
+            "Grundwert": "20",
+            "Berufs-/Rassenbonus": "+3",
+            "Individuelle Steigerungen": "0"
+          },
+          {
+            "Fertigkeitsgruppe": "Wissen",
+            "Fertigkeit": "Pflanzen",
+            "Grundwert": "20",
+            "Berufs-/Rassenbonus": "0",
+            "Individuelle Steigerungen": "0"
+          },
+          {
+            "Fertigkeitsgruppe": "Wissen",
+            "Fertigkeit": "Tier",
+            "Grundwert": "20",
+            "Berufs-/Rassenbonus": "0",
+            "Individuelle Steigerungen": "0"
+          },
+          {
+            "Fertigkeitsgruppe": "Wissen",
+            "Fertigkeit": "Menschen",
+            "Grundwert": "20",
+            "Berufs-/Rassenbonus": "0",
+            "Individuelle Steigerungen": "0"
+          },
+          {
+            "Fertigkeitsgruppe": "Wissen",
+            "Fertigkeit": "Welt",
+            "Grundwert": "30",
+            "Berufs-/Rassenbonus": "0",
+            "Individuelle Steigerungen": "0"
+          },
+          {
+            "Fertigkeitsgruppe": "Wissen",
+            "Fertigkeit": "Handwerk",
+            "Grundwert": "40",
+            "Berufs-/Rassenbonus": "0",
+            "Individuelle Steigerungen": "0"
+          },
+          {
+            "Fertigkeitsgruppe": "Wissen",
+            "Fertigkeit": "Erste Hilfe",
+            "Grundwert": "20",
+            "Berufs-/Rassenbonus": "0",
+            "Individuelle Steigerungen": "0"
+          },
+          {
+            "Fertigkeitsgruppe": "Beeinflussung",
+            "Fertigkeit": "Stehlen",
+            "Grundwert": "5",
+            "Berufs-/Rassenbonus": "0",
+            "Individuelle Steigerungen": "0"
+          },
+          {
+            "Fertigkeitsgruppe": "Beeinflussung",
+            "Fertigkeit": "Spielen",
+            "Grundwert": "10",
+            "Berufs-/Rassenbonus": "0",
+            "Individuelle Steigerungen": "0"
+          },
+          {
+            "Fertigkeitsgruppe": "Beeinflussung",
+            "Fertigkeit": "Überreden",
+            "Grundwert": "10",
+            "Berufs-/Rassenbonus": "0",
+            "Individuelle Steigerungen": "0"
+          },
+          {
+            "Fertigkeitsgruppe": "Beeinflussung",
+            "Fertigkeit": "Lügen",
+            "Grundwert": "15",
+            "Berufs-/Rassenbonus": "0",
+            "Individuelle Steigerungen": "0"
+          },
+          {
+            "Fertigkeitsgruppe": "Beeinflussung",
+            "Fertigkeit": "Lehren",
+            "Grundwert": "15",
+            "Berufs-/Rassenbonus": "0",
+            "Individuelle Steigerungen": "0"
+          },
+          {
+            "Fertigkeitsgruppe": "Beeinflussung",
+            "Fertigkeit": "Schätzen",
+            "Grundwert": "30",
+            "Berufs-/Rassenbonus": "0",
+            "Individuelle Steigerungen": "0"
+          },
+          {
+            "Fertigkeitsgruppe": "Wahrnehmung",
+            "Fertigkeit": "Hören",
+            "Grundwert": "25",
+            "Berufs-/Rassenbonus": "0",
+            "Individuelle Steigerungen": "0"
+          },
+          {
+            "Fertigkeitsgruppe": "Wahrnehmung",
+            "Fertigkeit": "Riechen",
+            "Grundwert": "25",
+            "Berufs-/Rassenbonus": "0",
+            "Individuelle Steigerungen": "0"
+          },
+          {
+            "Fertigkeitsgruppe": "Wahrnehmung",
+            "Fertigkeit": "Spähen",
+            "Grundwert": "25",
+            "Berufs-/Rassenbonus": "0",
+            "Individuelle Steigerungen": "0"
+          },
+          {
+            "Fertigkeitsgruppe": "Wahrnehmung",
+            "Fertigkeit": "Geschmack",
+            "Grundwert": "25",
+            "Berufs-/Rassenbonus": "0",
+            "Individuelle Steigerungen": "0"
+          },
+          {
+            "Fertigkeitsgruppe": "Wahrnehmung",
+            "Fertigkeit": "Spurenlesen",
+            "Grundwert": "25",
+            "Berufs-/Rassenbonus": "0",
+            "Individuelle Steigerungen": "0"
+          },
+          {
+            "Fertigkeitsgruppe": "Wahrnehmung",
+            "Fertigkeit": "Orientierung",
+            "Grundwert": "25",
+            "Berufs-/Rassenbonus": "+10 in Höhlen/Stollen",
+            "Individuelle Steigerungen": "0"
+          }
+        ]
+      },
+      {
+        "section": [
+          "C. Fertigkeiten",
+          "Handwerksspezialisierungen"
+        ],
+        "headers": [
+          "Spezialisierung",
+          "Handwerksgrundwert",
+          "Spezialisierungsbonus",
+          "Endwert"
+        ],
+        "rows": [
+          {
+            "Spezialisierung": "Nicht vorhanden",
+            "Handwerksgrundwert": "Nicht vorhanden",
+            "Spezialisierungsbonus": "Nicht vorhanden",
+            "Endwert": "Nicht vorhanden"
+          }
+        ]
+      },
+      {
+        "section": [
+          "D. Sprachen"
+        ],
+        "headers": [
+          "Sprache",
+          "Wert"
+        ],
+        "rows": [
+          {
+            "Sprache": "Khuzdul",
+            "Wert": "5"
+          },
+          {
+            "Sprache": "Westron",
+            "Wert": "4"
+          },
+          {
+            "Sprache": "Quenya",
+            "Wert": "3"
+          }
+        ]
+      },
+      {
+        "section": [
+          "E. Kampf und Ausrüstung",
+          "Waffen"
+        ],
+        "headers": [
+          "Waffe",
+          "Angriff",
+          "Angriff (belastet)",
+          "Parade",
+          "Parade (belastet)",
+          "Schaden",
+          "Bruchfaktor",
+          "Belastung",
+          "Besonderheiten"
+        ],
+        "rows": [
+          {
+            "Waffe": "Zwergenzweihänder",
+            "Angriff": "51 %",
+            "Angriff (belastet)": "51 %",
+            "Parade": "21 %",
+            "Parade (belastet)": "21 %",
+            "Schaden": "2W + 8",
+            "Bruchfaktor": "0",
+            "Belastung": "3",
+            "Besonderheiten": "Spezialwaffe; zusätzlicher nichtmagischer A-Slash"
+          },
+          {
+            "Waffe": "Faustkampf",
+            "Angriff": "58 %",
+            "Angriff (belastet)": "57 %",
+            "Parade": "8 %",
+            "Parade (belastet)": "7 %",
+            "Schaden": "1W6",
+            "Bruchfaktor": "Nicht vorhanden",
+            "Belastung": "0",
+            "Besonderheiten": "Stärke +1 S; Beruf +1 S; Umwerfend + Mördertraining"
+          }
+        ]
+      },
+      {
+        "section": [
+          "E. Kampf und Ausrüstung",
+          "Rüstungen"
+        ],
+        "headers": [
+          "Rüstungsteil",
+          "Rüstungsschutz",
+          "Belastung",
+          "Behinderung",
+          "Besonderheiten"
+        ],
+        "rows": [
+          {
+            "Rüstungsteil": "Kettenhemd, kurz",
+            "Rüstungsschutz": "4",
+            "Belastung": "4",
+            "Behinderung": "Beweglichkeit −10; Gewandtheit −1",
+            "Besonderheiten": "Schnelles Sprinten nicht möglich; Ausdauerproben gemäß Kettenrüstungsregel erschwert (Au-Probe/Runde × ½)"
+          },
+          {
+            "Rüstungsteil": "Einfache Grundkleidung (Schuhe, Hose, Hemd)",
+            "Rüstungsschutz": "1",
+            "Belastung": "0",
+            "Behinderung": "Keine",
+            "Besonderheiten": "Rüstungswert unabhängig vom Tragestatus"
+          }
+        ]
+      },
+      {
+        "section": [
+          "E. Kampf und Ausrüstung",
+          "Sonstige Ausrüstung"
+        ],
+        "headers": [
+          "Gegenstand",
+          "Anzahl",
+          "Belastung je Stück",
+          "Gesamtbelastung"
+        ],
+        "rows": [
+          {
+            "Gegenstand": "Götterstatue",
+            "Anzahl": "1",
+            "Belastung je Stück": "0,50",
+            "Gesamtbelastung": "0,50"
+          },
+          {
+            "Gegenstand": "Fackeln",
+            "Anzahl": "4",
+            "Belastung je Stück": "0,10",
+            "Gesamtbelastung": "0,40"
+          },
+          {
+            "Gegenstand": "Hanfseil (15 m)",
+            "Anzahl": "15 m",
+            "Belastung je Stück": "0,10 je Schritt",
+            "Gesamtbelastung": "1,50"
+          },
+          {
+            "Gegenstand": "Reiseproviant",
+            "Anzahl": "7 Tagesrationen",
+            "Belastung je Stück": "1,00",
+            "Gesamtbelastung": "7,00"
+          },
+          {
+            "Gegenstand": "Wasserschlauch, leer",
+            "Anzahl": "1",
+            "Belastung je Stück": "0,10",
+            "Gesamtbelastung": "0,10"
+          },
+          {
+            "Gegenstand": "Wasser",
+            "Anzahl": "2 Tagesrationen",
+            "Belastung je Stück": "0,50",
+            "Gesamtbelastung": "1,00"
+          },
+          {
+            "Gegenstand": "Leder-Rucksack",
+            "Anzahl": "1",
+            "Belastung je Stück": "1,00",
+            "Gesamtbelastung": "1,00"
+          }
+        ]
+      },
+      {
+        "section": [
+          "E. Kampf und Ausrüstung",
+          "Vermögen"
+        ],
+        "headers": [
+          "Geldart",
+          "Anzahl",
+          "Belastung"
+        ],
+        "rows": [
+          {
+            "Geldart": "Goldmünzen",
+            "Anzahl": "8",
+            "Belastung": "0,16"
+          },
+          {
+            "Geldart": "Silbermünzen",
+            "Anzahl": "0",
+            "Belastung": "0"
+          },
+          {
+            "Geldart": "Kupfermünzen",
+            "Anzahl": "0",
+            "Belastung": "0"
+          },
+          {
+            "Geldart": "Bronzemünzen",
+            "Anzahl": "0",
+            "Belastung": "0"
+          }
+        ]
+      },
+      {
+        "section": [
+          "F. Magie",
+          "Magische Fertigkeiten"
+        ],
+        "headers": [
+          "Fertigkeit",
+          "Wert"
+        ],
+        "rows": [
+          {
+            "Fertigkeit": "Zaubern",
+            "Wert": "35 %"
+          },
+          {
+            "Fertigkeit": "Gegenzauber",
+            "Wert": "Nicht vorhanden"
+          }
+        ]
+      },
+      {
+        "section": [
+          "F. Magie",
+          "Erlernte Spruchlisten"
+        ],
+        "headers": [
+          "Spruchliste"
+        ],
+        "rows": [
+          {
+            "Spruchliste": "Kampfwissen (offene Liste)"
+          }
+        ]
+      },
+      {
+        "section": [
+          "F. Magie",
+          "Erlernte Zauber"
+        ],
+        "headers": [
+          "Spruchliste",
+          "Spruchstufe",
+          "Zauber"
+        ],
+        "rows": [
+          {
+            "Spruchliste": "Kampfwissen",
+            "Spruchstufe": "1",
+            "Zauber": "Ausweichen"
+          },
+          {
+            "Spruchliste": "Kampfwissen",
+            "Spruchstufe": "2",
+            "Zauber": "Angriff"
+          },
+          {
+            "Spruchliste": "Kampfwissen",
+            "Spruchstufe": "3",
+            "Zauber": "Bewegung"
+          },
+          {
+            "Spruchliste": "Kampfwissen",
+            "Spruchstufe": "4",
+            "Zauber": "Wahrnehmung"
+          },
+          {
+            "Spruchliste": "Kampfwissen",
+            "Spruchstufe": "5",
+            "Zauber": "Hast"
+          },
+          {
+            "Spruchliste": "Kampfwissen",
+            "Spruchstufe": "6",
+            "Zauber": "Ausweichen (verbesserte Version)"
+          }
+        ]
+      }
+    ]
+  }
+}

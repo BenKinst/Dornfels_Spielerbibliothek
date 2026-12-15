@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 2,
+  "profile": {
+    "id": "schema-test",
+    "name": "Testprofil",
+    "title": "Testprofil"
+  },
+  "sourceData": {
+    "source": "tests/fixtures/character-profile-v2-source.md",
+    "tables": [
+      {
+        "section": [
+          "A. Charakterprofil"
+        ],
+        "headers": [
+          "Feld",
+          "Wert"
+        ],
+        "rows": [
+          {
+            "Feld": "Leere Zelle",
+            "Wert": ""
+          },
+          {
+            "Feld": "Nullwert",
+            "Wert": "0"
+          },
+          {
+            "Feld": "Textwert",
+            "Wert": "Nicht vorhanden"
+          }
+        ]
+      },
+      {
+        "section": [
+          "C. Fertigkeiten",
+          "Fertigkeiten"
+        ],
+        "headers": [
+          "Fertigkeitsgruppe",
+          "Fertigkeit",
+          "Grundwert",
+          "Berufs-/Rassenbonus",
+          "Individuelle Steigerungen"
+        ],
+        "rows": [
+          {
+            "Fertigkeitsgruppe": "Wissen",
+            "Fertigkeit": "Beispiel",
+            "Grundwert": "12",
+            "Berufs-/Rassenbonus": "0",
+            "Individuelle Steigerungen": ""
+          }
+        ]
+      }
+    ]
+  }
+}
