@@ -55,5 +55,42 @@ class ProductionCharacterPageTests(unittest.TestCase):
         self.assertIn("target.append(rawDataContent(d.sourceData))", renderer)
 
 
+    def test_v2_renderer_uses_json_test_page_hierarchy_for_complete_raw_data(self):
+        renderer = (ROOT / "assets" / "character-profile-renderer.js").read_text(encoding="utf-8")
+        for code, title in (
+            ("A", "Eigenschaften"),
+            ("B", "Eigenschaften"),
+            ("C", "Fertigkeiten"),
+            ("D", "Sprachen"),
+            ("E", "Ausrüstung"),
+            ("F", "Magie"),
+        ):
+            with self.subTest(section=code):
+                self.assertIn(f'{code}: "{title}"', renderer)
+
+        self.assertIn('el("div", "nested-accordion skill-tabs")', renderer)
+        self.assertIn("subAccordion(", renderer)
+        self.assertIn("sourceData.tables.forEach(sourceTable => {", renderer)
+        self.assertIn("groups.get(title).push(sourceTable)", renderer)
+        self.assertIn("rawTableCard(sourceTable, heading)", renderer)
+        self.assertIn("in Quellreihenfolge", renderer)
+
+        for slug in SLUGS:
+            profile_path = ROOT / "content" / "character-data-v2" / f"{slug}.json"
+            profile = json.loads(profile_path.read_text(encoding="utf-8"))
+            tables = profile["sourceData"]["tables"]
+            self.assertEqual(15, len(tables), slug)
+            self.assertTrue(all(isinstance(row, dict) for table in tables for row in table["rows"]), slug)
+            self.assertTrue(
+                all(
+                    isinstance(value, str)
+                    for table in tables
+                    for row in table["rows"]
+                    for value in row.values()
+                ),
+                slug,
+            )
+
+
 if __name__ == "__main__":
     unittest.main()
