@@ -5,6 +5,7 @@
   "additionalProperties": false,
   "required": [
     "schemaVersion",
+    "publicationMarker",
     "profile",
     "sourceData"
   ],
@@ -17,6 +18,13 @@
     },
     "sourceData": {
       "$ref": "#/$defs/sourceData"
+    },
+    "publicationMarker": {
+      "type": "string",
+      "enum": [
+        "dornfels-profile: nicht-freigegeben",
+        "dornfels-profile: freigegeben"
+      ]
     }
   },
   "$defs": {
