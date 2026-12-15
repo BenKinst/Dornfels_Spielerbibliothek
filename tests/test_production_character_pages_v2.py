@@ -32,7 +32,7 @@ class ProductionCharacterPageTests(unittest.TestCase):
                 story = story_path.read_text(encoding="utf-8")
 
                 self.assertEqual(2, profile.get("schemaVersion"))
-                self.assertEqual("dornfels-profile: nicht-freigegeben", profile.get("publicationMarker"))
+                self.assertEqual("dornfels-profile: freigegeben", profile.get("publicationMarker"))
                 self.assertEqual(slug, profile.get("profile", {}).get("id"))
                 self.assertEqual(15, len(profile.get("sourceData", {}).get("tables", [])))
                 self.assertIn(f'href="charaktere/{slug}.html"', index)
@@ -62,7 +62,7 @@ class ProductionCharacterPageTests(unittest.TestCase):
         self.assertIn("d.profile.id !== page.dataset.characterId", renderer)
         self.assertIn("STORY_RELEASE_PATTERN.test(storyText)", renderer)
 
-    def test_all_profiles_are_explicitly_locked_until_separate_approval(self):
+    def test_all_profiles_are_marked_released_after_complete_sync(self):
         schema = json.loads((ROOT / "schemas" / "character-profile-v2.schema.json").read_text(encoding="utf-8"))
         self.assertIn("publicationMarker", schema["required"])
         self.assertEqual(
@@ -72,7 +72,7 @@ class ProductionCharacterPageTests(unittest.TestCase):
         for slug in SLUGS:
             profile = json.loads((ROOT / "content" / "character-data-v2" / f"{slug}.json").read_text(encoding="utf-8"))
             with self.subTest(character=slug):
-                self.assertEqual("dornfels-profile: nicht-freigegeben", profile["publicationMarker"])
+                self.assertEqual("dornfels-profile: freigegeben", profile["publicationMarker"])
 
     def test_v2_renderer_groups_original_sections_without_showing_private_source_path(self):
         renderer = (ROOT / "assets" / "character-profile-renderer.js").read_text(encoding="utf-8")
