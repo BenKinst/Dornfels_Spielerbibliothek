@@ -1,3 +1,5 @@
+<!-- dornfels-story: freigegeben -->
+
 <!-- dornfels-story: automatisch-generiert output-sha256=9e88e913a7d48c691f648ed44be6275309f2a283d59dfa424a1128996fa507ff -->
 
 ## Ein Handel im Schatten

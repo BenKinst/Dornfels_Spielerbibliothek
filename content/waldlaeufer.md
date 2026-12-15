@@ -1,3 +1,5 @@
+<!-- dornfels-story: freigegeben -->
+
 <!-- dornfels-story: automatisch-generiert output-sha256=8c210e63782e794cf5a2a2b2909a800f163d9e631c2d4f597910d965491fb1b0 -->
 
 ## Wo der Wald schweigt
