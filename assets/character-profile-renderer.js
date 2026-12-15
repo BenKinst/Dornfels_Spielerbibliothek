@@ -295,10 +295,10 @@
     const wealth=valueGroup("Vermögen",e.wealth,"sheet-grid sheet-grid-4"); if(wealth) root.append(wealth);
     return root;
   }
-  function rawTableCard(sourceTable) {
+  function rawTableCard(sourceTable, title) {
     const card = el("div", "sheet-card");
-    const subsection = sourceTable.section.slice(1).join(" / ");
-    if (subsection) card.append(el("h3", "", subsection));
+    const cardTitle = title === undefined ? sourceTable.section.slice(1).join(" / ") : title;
+    if (cardTitle) card.append(el("h3", "", cardTitle));
     const wrap = el("div", "table-scroll");
     const table = el("table", "sheet-table");
     const head = document.createElement("thead");
@@ -327,17 +327,50 @@
   }
   function rawDataContent(sourceData) {
     const content = el("div", "profile-section-content");
-    const sections = new Map();
+    // Die Rohdatentabellen bleiben unverändert und in Quellreihenfolge.
+    // Nur ihre sichtbare Gruppierung folgt der Hierarchie der JSON-Testseite.
+    const mainTitles = {
+      A: "Eigenschaften",
+      B: "Eigenschaften",
+      C: "Fertigkeiten",
+      D: "Sprachen",
+      E: "Ausrüstung",
+      F: "Magie"
+    };
+    const groups = new Map();
     sourceData.tables.forEach(sourceTable => {
-      const title = sourceTable.section[0];
-      if (!sections.has(title)) sections.set(title, []);
-      sections.get(title).push(sourceTable);
+      const code = sourceTable.section[0].trim().charAt(0);
+      const title = mainTitles[code];
+      if (!title) throw Error("Nicht zugeordneter Quellabschnitt: " + sourceTable.section[0]);
+      if (!groups.has(title)) groups.set(title, []);
+      groups.get(title).push(sourceTable);
     });
-    let index = 0;
-    sections.forEach((tables, title) => {
+    const sectionHeading = sourceTable => sourceTable.section.length > 1
+      ? sourceTable.section.slice(1).join(" / ")
+      : sourceTable.section[0].replace(/^[A-F]\.\s*/, "");
+    let sectionIndex = 0;
+    groups.forEach((tables, title) => {
       const sectionContent = el("div", "profile-section-content");
-      tables.forEach(sourceTable => sectionContent.append(rawTableCard(sourceTable)));
-      const section = accordion(title, sectionContent, "profile-raw-section-" + index++);
+      if (title === "Fertigkeiten") {
+        const nested = el("div", "nested-accordion skill-tabs");
+        tables.forEach((sourceTable, index) => {
+          const groupContent = el("div", "profile-skill-group");
+          groupContent.append(rawTableCard(sourceTable, ""));
+          const subsection = subAccordion(
+            sectionHeading(sourceTable),
+            groupContent,
+            "profile-raw-skill-" + index
+          );
+          if (subsection) nested.append(subsection);
+        });
+        sectionContent.append(nested);
+      } else {
+        tables.forEach(sourceTable => {
+          const heading = title === "Sprachen" ? "" : sectionHeading(sourceTable);
+          sectionContent.append(rawTableCard(sourceTable, heading));
+        });
+      }
+      const section = accordion(title, sectionContent, "profile-raw-section-" + sectionIndex++);
       if (section) content.append(section);
     });
     return content;
