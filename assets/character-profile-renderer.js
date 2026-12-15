@@ -3,6 +3,8 @@
   "use strict";
   const page = document.querySelector("[data-profile-src]");
   if (!page || !page.querySelector("[data-profile-content]")) return;
+  const PROFILE_RELEASE_MARKER = "dornfels-profile: freigegeben";
+  const STORY_RELEASE_PATTERN = /^\uFEFF?\s*<!--\s*dornfels-story:\s*freigegeben\s*-->\s*([\s\S]*\S)\s*$/i;
   const el = (tag, cls, value) => {
     const n = document.createElement(tag);
     if (cls) n.className = cls;
@@ -15,6 +17,9 @@
     if (typeof d.profile.name !== "string" || !d.profile.name.trim()) throw Error("Profilname fehlt.");
     if (d.schemaVersion === 1) return d;
     if (d.schemaVersion !== 2) throw Error("Nicht unterstützte schemaVersion.");
+    if (!["dornfels-profile: nicht-freigegeben", PROFILE_RELEASE_MARKER].includes(d.publicationMarker)) {
+      throw Error("Der Charakterdaten-Freigabemarker fehlt oder ist ungültig.");
+    }
     const sourceData = d.sourceData;
     if (!sourceData || typeof sourceData.source !== "string" || !sourceData.source.trim() || !Array.isArray(sourceData.tables) || !sourceData.tables.length) {
       throw Error("Vollständige Quelldaten fehlen oder sind ungültig.");
@@ -378,7 +383,14 @@
   async function run() {
     const r=await fetch(page.dataset.profileSrc,{cache:"no-store"});
     if(!r.ok) throw Error("JSON-Profildaten konnten nicht geladen werden.");
-    const d=validate(await r.json()); window.__profileData = d; header(d.profile);
+    const d=validate(await r.json());
+    if (page.dataset.releaseGate === "required" && d.publicationMarker !== PROFILE_RELEASE_MARKER) {
+      throw Error("Charakterdaten sind noch nicht ausdrücklich freigegeben.");
+    }
+    if (page.dataset.releaseGate === "required" && d.profile.id !== page.dataset.characterId) {
+      throw Error("Die geladenen Charakterdaten gehören nicht zu dieser Charakterseite.");
+    }
+    window.__profileData = d; header(d.profile);
     let spellLexicon = new Map();
     if (d.schemaVersion === 1 && page.dataset.spellLexiconSrc) {
       const lexiconResponse = await fetch(page.dataset.spellLexiconSrc,{cache:"no-store"});
@@ -391,7 +403,11 @@
     if(page.dataset.backgroundSrc) {
       const sr=await fetch(page.dataset.backgroundSrc,{cache:"no-store"});
       if(!sr.ok) throw Error("Hintergrund-Markdown konnte nicht geladen werden.");
-      const story=el("div","profile-section-content"); markdown(await sr.text(),story);
+      const storyText = await sr.text();
+      if (page.dataset.releaseGate === "required" && !STORY_RELEASE_PATTERN.test(storyText)) {
+        throw Error("Die Hintergrundgeschichte ist noch nicht ausdrücklich freigegeben.");
+      }
+      const story=el("div","profile-section-content"); markdown(storyText,story);
       const a=accordion("Hintergrundgeschichte",story,"profile-background",true); if(a) target.append(a);
     }
     if (d.schemaVersion === 2) {

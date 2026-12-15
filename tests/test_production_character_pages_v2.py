@@ -32,11 +32,14 @@ class ProductionCharacterPageTests(unittest.TestCase):
                 story = story_path.read_text(encoding="utf-8")
 
                 self.assertEqual(2, profile.get("schemaVersion"))
+                self.assertEqual("dornfels-profile: nicht-freigegeben", profile.get("publicationMarker"))
                 self.assertEqual(slug, profile.get("profile", {}).get("id"))
                 self.assertEqual(15, len(profile.get("sourceData", {}).get("tables", [])))
                 self.assertIn(f'href="charaktere/{slug}.html"', index)
                 self.assertIn(f'data-profile-src="../content/character-data-v2/{slug}.json"', page)
                 self.assertIn(f'data-background-src="../content/{slug}.md"', page)
+                self.assertIn('data-release-gate="required"', page)
+                self.assertIn(f'data-character-id="{slug}"', page)
                 self.assertIn('class="character-page-standard"', page)
                 self.assertIn('data-profile-title', page)
                 self.assertIn('data-profile-subtitle', page)
@@ -46,6 +49,30 @@ class ProductionCharacterPageTests(unittest.TestCase):
                 self.assertIn('dornfels-story: automatisch-generiert output-sha256=', story)
                 self.assertNotIn('Der freigegebene Hintergrundtext wird hier ergänzt', page)
                 self.assertNotIn('Diese Seite ist ein Gestaltungsgerüst', page)
+
+    def test_homepage_and_renderer_require_both_independent_release_markers(self):
+        index = (ROOT / "index.html").read_text(encoding="utf-8")
+        renderer = (ROOT / "assets" / "character-profile-renderer.js").read_text(encoding="utf-8")
+        self.assertIn("dornfels-profile: freigegeben", index)
+        self.assertIn("dornfels-story:", index)
+        self.assertIn("storyReleased && profileReleased", index)
+        self.assertIn("content/character-data-v2/", index)
+        self.assertIn('page.dataset.releaseGate === "required"', renderer)
+        self.assertIn("PROFILE_RELEASE_MARKER", renderer)
+        self.assertIn("d.profile.id !== page.dataset.characterId", renderer)
+        self.assertIn("STORY_RELEASE_PATTERN.test(storyText)", renderer)
+
+    def test_all_profiles_are_explicitly_locked_until_separate_approval(self):
+        schema = json.loads((ROOT / "schemas" / "character-profile-v2.schema.json").read_text(encoding="utf-8"))
+        self.assertIn("publicationMarker", schema["required"])
+        self.assertEqual(
+            ["dornfels-profile: nicht-freigegeben", "dornfels-profile: freigegeben"],
+            schema["properties"]["publicationMarker"]["enum"],
+        )
+        for slug in SLUGS:
+            profile = json.loads((ROOT / "content" / "character-data-v2" / f"{slug}.json").read_text(encoding="utf-8"))
+            with self.subTest(character=slug):
+                self.assertEqual("dornfels-profile: nicht-freigegeben", profile["publicationMarker"])
 
     def test_v2_renderer_groups_original_sections_without_showing_private_source_path(self):
         renderer = (ROOT / "assets" / "character-profile-renderer.js").read_text(encoding="utf-8")

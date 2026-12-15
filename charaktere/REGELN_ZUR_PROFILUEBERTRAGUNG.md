@@ -54,3 +54,13 @@ Vor Veröffentlichung wird jedes Profil gegen den verbindlichen Charakterseitens
 6. Tabellen, Wertfelder, Tooltips und Akkordeons sind auf Desktop und Mobilgeräten bedienbar.
 7. Die Hintergrundgeschichte entspricht der freigegebenen Quelldatei.
 8. Die Seite enthält keine unbeabsichtigten Testhinweise oder Verweise auf isolierte Testdateien.
+## 7. Getrennte Freigabe von Hintergrundgeschichte und Charakterdaten
+
+Die Veröffentlichung einer Charakterseite setzt zwei voneinander unabhängige Freigaben voraus:
+
+- Die öffentliche Hintergrund-Markdown-Datei beginnt mit `<!-- dornfels-story: freigegeben -->`. Dieser Marker wird vom privaten HGG-Exporter ausschließlich für ausdrücklich veröffentlichte und hashgeprüfte Spielerfassungen ergänzt.
+- Das zugehörige JSON-Profil enthält auf oberster Ebene `publicationMarker`. Der Wert `dornfels-profile: nicht-freigegeben` hält die strukturierten Daten gesperrt; nur `dornfels-profile: freigegeben` erteilt die separate Profilfreigabe.
+- Startseite und Produktionsseiten-Renderer prüfen beide Marker sowie die Zuordnung der Profil-ID. Fehlt eine Freigabe oder kann sie nicht geprüft werden, bleibt die Charakterseite gesperrt.
+- Eine HGG-Freigabe ändert niemals den JSON-Marker. Die Profilfreigabe erfordert eine eigene ausdrückliche Entscheidung.
+
+Die Marker sind eine Anzeige- und Veröffentlichungslogik innerhalb der öffentlichen Spielerbibliothek, kein technischer Zugriffsschutz für öffentlich abrufbare Dateien.
