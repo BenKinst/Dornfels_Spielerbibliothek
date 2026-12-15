@@ -46,11 +46,13 @@ jobs:
 
           page = Path("charaktere/zauberer-json-test.html")
           profile = Path("content/zauberer.json")
+          raw_page = Path("charaktere/zauberer-rohdaten-test.html")
+          raw_profile = Path("content/character-data-v2/zauberer.json")
           background = Path("content/zauberer.md")
           color_script = Path("assets/eigenschaftsfarben.js")
           spell_lexicon = Path("content/zauberlexikon.json")
 
-          for path in (page, profile, background, color_script, spell_lexicon):
+          for path in (page, profile, raw_page, raw_profile, background, color_script, spell_lexicon):
               if not path.is_file():
                   raise SystemExit(f"Datei fehlt: {path}")
 
@@ -67,6 +69,23 @@ jobs:
           data = json.loads(profile.read_text(encoding="utf-8"))
           if data.get("schemaVersion") != 1 or data.get("profile", {}).get("name") != "Der Zauberer":
               raise SystemExit("Die JSON-Profilquelle hat nicht die erwartete Grundstruktur für den Zauberer.")
+
+          raw_html = raw_page.read_text(encoding="utf-8")
+          if 'data-profile-src="../content/character-data-v2/zauberer.json"' not in raw_html:
+              raise SystemExit("Die Rohdaten-Testseite verweist nicht auf das Profil v2.")
+          if 'data-background-src="../content/zauberer.md"' not in raw_html:
+              raise SystemExit("Die Rohdaten-Testseite verweist nicht auf die zugehörige Hintergrundgeschichte.")
+          raw_data = json.loads(raw_profile.read_text(encoding="utf-8"))
+          if raw_data.get("schemaVersion") != 2 or raw_data.get("profile", {}).get("name") != "Der Zauberer":
+              raise SystemExit("Die v2-Rohdatenquelle hat nicht die erwartete Grundstruktur.")
+          source_data = raw_data.get("sourceData", {})
+          if source_data.get("source") != "02_Charaktere/02.01_Stadtbewohner_Zauberer.md" or len(source_data.get("tables", [])) != 15:
+              raise SystemExit("Die v2-Rohdatenquelle enthält nicht den vollständigen Zauberer-Quellblock.")
+          for table_data in source_data["tables"]:
+              headers = table_data["headers"]
+              for row in table_data["rows"]:
+                  if set(row) != set(headers) or not all(isinstance(row.get(header), str) for header in headers):
+                      raise SystemExit("Die v2-Rohdaten enthalten unvollständige Spalten oder nicht-textuelle Zellwerte.")
 
           lexicon = json.loads(spell_lexicon.read_text(encoding="utf-8"))
           if lexicon.get("schemaVersion") != 1 or not isinstance(lexicon.get("spells"), list):
