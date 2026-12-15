@@ -1,15 +1,45 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#11100e"><title>Der Duellist – Die Helden von Dornfels</title><link rel="stylesheet" href="../assets/site.css"></head>
-<body><header><div class="wrap topbar"><a class="brand" href="../"><span class="brand-mark">✧</span><span>Das Archiv von Dornfels</span></a><nav><a href="../#hauptauswahl">Heldenübersicht</a></nav></div></header>
-<main class="wrap"><section class="page-hero"><a class="back" href="../">← Zurück zur Heldenübersicht</a><div class="eyebrow">Die letzten Schreie von Dornfels</div><h1>Der Duellist</h1><div class="race-label">Vorgesehene Rasse: Landbewohner</div>
-<div class="image-placeholder" role="img" aria-label="Platzhalter für eine fotorealistische Berufsszene"><div>Illustration folgt<span>Fotorealistische Szene, die diesen Beruf bei seiner Ausübung zeigt</span></div></div>
-</section>
-<section class="content-section"><h2>Herkunft und Familie</h2><p>Der freigegebene Hintergrundtext wird hier ergänzt. Dieser Platzhalter enthält bewusst noch keine erfundenen Angaben.</p></section>
-<section class="content-section"><h2>Vergangenheit</h2><p>Die freigegebene persönliche Geschichte wird hier ergänzt, sobald sie zur Veröffentlichung freigegeben wurde.</p></section>
-<section class="content-section"><h2>Was diesen Helden auszeichnet</h2><p>Eine kurze Beschreibung des Berufs und seiner Rolle folgt nach inhaltlicher Abstimmung.</p></section>
-<p class="notice">Diese Seite ist ein Gestaltungsgerüst. Sie enthält noch keine freigegebenen persönlichen Hintergrundtexte oder Illustrationen.</p>
-  <section class="content-section" id="background-story" data-markdown-src="../content/duellist.md" hidden aria-live="polite">
-    <div id="background-story-content" data-markdown-target></div>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#11100e">
+<meta name="description" content="Der Duellist – Charakterdaten und Hintergrundgeschichte aus dem Archiv von Dornfels.">
+<title>Der Duellist – Die Helden von Dornfels</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/character-components.css">
+</head>
+<body class="character-page-standard">
+<header>
+  <div class="wrap topbar">
+    <a class="brand" href="../"><span class="brand-mark">✧</span><span>Das Archiv von Dornfels</span></a>
+    <nav aria-label="Seitennavigation"><a href="../#hauptauswahl">Heldenübersicht</a></nav>
+  </div>
+</header>
+<main class="wrap character-page-standard">
+  <section class="page-hero">
+    <a class="back" href="../">← Zurück zur Heldenübersicht</a>
+    <div class="eyebrow">Die letzten Schreie von Dornfels · Spielerakte</div>
+    <h1 data-profile-title>Der Duellist</h1>
+    <p class="profile-subtitle" data-profile-subtitle>Landbewohner · Duellist</p>
+    <img class="character-image" data-profile-image hidden alt="">
   </section>
-</main><footer><div class="wrap">Die letzten Schreie von Dornfels · Spielerbibliothek</div></footer><script src="../assets/markdown-renderer.js"></script>
-</body></html>
+  <section class="content-section profile-render-root"
+    data-profile-src="../content/character-data-v2/duellist.json"
+    data-background-src="../content/duellist.md">
+    <div class="accordion-controls" aria-label="Bereiche steuern">
+      <button type="button" data-expand-all>Alle öffnen</button>
+      <button type="button" data-collapse-all>Alle schließen</button>
+    </div>
+    <div data-profile-content aria-live="polite"><p>Charakterprofil wird geladen …</p></div>
+    <div class="accordion-controls accordion-controls-bottom" aria-label="Bereiche steuern">
+      <button type="button" data-expand-all>Alle öffnen</button>
+      <button type="button" data-collapse-all>Alle schließen</button>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">Die letzten Schreie von Dornfels · Spielerbibliothek</div></footer>
+<script src="../assets/character-profile-renderer.js"></script>
+<script src="../assets/eigenschaftsfarben.js"></script>
+</body>
+</html>
