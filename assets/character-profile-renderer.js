@@ -387,6 +387,9 @@
     if (page.dataset.releaseGate === "required" && d.publicationMarker !== PROFILE_RELEASE_MARKER) {
       throw Error("Charakterdaten sind noch nicht ausdrücklich freigegeben.");
     }
+    if (page.dataset.releaseGate === "required" && d.profile.id !== page.dataset.characterId) {
+      throw Error("Die geladenen Charakterdaten gehören nicht zu dieser Charakterseite.");
+    }
     window.__profileData = d; header(d.profile);
     let spellLexicon = new Map();
     if (d.schemaVersion === 1 && page.dataset.spellLexiconSrc) {
