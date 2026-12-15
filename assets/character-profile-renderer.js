@@ -11,8 +11,34 @@
   };
   const validate = (d) => {
     if (!d || typeof d !== "object" || Array.isArray(d)) throw Error("Profildaten sind kein JSON-Objekt.");
-    if (d.schemaVersion !== 1) throw Error("Nicht unterstützte schemaVersion.");
     if (!d.profile || typeof d.profile !== "object") throw Error("Profilkopf fehlt.");
+    if (typeof d.profile.name !== "string" || !d.profile.name.trim()) throw Error("Profilname fehlt.");
+    if (d.schemaVersion === 1) return d;
+    if (d.schemaVersion !== 2) throw Error("Nicht unterstützte schemaVersion.");
+    const sourceData = d.sourceData;
+    if (!sourceData || typeof sourceData.source !== "string" || !sourceData.source.trim() || !Array.isArray(sourceData.tables) || !sourceData.tables.length) {
+      throw Error("Vollständige Quelldaten fehlen oder sind ungültig.");
+    }
+    const allowedSections = new Set(["A", "B", "C", "D", "E", "F"]);
+    sourceData.tables.forEach((table, index) => {
+      if (!table || !Array.isArray(table.section) || !table.section.length || !table.section.every(x => typeof x === "string")) {
+        throw Error("Ungültige Abschnittsüberschrift in Tabelle " + (index + 1) + ".");
+      }
+      if (!Array.isArray(table.headers) || !table.headers.length || !table.headers.every(x => typeof x === "string" && x.length) || new Set(table.headers).size !== table.headers.length) {
+        throw Error("Ungültige oder doppelte Spaltenüberschrift in Tabelle " + (index + 1) + ".");
+      }
+      if (!allowedSections.has(table.section[0].trim().charAt(0))) {
+        throw Error("Nicht zugeordneter Quellabschnitt in Tabelle " + (index + 1) + ": " + table.section[0]);
+      }
+      if (!Array.isArray(table.rows)) throw Error("Ungültige Zeilenliste in Tabelle " + (index + 1) + ".");
+      table.rows.forEach((row, rowIndex) => {
+        if (!row || typeof row !== "object" || Array.isArray(row)) throw Error("Ungültige Tabellenzeile " + (rowIndex + 1) + " in Tabelle " + (index + 1) + ".");
+        const keys = Object.keys(row);
+        if (keys.length !== table.headers.length || !table.headers.every(header => Object.prototype.hasOwnProperty.call(row, header) && typeof row[header] === "string")) {
+          throw Error("Spalten oder Zellwerte stimmen in Zeile " + (rowIndex + 1) + " von Tabelle " + (index + 1) + " nicht mit der Quelle überein.");
+        }
+      });
+    });
     return d;
   };
   function diceImage(file, cls, alt, tooltip) {
@@ -269,12 +295,57 @@
     const wealth=valueGroup("Vermögen",e.wealth,"sheet-grid sheet-grid-4"); if(wealth) root.append(wealth);
     return root;
   }
+  function rawTableCard(sourceTable) {
+    const card = el("div", "sheet-card");
+    card.append(el("h3", "", sourceTable.section.join(" / ")));
+    const wrap = el("div", "table-scroll");
+    const table = el("table", "sheet-table");
+    const head = document.createElement("thead");
+    const headerRow = document.createElement("tr");
+    sourceTable.headers.forEach(label => {
+      const th = el("th", "", label);
+      th.scope = "col";
+      headerRow.append(th);
+    });
+    head.append(headerRow);
+    table.append(head);
+    const body = document.createElement("tbody");
+    sourceTable.rows.forEach(sourceRow => {
+      const row = document.createElement("tr");
+      sourceTable.headers.forEach(header => {
+        const cell = document.createElement("td");
+        cell.textContent = sourceRow[header];
+        row.append(cell);
+      });
+      body.append(row);
+    });
+    table.append(body);
+    wrap.append(table);
+    card.append(wrap);
+    return card;
+  }
+  function rawDataSections(sourceData) {
+    const groups = [
+      { title: "Eigenschaften", id: "profile-raw-attributes", prefixes: ["A", "B"] },
+      { title: "Fertigkeiten", id: "profile-raw-skills", prefixes: ["C", "D"] },
+      { title: "Magie", id: "profile-raw-magic", prefixes: ["F"] },
+      { title: "Ausrüstung", id: "profile-raw-equipment", prefixes: ["E"] }
+    ];
+    return groups.map(group => {
+      const selected = sourceData.tables.filter(table => group.prefixes.includes(table.section[0].trim().charAt(0)));
+      if (!selected.length) return null;
+      const content = el("div", "profile-section-content");
+      content.append(el("p", "section-note", "Quelldokument: " + sourceData.source));
+      selected.forEach(sourceTable => content.append(rawTableCard(sourceTable)));
+      return { title: group.title, id: group.id, content };
+    }).filter(Boolean);
+  }
   async function run() {
     const r=await fetch(page.dataset.profileSrc,{cache:"no-store"});
     if(!r.ok) throw Error("JSON-Profildaten konnten nicht geladen werden.");
     const d=validate(await r.json()); window.__profileData = d; header(d.profile);
     let spellLexicon = new Map();
-    if (page.dataset.spellLexiconSrc) {
+    if (d.schemaVersion === 1 && page.dataset.spellLexiconSrc) {
       const lexiconResponse = await fetch(page.dataset.spellLexiconSrc,{cache:"no-store"});
       if (!lexiconResponse.ok) throw Error("Zentrales Zauberlexikon konnte nicht geladen werden.");
       const lexicon = await lexiconResponse.json();
@@ -288,12 +359,19 @@
       const story=el("div","profile-section-content"); markdown(await sr.text(),story);
       const a=accordion("Hintergrundgeschichte",story,"profile-background",true); if(a) target.append(a);
     }
-    [
-      ["Eigenschaften",d.attributes && attributes(d.attributes),"profile-attributes"],
-      ["Fertigkeiten",d.skills && skills(d.skills),"profile-skills"],
-      ["Magie",d.magic && magic(d.magic,spellLexicon),"profile-magic"],
-      ["Ausrüstung",d.equipment && equipment(d.equipment),"profile-equipment"]
-    ].forEach(([t,c,id])=>{ const a=accordion(t,c,id); if(a) target.append(a); });
+    if (d.schemaVersion === 2) {
+      rawDataSections(d.sourceData).forEach(section => {
+        const a = accordion(section.title, section.content, section.id);
+        if (a) target.append(a);
+      });
+    } else {
+      [
+        ["Eigenschaften",d.attributes && attributes(d.attributes),"profile-attributes"],
+        ["Fertigkeiten",d.skills && skills(d.skills),"profile-skills"],
+        ["Magie",d.magic && magic(d.magic,spellLexicon),"profile-magic"],
+        ["Ausrüstung",d.equipment && equipment(d.equipment),"profile-equipment"]
+      ].forEach(([t,c,id])=>{ const a=accordion(t,c,id); if(a) target.append(a); });
+    }
     if (typeof window.applyCharacterValueColors === "function") {
       window.applyCharacterValueColors(target);
     }
