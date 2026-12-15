@@ -297,7 +297,8 @@
   }
   function rawTableCard(sourceTable) {
     const card = el("div", "sheet-card");
-    card.append(el("h3", "", sourceTable.section.join(" / ")));
+    const subsection = sourceTable.section.slice(1).join(" / ");
+    if (subsection) card.append(el("h3", "", subsection));
     const wrap = el("div", "table-scroll");
     const table = el("table", "sheet-table");
     const head = document.createElement("thead");
@@ -326,8 +327,19 @@
   }
   function rawDataContent(sourceData) {
     const content = el("div", "profile-section-content");
-    content.append(el("p", "section-note", "Quelldokument: " + sourceData.source));
-    sourceData.tables.forEach(sourceTable => content.append(rawTableCard(sourceTable)));
+    const sections = new Map();
+    sourceData.tables.forEach(sourceTable => {
+      const title = sourceTable.section[0];
+      if (!sections.has(title)) sections.set(title, []);
+      sections.get(title).push(sourceTable);
+    });
+    let index = 0;
+    sections.forEach((tables, title) => {
+      const sectionContent = el("div", "profile-section-content");
+      tables.forEach(sourceTable => sectionContent.append(rawTableCard(sourceTable)));
+      const section = accordion(title, sectionContent, "profile-raw-section-" + index++);
+      if (section) content.append(section);
+    });
     return content;
   }
   async function run() {
@@ -350,8 +362,7 @@
       const a=accordion("Hintergrundgeschichte",story,"profile-background",true); if(a) target.append(a);
     }
     if (d.schemaVersion === 2) {
-      const a = accordion("Vollständige Charakterdaten", rawDataContent(d.sourceData), "profile-raw-data");
-      if (a) target.append(a);
+      target.append(rawDataContent(d.sourceData));
     } else {
       [
         ["Eigenschaften",d.attributes && attributes(d.attributes),"profile-attributes"],
