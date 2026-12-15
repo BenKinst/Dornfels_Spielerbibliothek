@@ -1,0 +1,767 @@
+{
+  "schemaVersion": 2,
+  "profile": {
+    "id": "kopfgeldjaeger",
+    "name": "Der Kopfgeldjäger",
+    "title": "Der Kopfgeldjäger",
+    "people": "Zwerg",
+    "profession": "Kopfgeldjäger"
+  },
+  "sourceData": {
+    "source": "02_Charaktere/03.01_Zwerg_Kopfgeldjäger.md",
+    "tables": [
+      {
+        "section": [
+          "A. Charakterprofil"
+        ],
+        "headers": [
+          "Feld",
+          "Wert"
+        ],
+        "rows": [
+          {
+            "Feld": "Rasse",
+            "Wert": "Zwerg"
+          },
+          {
+            "Feld": "Beruf",
+            "Wert": "Kopfgeldjäger"
+          },
+          {
+            "Feld": "Alter",
+            "Wert": "50 Jahre"
+          },
+          {
+            "Feld": "Religion",
+            "Wert": "Námo (Mandos)"
+          }
+        ]
+      },
+      {
+        "section": [
+          "A. Charakterprofil",
+          "Körperdaten"
+        ],
+        "headers": [
+          "Merkmal",
+          "Minimum",
+          "Maximum"
+        ],
+        "rows": [
+          {
+            "Merkmal": "Größe",
+            "Minimum": "0,96 m",
+            "Maximum": "1,05 m"
+          },
+          {
+            "Merkmal": "Gewicht",
+            "Minimum": "24,12 kg",
+            "Maximum": "31,55 kg"
+          }
+        ]
+      },
+      {
+        "section": [
+          "B. Eigenschaften und Grundwerte"
+        ],
+        "headers": [
+          "Eigenschaft",
+          "Grundwert",
+          "Weitere Boni",
+          "Weitere Mali",
+          "Belastungsmalus",
+          "Behinderungsmalus"
+        ],
+        "rows": [
+          {
+            "Eigenschaft": "Stärke",
+            "Grundwert": "14",
+            "Weitere Boni": "+2 (Zwerg); +2 (Natürlicher Athlet)",
+            "Weitere Mali": "0",
+            "Belastungsmalus": "0",
+            "Behinderungsmalus": "0"
+          },
+          {
+            "Eigenschaft": "Ausdauer",
+            "Grundwert": "14",
+            "Weitere Boni": "+2 (Zwerg)",
+            "Weitere Mali": "0",
+            "Belastungsmalus": "0",
+            "Behinderungsmalus": "0"
+          },
+          {
+            "Eigenschaft": "Geschick/ Gewandtheit",
+            "Grundwert": "14",
+            "Weitere Boni": "+1 (Natürlicher Athlet)",
+            "Weitere Mali": "0",
+            "Belastungsmalus": "0",
+            "Behinderungsmalus": "−1 (Langes Kettenhemd)"
+          },
+          {
+            "Eigenschaft": "Intelligenz",
+            "Grundwert": "13",
+            "Weitere Boni": "0",
+            "Weitere Mali": "0",
+            "Belastungsmalus": "0",
+            "Behinderungsmalus": "0"
+          },
+          {
+            "Eigenschaft": "Intuition",
+            "Grundwert": "9",
+            "Weitere Boni": "0",
+            "Weitere Mali": "0",
+            "Belastungsmalus": "0",
+            "Behinderungsmalus": "0"
+          },
+          {
+            "Eigenschaft": "Erscheinung",
+            "Grundwert": "8",
+            "Weitere Boni": "0",
+            "Weitere Mali": "0",
+            "Belastungsmalus": "0",
+            "Behinderungsmalus": "0"
+          },
+          {
+            "Eigenschaft": "Größe",
+            "Grundwert": "8",
+            "Weitere Boni": "0",
+            "Weitere Mali": "0",
+            "Belastungsmalus": "0",
+            "Behinderungsmalus": "0"
+          },
+          {
+            "Eigenschaft": "Reaktion",
+            "Grundwert": "14",
+            "Weitere Boni": "+2 (Schnell wie der Blitz)",
+            "Weitere Mali": "0",
+            "Belastungsmalus": "0",
+            "Behinderungsmalus": "−1 (Langes Kettenhemd)"
+          },
+          {
+            "Eigenschaft": "Initiative",
+            "Grundwert": "1W6 + 14 (Reaktionsgrundwert) +1 (Stufe 1)",
+            "Weitere Boni": "+2 (Schnell wie der Blitz)",
+            "Weitere Mali": "0",
+            "Belastungsmalus": "0",
+            "Behinderungsmalus": "−1 (Langes Kettenhemd über Reaktion)"
+          },
+          {
+            "Eigenschaft": "Ausweichen",
+            "Grundwert": "10",
+            "Weitere Boni": "0",
+            "Weitere Mali": "0",
+            "Belastungsmalus": "0",
+            "Behinderungsmalus": "0"
+          },
+          {
+            "Eigenschaft": "Bewegungsreichweite",
+            "Grundwert": "118,80 m/min; 19,72 m/KR",
+            "Weitere Boni": "0",
+            "Weitere Mali": "−3 m/min; −0,50 m/KR (Größenmodifikator)",
+            "Belastungsmalus": "0",
+            "Behinderungsmalus": "−9,00 m/min; −1,42 m/KR (Langes Kettenhemd)"
+          },
+          {
+            "Eigenschaft": "Tragkraft",
+            "Grundwert": "42",
+            "Weitere Boni": "+12 (Stärke: +2 Zwerg und +2 Natürlicher Athlet; ×3)",
+            "Weitere Mali": "0",
+            "Belastungsmalus": "0",
+            "Behinderungsmalus": "0"
+          }
+        ]
+      },
+      {
+        "section": [
+          "B. Eigenschaften und Grundwerte",
+          "Lebenswerte"
+        ],
+        "headers": [
+          "Lebenswert",
+          "Wert"
+        ],
+        "rows": [
+          {
+            "Lebenswert": "Lebenspunkte",
+            "Wert": "31"
+          },
+          {
+            "Lebenswert": "Astralpunkte",
+            "Wert": "8"
+          }
+        ]
+      },
+      {
+        "section": [
+          "C. Fertigkeiten",
+          "Modifikatoren der Fertigkeitsgruppen"
+        ],
+        "headers": [
+          "Fertigkeitsgruppe",
+          "Gruppenbonus",
+          "Weitere Boni",
+          "Weitere Mali",
+          "Belastungsmalus",
+          "Behinderungsmalus"
+        ],
+        "rows": [
+          {
+            "Fertigkeitsgruppe": "Beweglichkeit",
+            "Gruppenbonus": "+6",
+            "Weitere Boni": "+2 (Kopfgeldjägerberuf)",
+            "Weitere Mali": "0",
+            "Belastungsmalus": "0",
+            "Behinderungsmalus": "−12 (Langes Kettenhemd)"
+          },
+          {
+            "Fertigkeitsgruppe": "Wissen",
+            "Gruppenbonus": "+1",
+            "Weitere Boni": "0",
+            "Weitere Mali": "0",
+            "Belastungsmalus": "0",
+            "Behinderungsmalus": "0"
+          },
+          {
+            "Fertigkeitsgruppe": "Beeinflussung",
+            "Gruppenbonus": "+2",
+            "Weitere Boni": "0",
+            "Weitere Mali": "0",
+            "Belastungsmalus": "0",
+            "Behinderungsmalus": "0"
+          },
+          {
+            "Fertigkeitsgruppe": "Wahrnehmung",
+            "Gruppenbonus": "+2",
+            "Weitere Boni": "+2 (Kopfgeldjägerberuf)",
+            "Weitere Mali": "0",
+            "Belastungsmalus": "0",
+            "Behinderungsmalus": "0"
+          }
+        ]
+      },
+      {
+        "section": [
+          "C. Fertigkeiten",
+          "Fertigkeiten"
+        ],
+        "headers": [
+          "Fertigkeitsgruppe",
+          "Fertigkeit",
+          "Grundwert",
+          "Berufs-/Rassenbonus",
+          "Individuelle Steigerungen"
+        ],
+        "rows": [
+          {
+            "Fertigkeitsgruppe": "Beweglichkeit",
+            "Fertigkeit": "Boot",
+            "Grundwert": "5",
+            "Berufs-/Rassenbonus": "0",
+            "Individuelle Steigerungen": "0"
+          },
+          {
+            "Fertigkeitsgruppe": "Beweglichkeit",
+            "Fertigkeit": "Klettern",
+            "Grundwert": "50",
+            "Berufs-/Rassenbonus": "+10",
+            "Individuelle Steigerungen": "0"
+          },
+          {
+            "Fertigkeitsgruppe": "Beweglichkeit",
+            "Fertigkeit": "Springen",
+            "Grundwert": "25",
+            "Berufs-/Rassenbonus": "+10",
+            "Individuelle Steigerungen": "0"
+          },
+          {
+            "Fertigkeitsgruppe": "Beweglichkeit",
+            "Fertigkeit": "Reiten",
+            "Grundwert": "10",
+            "Berufs-/Rassenbonus": "0",
+            "Individuelle Steigerungen": "0"
+          },
+          {
+            "Fertigkeitsgruppe": "Beweglichkeit",
+            "Fertigkeit": "Schwimmen",
+            "Grundwert": "1",
+            "Berufs-/Rassenbonus": "0",
+            "Individuelle Steigerungen": "0"
+          },
+          {
+            "Fertigkeitsgruppe": "Beweglichkeit",
+            "Fertigkeit": "Werfen",
+            "Grundwert": "25",
+            "Berufs-/Rassenbonus": "0",
+            "Individuelle Steigerungen": "0"
+          },
+          {
+            "Fertigkeitsgruppe": "Beweglichkeit",
+            "Fertigkeit": "Verstecken",
+            "Grundwert": "25",
+            "Berufs-/Rassenbonus": "+10",
+            "Individuelle Steigerungen": "0"
+          },
+          {
+            "Fertigkeitsgruppe": "Beweglichkeit",
+            "Fertigkeit": "Schleichen",
+            "Grundwert": "20",
+            "Berufs-/Rassenbonus": "+10",
+            "Individuelle Steigerungen": "0"
+          },
+          {
+            "Fertigkeitsgruppe": "Wissen",
+            "Fertigkeit": "Pflanzen",
+            "Grundwert": "20",
+            "Berufs-/Rassenbonus": "0",
+            "Individuelle Steigerungen": "0"
+          },
+          {
+            "Fertigkeitsgruppe": "Wissen",
+            "Fertigkeit": "Tier",
+            "Grundwert": "30",
+            "Berufs-/Rassenbonus": "0",
+            "Individuelle Steigerungen": "0"
+          },
+          {
+            "Fertigkeitsgruppe": "Wissen",
+            "Fertigkeit": "Menschen",
+            "Grundwert": "20",
+            "Berufs-/Rassenbonus": "+20",
+            "Individuelle Steigerungen": "0"
+          },
+          {
+            "Fertigkeitsgruppe": "Wissen",
+            "Fertigkeit": "Welt",
+            "Grundwert": "30",
+            "Berufs-/Rassenbonus": "+20",
+            "Individuelle Steigerungen": "0"
+          },
+          {
+            "Fertigkeitsgruppe": "Wissen",
+            "Fertigkeit": "Handwerk",
+            "Grundwert": "40",
+            "Berufs-/Rassenbonus": "0",
+            "Individuelle Steigerungen": "0"
+          },
+          {
+            "Fertigkeitsgruppe": "Wissen",
+            "Fertigkeit": "Erste Hilfe",
+            "Grundwert": "20",
+            "Berufs-/Rassenbonus": "0",
+            "Individuelle Steigerungen": "0"
+          },
+          {
+            "Fertigkeitsgruppe": "Beeinflussung",
+            "Fertigkeit": "Stehlen",
+            "Grundwert": "5",
+            "Berufs-/Rassenbonus": "0",
+            "Individuelle Steigerungen": "0"
+          },
+          {
+            "Fertigkeitsgruppe": "Beeinflussung",
+            "Fertigkeit": "Spielen",
+            "Grundwert": "10",
+            "Berufs-/Rassenbonus": "0",
+            "Individuelle Steigerungen": "0"
+          },
+          {
+            "Fertigkeitsgruppe": "Beeinflussung",
+            "Fertigkeit": "Überreden",
+            "Grundwert": "10",
+            "Berufs-/Rassenbonus": "0",
+            "Individuelle Steigerungen": "0"
+          },
+          {
+            "Fertigkeitsgruppe": "Beeinflussung",
+            "Fertigkeit": "Lügen",
+            "Grundwert": "15",
+            "Berufs-/Rassenbonus": "0",
+            "Individuelle Steigerungen": "0"
+          },
+          {
+            "Fertigkeitsgruppe": "Beeinflussung",
+            "Fertigkeit": "Lehren",
+            "Grundwert": "15",
+            "Berufs-/Rassenbonus": "0",
+            "Individuelle Steigerungen": "0"
+          },
+          {
+            "Fertigkeitsgruppe": "Beeinflussung",
+            "Fertigkeit": "Schätzen",
+            "Grundwert": "30",
+            "Berufs-/Rassenbonus": "0",
+            "Individuelle Steigerungen": "0"
+          },
+          {
+            "Fertigkeitsgruppe": "Wahrnehmung",
+            "Fertigkeit": "Hören",
+            "Grundwert": "25",
+            "Berufs-/Rassenbonus": "0",
+            "Individuelle Steigerungen": "0"
+          },
+          {
+            "Fertigkeitsgruppe": "Wahrnehmung",
+            "Fertigkeit": "Riechen",
+            "Grundwert": "25",
+            "Berufs-/Rassenbonus": "0",
+            "Individuelle Steigerungen": "0"
+          },
+          {
+            "Fertigkeitsgruppe": "Wahrnehmung",
+            "Fertigkeit": "Spähen",
+            "Grundwert": "25",
+            "Berufs-/Rassenbonus": "0",
+            "Individuelle Steigerungen": "0"
+          },
+          {
+            "Fertigkeitsgruppe": "Wahrnehmung",
+            "Fertigkeit": "Geschmack",
+            "Grundwert": "25",
+            "Berufs-/Rassenbonus": "0",
+            "Individuelle Steigerungen": "0"
+          },
+          {
+            "Fertigkeitsgruppe": "Wahrnehmung",
+            "Fertigkeit": "Spurenlesen",
+            "Grundwert": "25",
+            "Berufs-/Rassenbonus": "+20",
+            "Individuelle Steigerungen": "0"
+          },
+          {
+            "Fertigkeitsgruppe": "Wahrnehmung",
+            "Fertigkeit": "Orientierung",
+            "Grundwert": "25",
+            "Berufs-/Rassenbonus": "+10 (Zwergenmerkmal; nur in Höhlen und Stollen)",
+            "Individuelle Steigerungen": "0"
+          }
+        ]
+      },
+      {
+        "section": [
+          "C. Fertigkeiten",
+          "Handwerksspezialisierungen"
+        ],
+        "headers": [
+          "Spezialisierung",
+          "Handwerksgrundwert",
+          "Spezialisierungsbonus",
+          "Endwert"
+        ],
+        "rows": [
+          {
+            "Spezialisierung": "Nicht vorhanden",
+            "Handwerksgrundwert": "Nicht vorhanden",
+            "Spezialisierungsbonus": "Nicht vorhanden",
+            "Endwert": "Nicht vorhanden"
+          }
+        ]
+      },
+      {
+        "section": [
+          "D. Sprachen"
+        ],
+        "headers": [
+          "Sprache",
+          "Wert"
+        ],
+        "rows": [
+          {
+            "Sprache": "Kuduk",
+            "Wert": "1"
+          },
+          {
+            "Sprache": "Waldsprache (Bettheur)",
+            "Wert": "1"
+          },
+          {
+            "Sprache": "Sindarin",
+            "Wert": "1"
+          },
+          {
+            "Sprache": "Haradaic",
+            "Wert": "1"
+          },
+          {
+            "Sprache": "Rohirrisch",
+            "Wert": "1"
+          },
+          {
+            "Sprache": "Orkisch",
+            "Wert": "1"
+          },
+          {
+            "Sprache": "Khuzdul",
+            "Wert": "5"
+          },
+          {
+            "Sprache": "Westron",
+            "Wert": "4"
+          },
+          {
+            "Sprache": "Quenya",
+            "Wert": "3"
+          }
+        ]
+      },
+      {
+        "section": [
+          "E. Kampf und Ausrüstung",
+          "Waffen"
+        ],
+        "headers": [
+          "Waffe",
+          "Angriff",
+          "Angriff (belastet)",
+          "Parade",
+          "Parade (belastet)",
+          "Schaden",
+          "Bruchfaktor",
+          "Belastung",
+          "Besonderheiten"
+        ],
+        "rows": [
+          {
+            "Waffe": "Schwert",
+            "Angriff": "59 %",
+            "Angriff (belastet)": "59 %",
+            "Parade": "49 %",
+            "Parade (belastet)": "49 %",
+            "Schaden": "1W+6",
+            "Bruchfaktor": "0",
+            "Belastung": "1",
+            "Besonderheiten": "Effektivwerte mit langem Kettenhemd"
+          },
+          {
+            "Waffe": "Großer Lederschild",
+            "Angriff": "9 %",
+            "Angriff (belastet)": "9 %",
+            "Parade": "64 %",
+            "Parade (belastet)": "64 %",
+            "Schaden": "1W+2",
+            "Bruchfaktor": "0",
+            "Belastung": "2",
+            "Besonderheiten": "Effektivwerte mit langem Kettenhemd"
+          },
+          {
+            "Waffe": "Faustkampf",
+            "Angriff": "59 %",
+            "Angriff (belastet)": "59 %",
+            "Parade": "9 %",
+            "Parade (belastet)": "9 %",
+            "Schaden": "1W6",
+            "Bruchfaktor": "Nicht vorhanden",
+            "Belastung": "0",
+            "Besonderheiten": "Stärke +2 S"
+          }
+        ]
+      },
+      {
+        "section": [
+          "E. Kampf und Ausrüstung",
+          "Rüstungen"
+        ],
+        "headers": [
+          "Rüstungsteil",
+          "Rüstungsschutz",
+          "Belastung",
+          "Behinderung",
+          "Besonderheiten"
+        ],
+        "rows": [
+          {
+            "Rüstungsteil": "Kettenhemd (lang)",
+            "Rüstungsschutz": "4",
+            "Belastung": "5",
+            "Behinderung": "Beweglichkeit −12; Gewandtheit −1",
+            "Besonderheiten": "Nicht vorhanden"
+          },
+          {
+            "Rüstungsteil": "Einfache Grundkleidung (Schuhe, Hose, Hemd)",
+            "Rüstungsschutz": "1",
+            "Belastung": "0",
+            "Behinderung": "Keine",
+            "Besonderheiten": "Rüstungswert unabhängig vom Tragestatus"
+          }
+        ]
+      },
+      {
+        "section": [
+          "E. Kampf und Ausrüstung",
+          "Sonstige Ausrüstung"
+        ],
+        "headers": [
+          "Gegenstand",
+          "Anzahl",
+          "Belastung je Stück",
+          "Gesamtbelastung"
+        ],
+        "rows": [
+          {
+            "Gegenstand": "Götterstatue",
+            "Anzahl": "1",
+            "Belastung je Stück": "0,5",
+            "Gesamtbelastung": "0,5"
+          },
+          {
+            "Gegenstand": "Bronzeamulett (Zeichen der Kopfgeldjäger)",
+            "Anzahl": "1",
+            "Belastung je Stück": "0,05",
+            "Gesamtbelastung": "0,05"
+          },
+          {
+            "Gegenstand": "Obsidianmünze (Zeichen der Kopfgeldjäger)",
+            "Anzahl": "1",
+            "Belastung je Stück": "0,02",
+            "Gesamtbelastung": "0,02"
+          },
+          {
+            "Gegenstand": "Fackeln",
+            "Anzahl": "5",
+            "Belastung je Stück": "0,1",
+            "Gesamtbelastung": "0,5"
+          },
+          {
+            "Gegenstand": "Seil (15 m)",
+            "Anzahl": "1",
+            "Belastung je Stück": "1,5",
+            "Gesamtbelastung": "1,5"
+          },
+          {
+            "Gegenstand": "Reiseproviant (7 Tage)",
+            "Anzahl": "7",
+            "Belastung je Stück": "1",
+            "Gesamtbelastung": "7"
+          },
+          {
+            "Gegenstand": "Wasserschlauch, leer",
+            "Anzahl": "1",
+            "Belastung je Stück": "0,1",
+            "Gesamtbelastung": "0,1"
+          },
+          {
+            "Gegenstand": "Wasser (2 Tagesrationen)",
+            "Anzahl": "2",
+            "Belastung je Stück": "0,5",
+            "Gesamtbelastung": "1"
+          },
+          {
+            "Gegenstand": "Rucksack",
+            "Anzahl": "1",
+            "Belastung je Stück": "1",
+            "Gesamtbelastung": "1"
+          }
+        ]
+      },
+      {
+        "section": [
+          "E. Kampf und Ausrüstung",
+          "Vermögen"
+        ],
+        "headers": [
+          "Geldart",
+          "Anzahl",
+          "Belastung"
+        ],
+        "rows": [
+          {
+            "Geldart": "Goldmünzen",
+            "Anzahl": "19",
+            "Belastung": "0,38"
+          },
+          {
+            "Geldart": "Silbermünzen",
+            "Anzahl": "0",
+            "Belastung": "0"
+          },
+          {
+            "Geldart": "Kupfermünzen",
+            "Anzahl": "0",
+            "Belastung": "0"
+          },
+          {
+            "Geldart": "Bronzemünzen",
+            "Anzahl": "0",
+            "Belastung": "0"
+          }
+        ]
+      },
+      {
+        "section": [
+          "F. Magie",
+          "Magische Fertigkeiten"
+        ],
+        "headers": [
+          "Fertigkeit",
+          "Wert"
+        ],
+        "rows": [
+          {
+            "Fertigkeit": "Zaubern",
+            "Wert": "35 %"
+          },
+          {
+            "Fertigkeit": "Gegenzauber",
+            "Wert": "Nicht vorhanden"
+          }
+        ]
+      },
+      {
+        "section": [
+          "F. Magie",
+          "Erlernte Spruchlisten"
+        ],
+        "headers": [
+          "Spruchliste"
+        ],
+        "rows": [
+          {
+            "Spruchliste": "Verteidigung"
+          }
+        ]
+      },
+      {
+        "section": [
+          "F. Magie",
+          "Erlernte Zauber"
+        ],
+        "headers": [
+          "Spruchliste",
+          "Spruchstufe",
+          "Zauber"
+        ],
+        "rows": [
+          {
+            "Spruchliste": "Verteidigung",
+            "Spruchstufe": "1",
+            "Zauber": "Schildspruch"
+          },
+          {
+            "Spruchliste": "Verteidigung",
+            "Spruchstufe": "2",
+            "Zauber": "Schildspruch 3 m"
+          },
+          {
+            "Spruchliste": "Verteidigung",
+            "Spruchstufe": "3",
+            "Zauber": "Fluch aufheben"
+          },
+          {
+            "Spruchliste": "Verteidigung",
+            "Spruchstufe": "4",
+            "Zauber": "Schildspruch"
+          },
+          {
+            "Spruchliste": "Verteidigung",
+            "Spruchstufe": "5",
+            "Zauber": "Schildspruch 3 m"
+          },
+          {
+            "Spruchliste": "Verteidigung",
+            "Spruchstufe": "6",
+            "Zauber": "Fluch aufheben"
+          }
+        ]
+      }
+    ]
+  }
+}
