@@ -324,21 +324,11 @@
     card.append(wrap);
     return card;
   }
-  function rawDataSections(sourceData) {
-    const groups = [
-      { title: "Eigenschaften", id: "profile-raw-attributes", prefixes: ["A", "B"] },
-      { title: "Fertigkeiten", id: "profile-raw-skills", prefixes: ["C", "D"] },
-      { title: "Magie", id: "profile-raw-magic", prefixes: ["F"] },
-      { title: "Ausrüstung", id: "profile-raw-equipment", prefixes: ["E"] }
-    ];
-    return groups.map(group => {
-      const selected = sourceData.tables.filter(table => group.prefixes.includes(table.section[0].trim().charAt(0)));
-      if (!selected.length) return null;
-      const content = el("div", "profile-section-content");
-      content.append(el("p", "section-note", "Quelldokument: " + sourceData.source));
-      selected.forEach(sourceTable => content.append(rawTableCard(sourceTable)));
-      return { title: group.title, id: group.id, content };
-    }).filter(Boolean);
+  function rawDataContent(sourceData) {
+    const content = el("div", "profile-section-content");
+    content.append(el("p", "section-note", "Quelldokument: " + sourceData.source));
+    sourceData.tables.forEach(sourceTable => content.append(rawTableCard(sourceTable)));
+    return content;
   }
   async function run() {
     const r=await fetch(page.dataset.profileSrc,{cache:"no-store"});
@@ -360,10 +350,8 @@
       const a=accordion("Hintergrundgeschichte",story,"profile-background",true); if(a) target.append(a);
     }
     if (d.schemaVersion === 2) {
-      rawDataSections(d.sourceData).forEach(section => {
-        const a = accordion(section.title, section.content, section.id);
-        if (a) target.append(a);
-      });
+      const a = accordion("Vollständige Charakterdaten", rawDataContent(d.sourceData), "profile-raw-data");
+      if (a) target.append(a);
     } else {
       [
         ["Eigenschaften",d.attributes && attributes(d.attributes),"profile-attributes"],
