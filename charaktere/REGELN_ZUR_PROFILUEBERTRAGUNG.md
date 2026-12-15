@@ -26,12 +26,14 @@ Die Datei `charaktere/musterseite.html` bleibt eine technische und inhaltliche M
 - Strukturierte Charakterdaten werden pro Charakter in einer eigenständigen JSON-Datei gepflegt. Die Hintergrundgeschichte liegt separat in einer eindeutig zugeordneten Markdown-Datei.
 - Die JSON-Datei folgt der im Charakterseitenstandard festgelegten versionierten Datenstruktur. Nicht vorhandene Angaben und nicht zutreffende Bereiche werden ausgelassen; es werden keine Platzhalter oder künstlichen Nullwerte angelegt.
 - Jeder regelrelevante Wert enthält direkt an seinem Datensatz eine konkrete Quellenangabe mit Quelldokument und möglichst genauer Fundstelle.
-- Werte werden als bestätigt (`confirmed`) oder vorläufig (`provisional`) gekennzeichnet. Vorläufige Werte müssen in der Darstellung erkennbar bleiben.
+- Die vollständigen Parser-Rohdaten werden in Schema v2 unter `sourceData` gespeichert. Der Parser übernimmt Zellinhalte unverändert und erfindet keine feldbezogenen Statusangaben. Insbesondere werden `confirmed` oder `provisional` nicht aus dem Profilmarker abgeleitet. Falls künftig zusätzlich normalisierte Darstellungswerte gepflegt werden, müssen deren Status und Quellenbelege gesondert nachgewiesen und gemäß dem verbindlichen Charakterseitenstandard dargestellt werden.
 - Ein gemeinsamer Profilrenderer lädt und validiert die JSON-Daten und die Hintergrund-Markdown-Datei und erzeugt die vorhandenen Profilbereiche. Das Rendern der Daten bleibt von den allgemeinen CSS- und Interaktionskomponenten getrennt.
 - Zauberwirkungen werden ausschließlich in `content/zauberlexikon.json` gepflegt. Charakterprofile enthalten bei jedem Zauber nur die `lexiconId` als Referenz; ein `effect`-Feld im Charakterprofil ist unzulässig.
 - Der Profilrenderer lädt das zentrale Zauberlexikon und löst die `lexiconId` eines Zaubers dort auf. Wirkungsbeschreibungen werden nicht aus Charakterprofilen übernommen oder in ihnen gespeichert.
 - Das Synchronisierungsskript darf Zauber-IDs zuordnen und wirkungsfreie Lexikoneinträge als offene Stubs anlegen. Es darf Wirkungsbeschreibungen weder aus Profilen ins Lexikon kopieren noch anderweitig automatisch erzeugen oder verändern.
+- Schema v2 bewahrt die vollständigen Parser-Tabellen als Rohdaten in `sourceData`; die Tabellen, Spalten, Zeilen und Zellwerte bleiben in ihrer Quellreihenfolge erhalten. Diese verlustfreie Rohdatenhaltung ist von einer späteren fachlich normalisierten Darstellung zu unterscheiden.
 - Der Renderer stellt die gelieferten Werte dar, berechnet aber keine Charakterwerte und ersetzt keine Prüfung anhand der Regelwerks- und Charakterquellen.
+- Der Profilmarker bestätigt ausschließlich, dass die vollständigen Profildaten dem gesicherten Parser-Rohdatenbestand entsprechen. Er ist keine Bestätigung der fachlichen Richtigkeit einzelner Regelwerte.
 - Charakterindividuelle Daten gehören in die Inhaltsdateien, nicht in den Renderer oder in allgemeine Interaktionsskripte.
 
 ## 5. Datenqualität und offene Punkte
@@ -47,20 +49,21 @@ Die Datei `charaktere/musterseite.html` bleibt eine technische und inhaltliche M
 Vor Veröffentlichung wird jedes Profil gegen den verbindlichen Charakterseitenstandard und seine Quellen geprüft:
 
 1. Aufbau, Reihenfolge, Gestaltung und Bedienung entsprechen dem Standard.
-2. Alle dargestellten Inhalte sind durch freigegebene Quellen gedeckt.
+2. Alle dargestellten Inhalte sind durch die jeweils maßgeblichen Projektquellen gedeckt; HGG-Texte müssen ausdrücklich freigegeben sein. Der Profilmarker bestätigt die technische Vollständigkeit der Parserübernahme, nicht die fachliche Richtigkeit.
 3. Jeder regelrelevante Wert besitzt eine konkrete Quellenangabe mit prüfbarer Fundstelle.
 4. Vorläufige Werte sind sichtbar gekennzeichnet; fehlende Angaben und nicht zutreffende Bereiche werden ausgelassen.
 5. JSON-Datei und Hintergrund-Markdown sind korrekt zugeordnet, geladen und verarbeitet.
 6. Tabellen, Wertfelder, Tooltips und Akkordeons sind auf Desktop und Mobilgeräten bedienbar.
 7. Die Hintergrundgeschichte entspricht der freigegebenen Quelldatei.
 8. Die Seite enthält keine unbeabsichtigten Testhinweise oder Verweise auf isolierte Testdateien.
-## 7. Getrennte Freigabe von Hintergrundgeschichte und Charakterdaten
+## 7. Getrennte HGG-Freigabe und automatische Profilfreigabe
 
-Die Veröffentlichung einer Charakterseite setzt zwei voneinander unabhängige Freigaben voraus:
+Eine veröffentlichte Charakterseite benötigt zwei voneinander unabhängige Marker. Sie beziehen sich auf unterschiedliche Inhalte und haben unterschiedliche Voraussetzungen:
 
-- Die öffentliche Hintergrund-Markdown-Datei beginnt mit `<!-- dornfels-story: freigegeben -->`. Dieser Marker wird vom privaten HGG-Exporter ausschließlich für ausdrücklich veröffentlichte und hashgeprüfte Spielerfassungen ergänzt.
-- Das zugehörige JSON-Profil enthält auf oberster Ebene `publicationMarker`. Der Wert `dornfels-profile: nicht-freigegeben` hält die strukturierten Daten gesperrt; nur `dornfels-profile: freigegeben` erteilt die separate Profilfreigabe.
-- Startseite und Produktionsseiten-Renderer prüfen beide Marker sowie die Zuordnung der Profil-ID. Fehlt eine Freigabe oder kann sie nicht geprüft werden, bleibt die Charakterseite gesperrt.
-- Eine HGG-Freigabe ändert niemals den JSON-Marker. Die Profilfreigabe erfordert eine eigene ausdrückliche Entscheidung.
+- **Hintergrundgeschichte:** Die öffentliche Hintergrund-Markdown-Datei beginnt mit `<!-- dornfels-story: freigegeben -->`. Der private HGG-Exporter ergänzt diesen Marker ausschließlich für Spielerfassungen, die in `freigaben.json` ausdrücklich freigegeben und durch den passenden SHA-256-Wert an den konkreten Textstand gebunden sind. Neue HGGs werden nicht automatisch freigegeben.
+- **Charakterprofil:** Das JSON-Profil enthält auf oberster Ebene `publicationMarker`. Der Exporter setzt `dornfels-profile: freigegeben` automatisch, wenn jedes Profil vollständig mit dem gesicherten Parser-Rohdatenbestand übereinstimmt und der gesamte erwartete Profilbestand vorhanden ist. Bei fehlenden, doppelten oder abweichenden Daten wird der Marker nicht gesetzt und der Export bricht ab.
+- **Keine manuelle Profilfreigabe:** Es gibt kein separates Profilfreigabemanifest und keine zusätzliche manuelle Freigabeentscheidung für den Profilmarker. Der Marker bestätigt ausschließlich die vollständige, verlustfreie Parserübernahme.
+- **Unabhängige Prüfung:** Startseite und Produktionsseiten-Renderer prüfen beide Marker sowie die Zuordnung der Profil-ID. Fehlt einer der Marker oder kann die Zuordnung nicht geprüft werden, bleibt die Charakterseite gesperrt.
+- **Keine gegenseitige Übertragung:** Eine HGG-Freigabe setzt oder verändert niemals den Profilmarker. Die automatische Profilfreigabe setzt oder verändert niemals die HGG-Freigabe.
 
 Die Marker sind eine Anzeige- und Veröffentlichungslogik innerhalb der öffentlichen Spielerbibliothek, kein technischer Zugriffsschutz für öffentlich abrufbare Dateien.
