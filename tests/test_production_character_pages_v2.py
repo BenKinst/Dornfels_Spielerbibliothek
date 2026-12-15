@@ -39,6 +39,7 @@ class ProductionCharacterPageTests(unittest.TestCase):
                 self.assertIn(f'data-profile-src="../content/character-data-v2/{slug}.json"', page)
                 self.assertIn(f'data-background-src="../content/{slug}.md"', page)
                 self.assertIn('data-release-gate="required"', page)
+                self.assertIn(f'data-character-id="{slug}"', page)
                 self.assertIn('class="character-page-standard"', page)
                 self.assertIn('data-profile-title', page)
                 self.assertIn('data-profile-subtitle', page)
@@ -58,6 +59,7 @@ class ProductionCharacterPageTests(unittest.TestCase):
         self.assertIn("content/character-data-v2/", index)
         self.assertIn('page.dataset.releaseGate === "required"', renderer)
         self.assertIn("PROFILE_RELEASE_MARKER", renderer)
+        self.assertIn("d.profile.id !== page.dataset.characterId", renderer)
         self.assertIn("STORY_RELEASE_PATTERN.test(storyText)", renderer)
 
     def test_all_profiles_are_explicitly_locked_until_separate_approval(self):
