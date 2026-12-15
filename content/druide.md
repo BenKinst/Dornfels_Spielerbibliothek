@@ -1,3 +1,5 @@
+<!-- dornfels-story: freigegeben -->
+
 <!-- dornfels-story: automatisch-generiert output-sha256=a6ef6cd21153ff805d7d5eda769da4e29d7d316380e26eaf4a26cd3fb2aa41cb -->
 
 ## Die Stimme der Natur

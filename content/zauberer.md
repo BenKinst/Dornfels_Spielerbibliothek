@@ -1,3 +1,5 @@
+<!-- dornfels-story: freigegeben -->
+
 <!-- dornfels-story: automatisch-generiert output-sha256=3a2a777254064e9255750896be2de81f7fb677a2642b9462e5faec00e15f553e -->
 
 ## Wo Karten enden und Fragen beginnen

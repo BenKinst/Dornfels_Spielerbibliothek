@@ -1,3 +1,5 @@
+<!-- dornfels-story: freigegeben -->
+
 <!-- dornfels-story: automatisch-generiert output-sha256=57ddfcfed27bcbd165871e664072c76ebd90099cec365d09c63960bfe67e32a7 -->
 
 ## Zwischen Esse und Zorn

@@ -1,3 +1,5 @@
+<!-- dornfels-story: freigegeben -->
+
 <!-- dornfels-story: automatisch-generiert output-sha256=faba9432e9f77940082bbe1d1ea0f57774d1d75a6da3c46de89ed862b5056724 -->
 
 ## Was Hände bewahren können

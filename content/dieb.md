@@ -1,3 +1,5 @@
+<!-- dornfels-story: freigegeben -->
+
 <!-- dornfels-story: automatisch-generiert output-sha256=1d4ec8040adec4c1756173a1b63c3b86017486c6df2030cbf6a47292e02c606f -->
 
 ## Hinter dem Ladentisch

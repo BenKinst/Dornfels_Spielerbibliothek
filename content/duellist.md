@@ -1,3 +1,5 @@
+<!-- dornfels-story: freigegeben -->
+
 <!-- dornfels-story: automatisch-generiert output-sha256=32a357085aaae4865d030b81b364db50214870209974a9a219dfe6ba45e6de12 -->
 
 ## Ein Wort gilt
