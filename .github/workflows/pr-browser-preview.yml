@@ -73,7 +73,7 @@ jobs:
           raw_html = raw_page.read_text(encoding="utf-8")
           if 'data-profile-src="../../content/character-data-v2/zauberer.json"' not in raw_html:
               raise SystemExit("Die Rohdaten-Testseite verweist nicht auf das Profil v2.")
-          if 'data-background-src="../content/zauberer.md"' not in raw_html:
+          if 'data-background-src="../../content/zauberer.md"' not in raw_html:
               raise SystemExit("Die Rohdaten-Testseite verweist nicht auf die zugehörige Hintergrundgeschichte.")
           raw_data = json.loads(raw_profile.read_text(encoding="utf-8"))
           if raw_data.get("schemaVersion") != 2 or raw_data.get("profile", {}).get("name") != "Der Zauberer":
