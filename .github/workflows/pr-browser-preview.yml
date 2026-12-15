@@ -30,6 +30,14 @@ jobs:
             git push origin "HEAD:${{ github.event.pull_request.head.ref }}"
           fi
 
+      - name: Rohdaten-Schema v2 prüfen
+        run: |
+          python3 -m pip install jsonschema
+          python3 -m unittest discover -s tests -p 'test_character_profile_v2.py' -v
+
+      - name: Profilrenderer auf JavaScript-Syntax prüfen
+        run: node --check assets/character-profile-renderer.js
+
       - name: Zauberer-Testseite und Datenquellen prüfen
         run: |
           python3 - <<'PY'
