@@ -1,0 +1,59 @@
+import json
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+SLUGS = (
+    "heiler",
+    "zauberer",
+    "kopfgeldjaeger",
+    "dieb",
+    "waldlaeufer",
+    "duellist",
+    "druide",
+    "krieger",
+)
+
+
+class ProductionCharacterPageTests(unittest.TestCase):
+    def test_all_eight_pages_use_the_v2_renderer_and_approved_story_files(self):
+        index = (ROOT / "index.html").read_text(encoding="utf-8")
+        for slug in SLUGS:
+            with self.subTest(character=slug):
+                page_path = ROOT / "charaktere" / f"{slug}.html"
+                profile_path = ROOT / "content" / "character-data-v2" / f"{slug}.json"
+                story_path = ROOT / "content" / f"{slug}.md"
+                self.assertTrue(page_path.is_file(), f"Produktionsseite fehlt: {page_path}")
+                self.assertTrue(profile_path.is_file(), f"v2-Profil fehlt: {profile_path}")
+                self.assertTrue(story_path.is_file(), f"Hintergrundgeschichte fehlt: {story_path}")
+
+                page = page_path.read_text(encoding="utf-8")
+                profile = json.loads(profile_path.read_text(encoding="utf-8"))
+                story = story_path.read_text(encoding="utf-8")
+
+                self.assertEqual(2, profile.get("schemaVersion"))
+                self.assertEqual(slug, profile.get("profile", {}).get("id"))
+                self.assertEqual(15, len(profile.get("sourceData", {}).get("tables", [])))
+                self.assertIn(f'href="charaktere/{slug}.html"', index)
+                self.assertIn(f'data-profile-src="../content/character-data-v2/{slug}.json"', page)
+                self.assertIn(f'data-background-src="../content/{slug}.md"', page)
+                self.assertIn('class="character-page-standard"', page)
+                self.assertIn('data-profile-title', page)
+                self.assertIn('data-profile-subtitle', page)
+                self.assertIn('data-profile-content', page)
+                self.assertIn('../assets/character-profile-renderer.js', page)
+                self.assertIn('../assets/eigenschaftsfarben.js', page)
+                self.assertIn('dornfels-story: automatisch-generiert output-sha256=', story)
+                self.assertNotIn('Der freigegebene Hintergrundtext wird hier ergänzt', page)
+                self.assertNotIn('Diese Seite ist ein Gestaltungsgerüst', page)
+
+    def test_v2_renderer_groups_original_sections_without_showing_private_source_path(self):
+        renderer = (ROOT / "assets" / "character-profile-renderer.js").read_text(encoding="utf-8")
+        self.assertIn("const sections = new Map()", renderer)
+        self.assertIn("sourceTable.section.slice(1)", renderer)
+        self.assertNotIn("Quelldokument:", renderer)
+        self.assertIn("target.append(rawDataContent(d.sourceData))", renderer)
+
+
+if __name__ == "__main__":
+    unittest.main()
