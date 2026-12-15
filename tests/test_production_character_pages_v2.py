@@ -49,7 +49,7 @@ class ProductionCharacterPageTests(unittest.TestCase):
 
     def test_v2_renderer_groups_original_sections_without_showing_private_source_path(self):
         renderer = (ROOT / "assets" / "character-profile-renderer.js").read_text(encoding="utf-8")
-        self.assertIn("const sections = new Map()", renderer)
+        self.assertIn("const groups = new Map()", renderer)
         self.assertIn("sourceTable.section.slice(1)", renderer)
         self.assertNotIn("Quelldokument:", renderer)
         self.assertIn("target.append(rawDataContent(d.sourceData))", renderer)
