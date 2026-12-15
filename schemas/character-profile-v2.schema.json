@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Dornfels-Charakterprofil Version 2 – vollständige Parser-Rohdaten",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "profile",
+    "sourceData"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 2
+    },
+    "profile": {
+      "$ref": "#/$defs/profile"
+    },
+    "sourceData": {
+      "$ref": "#/$defs/sourceData"
+    }
+  },
+  "$defs": {
+    "profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string"
+        },
+        "people": {
+          "type": "string"
+        },
+        "profession": {
+          "type": "string"
+        },
+        "portrait": {
+          "type": "string"
+        },
+        "portraitAlt": {
+          "type": "string"
+        }
+      }
+    },
+    "sourceData": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "tables"
+      ],
+      "properties": {
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tables": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/table"
+          }
+        }
+      }
+    },
+    "table": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "section",
+        "headers",
+        "rows"
+      ],
+      "properties": {
+        "section": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "headers": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/row"
+          }
+        }
+      }
+    },
+    "row": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "type": "string",
+        "minLength": 1
+      },
+      "additionalProperties": {
+        "type": "string"
+      }
+    }
+  }
+}
