@@ -5,7 +5,7 @@
   "name": "Der Heiler",
   "people": "Peredhil (Halbelf), sterbliche Linie",
   "profession": "Heiler",
-  "portrait": "../assets/Heiler_Beruf.jpg",
+  "portrait": "../../assets/Heiler_Beruf.jpg",
   "portraitAlt": "Ein Heiler versorgt einen verwundeten Kämpfer auf einem Schlachtfeld"
 }
 dornfels-data:end -->
