@@ -403,6 +403,7 @@
     image.alt = labels[kind];
     wrapper.append(image);
     parent.append(wrapper);
+    return wrapper;
   }
   function rawTableCard(sourceTable, title, options = {}) {
     if (!sourceTable || !Array.isArray(sourceTable.rows) || !sourceTable.rows.length) return null;
@@ -505,26 +506,41 @@
       const dice = options.diceForRow ? options.diceForRow(row) : null;
       const valueTooltip = options.valueTooltip ? options.valueTooltip(row) : "";
       const initiativeRoll = dice === "w6" && label === "Initiative"
-        ? /^(\\d+)\\s*W(?:6)?(.*)$/i.exec(valueText.trim())
+        ? /^(\d+)\s*W(?:6)?(.*)$/i.exec(valueText.trim())
         : null;
+      if (valueTooltip) { value.dataset.tip = valueTooltip; value.tabIndex = 0; }
+      field.append(value);
       if (initiativeRoll) {
-        // Die dokumentierte W6-Anzahl und alle folgenden Modifikatoren bleiben unverändert sichtbar.
+        // Die Würfelgrafik ersetzt die Textnotation W6; Anzahl und Modifikator bleiben erhalten.
         value.textContent = initiativeRoll[1];
-        if (valueTooltip) { value.dataset.tip = valueTooltip; value.tabIndex = 0; }
-        field.append(value);
-        appendDiceImage(field, "w6", options.diceTooltips && options.diceTooltips.w6 || SHARED_TOOLTIPS.dice.initiative);
-        if (initiativeRoll[2]) field.append(document.createTextNode(initiativeRoll[2]));
-      } else {
-        if (valueTooltip) { value.dataset.tip = valueTooltip; value.tabIndex = 0; }
-        field.append(value);
-        if (dice === "w10") appendW10Pair(field, options.w10Tooltip);
-        else if (dice === "w6" || dice === "w20") {
-          appendDiceImage(field, dice, options.diceTooltips && options.diceTooltips[dice] || (
-            dice === "w6"
-              ? SHARED_TOOLTIPS.dice.rawDamage
-              : SHARED_TOOLTIPS.dice.rawProperty
-          ));
+        field.style.display = "grid";
+        labelNode.style.gridColumn = "1 / -1";
+        field.style.gridTemplateColumns = "max-content max-content max-content";
+        field.style.justifyContent = "start";
+        field.style.alignItems = "center";
+        field.style.columnGap = "6px";
+        const diceNode = appendDiceImage(field, "w6", options.diceTooltips && options.diceTooltips.w6 || SHARED_TOOLTIPS.dice.initiative);
+        diceNode.style.gridColumn = "auto";
+        if (initiativeRoll[2]) {
+          const modifier = el("span", "initiative-modifier", initiativeRoll[2].trim());
+          modifier.style.gridColumn = "auto";
+          field.append(modifier);
         }
+      } else if (dice === "w10") {
+        appendW10Pair(field, options.w10Tooltip);
+      } else if (dice === "w6" || dice === "w20") {
+        field.style.display = "grid";
+        labelNode.style.gridColumn = "1 / -1";
+        field.style.gridTemplateColumns = "max-content max-content";
+        field.style.justifyContent = "start";
+        field.style.alignItems = "center";
+        field.style.columnGap = "6px";
+        const diceNode = appendDiceImage(field, dice, options.diceTooltips && options.diceTooltips[dice] || (
+          dice === "w6"
+            ? SHARED_TOOLTIPS.dice.rawDamage
+            : SHARED_TOOLTIPS.dice.rawProperty
+        ));
+        diceNode.style.gridColumn = "auto";
       }
       const details = (options.detailFields || [])
         .filter(key => row[key] !== undefined && row[key] !== null && row[key] !== "");
