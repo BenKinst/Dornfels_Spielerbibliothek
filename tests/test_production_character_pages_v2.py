@@ -98,7 +98,7 @@ class ProductionCharacterPageTests(unittest.TestCase):
 
     def test_v2_renderer_uses_semantic_sections_without_changing_source_values(self):
         renderer = (ROOT / "assets" / "character-profile-renderer.js").read_text(encoding="utf-8")
-        self.assertIn("function rawDataContent(sourceData, tooltipData = {})", renderer)
+        self.assertIn("function rawDataContent(sourceData, tooltipData = {}, spellLexiconByName = new Map())", renderer)
         self.assertIn('addMain("Eigenschaften"', renderer)
         self.assertIn('addMain("Fertigkeiten"', renderer)
         self.assertIn('addMain("Magie"', renderer)
@@ -435,7 +435,7 @@ class ProductionCharacterPageTests(unittest.TestCase):
                 entry,
             )
         renderer = (ROOT / "assets" / "character-profile-renderer.js").read_text(encoding="utf-8")
-        self.assertIn("function rawDataContent(sourceData, tooltipData = {})", renderer)
+        self.assertIn("function rawDataContent(sourceData, tooltipData = {}, spellLexiconByName = new Map())", renderer)
         self.assertIn("const tooltipFor = (table, row, field) =>", renderer)
         self.assertIn("rawDataContent(d.sourceData, d.tooltips || {})", renderer)
 
