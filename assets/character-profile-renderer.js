@@ -33,9 +33,7 @@
     page.dataset.backgroundSrc = "../content/" + requestedId + ".md";
     page.dataset.releaseGate = "required";
     const title = document.querySelector("[data-profile-title]");
-    const subtitle = document.querySelector("[data-profile-subtitle]");
     if (title) title.textContent = characterLabel;
-    if (subtitle) subtitle.textContent = "Charakterprofil wird geladen …";
     document.title = characterLabel + " – Die Helden von Dornfels";
   }
   const PROFILE_RELEASE_MARKER = "dornfels-profile: freigegeben";
@@ -240,10 +238,8 @@
   }
   function header(profile) {
     const title = document.querySelector("[data-profile-title]");
-    const subtitle = document.querySelector("[data-profile-subtitle]");
     const image = document.querySelector("[data-profile-image]");
     if (title) title.textContent = profile.title || profile.name || "Charakterprofil";
-    if (subtitle) subtitle.textContent = [profile.people, profile.profession].filter(Boolean).join(" · ");
     if (image) {
       if (profile.portrait) {
         image.src = new URL(profile.portrait, new URL(page.dataset.profileSrc, location.href)).href;
