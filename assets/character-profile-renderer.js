@@ -300,17 +300,35 @@
     const wealth=valueGroup("Vermögen",e.wealth,"sheet-grid sheet-grid-4"); if(wealth) root.append(wealth);
     return root;
   }
-  function rawTableCard(sourceTable, title) {
+  function appendDiceImage(parent, kind, tooltip) {
+    const labels = { w6: "W6", w20: "W20" };
+    const files = { w6: "w6.png", w20: "w20.png" };
+    const wrapper = el("span", "dice-tooltip");
+    wrapper.dataset.tip = tooltip;
+    wrapper.dataset.diceTip = tooltip;
+    wrapper.tabIndex = 0;
+    wrapper.setAttribute("role", "img");
+    wrapper.setAttribute("aria-label", tooltip);
+    const image = el("img", "dice-icon " + kind);
+    image.src = "../assets/wuerfel/" + files[kind];
+    image.alt = labels[kind];
+    wrapper.append(image);
+    parent.append(wrapper);
+  }
+  function rawTableCard(sourceTable, title, options = {}) {
+    if (!sourceTable || !Array.isArray(sourceTable.rows) || !sourceTable.rows.length) return null;
     const card = el("div", "sheet-card");
-    const cardTitle = title === undefined ? sourceTable.section.slice(1).join(" / ") : title;
-    if (cardTitle) card.append(el("h3", "", cardTitle));
+    if (title) card.append(el("h3", "", title));
     const wrap = el("div", "table-scroll");
     const table = el("table", "sheet-table");
+    if (options.wideFirst) table.dataset.tableVariant = "wide-first";
     const head = document.createElement("thead");
     const headerRow = document.createElement("tr");
     sourceTable.headers.forEach(label => {
       const th = el("th", "", label);
       th.scope = "col";
+      const tip = options.headerTooltips && options.headerTooltips[label];
+      if (tip) { th.dataset.tip = tip; th.tabIndex = 0; }
       headerRow.append(th);
     });
     head.append(headerRow);
@@ -320,7 +338,19 @@
       const row = document.createElement("tr");
       sourceTable.headers.forEach(header => {
         const cell = document.createElement("td");
-        cell.textContent = sourceRow[header];
+        const value = sourceRow[header] == null ? "" : sourceRow[header];
+        const valueNode = el("span", "", value);
+        const tooltip = options.cellTooltip ? options.cellTooltip(header, sourceRow) : "";
+        if (tooltip) { valueNode.dataset.tip = tooltip; valueNode.tabIndex = 0; }
+        cell.append(valueNode);
+        const dice = options.diceForCell ? options.diceForCell(header, sourceRow) :
+          (options.diceColumns && options.diceColumns[header]);
+        if (dice === "w10") appendW10Pair(cell, options.w10Tooltip);
+        else if (dice === "w6" || dice === "w20") appendDiceImage(cell, dice, options.diceTooltips && options.diceTooltips[dice] || (
+          dice === "w6"
+            ? "Schadenswurf: Wirf einen W6. Ein angegebener Schadensbonus wird anschließend addiert."
+            : "Eigenschaftsprobe: Wirf einen W20. Der Wurf gelingt, wenn das Ergebnis höchstens deinem Eigenschaftswert entspricht."
+        ));
         row.append(cell);
       });
       body.append(row);
@@ -330,54 +360,194 @@
     card.append(wrap);
     return card;
   }
+  function rawValueGrid(sourceTable, labelKey, valueKey, gridClass = "sheet-grid sheet-grid-3") {
+    if (!sourceTable || !Array.isArray(sourceTable.rows) || !sourceTable.rows.length) return null;
+    const grid = el("div", gridClass);
+    sourceTable.rows.forEach(row => {
+      const field = el("div", "sheet-field");
+      field.append(el("span", "", row[labelKey] == null ? "" : row[labelKey]));
+      field.append(el("strong", "", row[valueKey] == null ? "" : row[valueKey]));
+      grid.append(field);
+    });
+    return grid;
+  }
+  function sourceBreakdown(row, fields) {
+    const parts = fields
+      .filter(field => row[field] !== undefined && row[field] !== "")
+      .map(field => field + ": " + row[field]);
+    if (!parts.length) return "";
+    return "Aufschlüsselung der übernommenen Quelldaten: " + parts.join("; ") +
+      ". Die Angaben werden unverändert gezeigt; der Renderer berechnet daraus keinen Endwert.";
+  }
   function rawDataContent(sourceData) {
     const content = el("div", "profile-section-content");
-    // Die Rohdatentabellen bleiben unverändert und in Quellreihenfolge.
-    // Nur ihre sichtbare Gruppierung folgt der Hierarchie der JSON-Testseite.
-    const mainTitles = {
-      A: "Eigenschaften",
-      B: "Eigenschaften",
-      C: "Fertigkeiten",
-      D: "Sprachen",
-      E: "Ausrüstung",
-      F: "Magie"
-    };
-    const groups = new Map();
+    const sections = new Map([["A", []], ["B", []], ["C", []], ["D", []], ["E", []], ["F", []]]);
     sourceData.tables.forEach(sourceTable => {
       const code = sourceTable.section[0].trim().charAt(0);
-      const title = mainTitles[code];
-      if (!title) throw Error("Nicht zugeordneter Quellabschnitt: " + sourceTable.section[0]);
-      if (!groups.has(title)) groups.set(title, []);
-      groups.get(title).push(sourceTable);
+      if (!sections.has(code)) throw Error("Nicht zugeordneter Quellabschnitt: " + sourceTable.section[0]);
+      sections.get(code).push(sourceTable);
     });
-    const sectionHeading = sourceTable => sourceTable.section.length > 1
+    const sectionLabel = sourceTable => sourceTable.section.length > 1
       ? sourceTable.section.slice(1).join(" / ")
       : sourceTable.section[0].replace(/^[A-F]\.\s*/, "");
-    let sectionIndex = 0;
-    groups.forEach((tables, title) => {
-      const sectionContent = el("div", "profile-section-content");
-      if (title === "Fertigkeiten") {
-        const nested = el("div", "nested-accordion skill-tabs");
-        tables.forEach((sourceTable, index) => {
-          const groupContent = el("div", "profile-skill-group");
-          groupContent.append(rawTableCard(sourceTable, ""));
-          const subsection = subAccordion(
-            sectionHeading(sourceTable),
-            groupContent,
-            "profile-raw-skill-" + index
-          );
-          if (subsection) nested.append(subsection);
+    const findTable = (code, matcher) => sections.get(code).find(table => matcher(sectionLabel(table)));
+    const addSub = (parent, title, child, id) => {
+      if (!child) return;
+      const item = subAccordion(title, child, id);
+      if (item) parent.append(item);
+    };
+    const addMain = (title, child, id) => {
+      const item = accordion(title, child, id);
+      if (item) content.append(item);
+    };
+
+    // Eigenschaften: Stammdaten, Körperdaten, Eigenschaften und Lebenswerte.
+    const attributeContent = el("div", "profile-section-content");
+    const attributeNested = el("div", "nested-accordion");
+    const profileTable = findTable("A", label => label === "Charakterprofil");
+    if (profileTable) {
+      const grid = rawValueGrid(profileTable, "Feld", "Wert");
+      addSub(attributeNested, "Charakterdaten", grid, "profile-v2-character-data");
+    }
+    const bodyTable = findTable("A", label => label === "Körperdaten");
+    if (bodyTable) {
+      const card = rawTableCard(bodyTable, "");
+      addSub(attributeNested, "Körperdaten", card, "profile-v2-body-data");
+    }
+    const propertyTable = findTable("B", label => label === "Eigenschaften und Grundwerte");
+    if (propertyTable) {
+      const primary = new Set(["Stärke", "Ausdauer", "Geschick/ Gewandtheit", "Intelligenz", "Intuition"]);
+      const card = rawTableCard(propertyTable, "", {
+        diceForCell: (header, row) => header === "Eigenschaft" && primary.has(row["Eigenschaft"]) ? "w20" : null,
+        cellTooltip: (header, row) => header === "Grundwert"
+          ? sourceBreakdown(row, ["Grundwert", "Weitere Boni", "Weitere Mali", "Belastungsmalus", "Behinderungsmalus"])
+          : ""
+      });
+      addSub(attributeNested, "Eigenschaften & Grundwerte", card, "profile-v2-attributes");
+    }
+    const lifeTable = findTable("B", label => label === "Lebenswerte");
+    if (lifeTable) {
+      const grid = rawValueGrid(lifeTable, "Lebenswert", "Wert", "sheet-grid sheet-grid-4");
+      addSub(attributeNested, "Lebenswerte", grid, "profile-v2-life-values");
+    }
+    attributeContent.append(attributeNested);
+    addMain("Eigenschaften", attributeContent, "profile-v2-attributes-main");
+
+    // Fertigkeiten: Gruppenzuschläge und Fertigkeiten bleiben getrennt; es werden keine Endwerte errechnet.
+    const skillContent = el("div", "profile-section-content");
+    const skillNested = el("div", "nested-accordion skill-tabs");
+    const modifierTable = findTable("C", label => label === "Modifikatoren der Fertigkeitsgruppen");
+    if (modifierTable) {
+      addSub(skillNested, "Modifikatoren der Fertigkeitsgruppen",
+        rawTableCard(modifierTable, ""), "profile-v2-skill-modifiers");
+    }
+    const skillTable = findTable("C", label => label === "Fertigkeiten");
+    if (skillTable) {
+      const groups = new Map();
+      skillTable.rows.forEach(row => {
+        const group = row["Fertigkeitsgruppe"] || "Nicht zugeordnet";
+        if (!groups.has(group)) groups.set(group, []);
+        groups.get(group).push(row);
+      });
+      let groupIndex = 0;
+      groups.forEach((rows, groupName) => {
+        const headers = skillTable.headers.filter(header => header !== "Fertigkeitsgruppe");
+        const groupedTable = {
+          section: skillTable.section,
+          headers,
+          rows: rows.map(row => Object.fromEntries(headers.map(header => [header, row[header]])))
+        };
+        const card = rawTableCard(groupedTable, "", {
+          diceColumns: { "Fertigkeit": "w10" },
+          w10Tooltip: "Fertigkeitsprobe: Der Prozentwurf wird mit zwei W10 gebildet. Die Quelldaten zeigen hier Grundwert und dokumentierte Boni getrennt; der Renderer berechnet keinen Fertigkeitsendwert.",
+          cellTooltip: (header, row) => header === "Grundwert"
+            ? sourceBreakdown(row, ["Grundwert", "Berufs-/Rassenbonus", "Individuelle Steigerungen"])
+            : ""
         });
-        sectionContent.append(nested);
-      } else {
-        tables.forEach(sourceTable => {
-          const heading = title === "Sprachen" ? "" : sectionHeading(sourceTable);
-          sectionContent.append(rawTableCard(sourceTable, heading));
-        });
-      }
-      const section = accordion(title, sectionContent, "profile-raw-section-" + sectionIndex++);
-      if (section) content.append(section);
-    });
+        addSub(skillNested, groupName, card, "profile-v2-skill-group-" + groupIndex++);
+      });
+    }
+    const specializationTable = findTable("C", label => label === "Handwerksspezialisierungen");
+    if (specializationTable) {
+      addSub(skillNested, "Handwerksspezialisierungen",
+        rawTableCard(specializationTable, ""), "profile-v2-specializations");
+    }
+    const languageTable = sections.get("D")[0];
+    if (languageTable) {
+      const grid = rawValueGrid(languageTable, "Sprache", "Wert", "sheet-grid sheet-grid-3");
+      addSub(skillNested, "Sprachen", grid, "profile-v2-languages");
+    }
+    skillContent.append(skillNested);
+    addMain("Fertigkeiten", skillContent, "profile-v2-skills-main");
+
+    // Magie: Listen und Zauber werden nach den originalen Spruchlisten gruppiert.
+    const magicContent = el("div", "profile-section-content");
+    const magicNested = el("div", "nested-accordion");
+    const magicSkills = findTable("F", label => label === "Magische Fertigkeiten");
+    if (magicSkills) {
+      addSub(magicNested, "Magische Fertigkeiten",
+        rawTableCard(magicSkills, "", {
+          diceColumns: { "Wert": "w10" },
+          w10Tooltip: "Magische Fertigkeitsprobe: Der Prozentwurf wird mit zwei W10 gebildet. Der angezeigte Wert stammt unverändert aus den Quelldaten."
+        }), "profile-v2-magic-skills");
+    }
+    const spellLists = findTable("F", label => label === "Erlernte Spruchlisten");
+    if (spellLists) {
+      const listCard = el("div", "sheet-card");
+      const list = document.createElement("ul");
+      spellLists.rows.forEach(row => list.append(el("li", "", row["Spruchliste"] || "")));
+      listCard.append(list);
+      addSub(magicNested, "Erlernte Spruchlisten", listCard, "profile-v2-spell-lists");
+    }
+    const spellTable = findTable("F", label => label === "Erlernte Zauber");
+    if (spellTable) {
+      const lists = new Map();
+      spellTable.rows.forEach(row => {
+        const listName = row["Spruchliste"] || "Nicht zugeordnet";
+        if (!lists.has(listName)) lists.set(listName, []);
+        lists.get(listName).push(row);
+      });
+      let spellIndex = 0;
+      lists.forEach((rows, listName) => {
+        const headers = spellTable.headers.filter(header => header !== "Spruchliste");
+        const groupedTable = {
+          section: spellTable.section,
+          headers,
+          rows: rows.map(row => Object.fromEntries(headers.map(header => [header, row[header]])))
+        };
+        addSub(magicNested, listName, rawTableCard(groupedTable, "", { wideFirst: true }),
+          "profile-v2-spell-group-" + spellIndex++);
+      });
+    }
+    magicContent.append(magicNested);
+    addMain("Magie", magicContent, "profile-v2-magic-main");
+
+    // Ausrüstung: alle vier Originaltabellen bleiben vollständig erhalten.
+    const equipmentContent = el("div", "profile-section-content");
+    const equipmentNested = el("div", "nested-accordion");
+    const weapons = findTable("E", label => label === "Waffen");
+    if (weapons) {
+      addSub(equipmentNested, "Waffen", rawTableCard(weapons, "", {
+        diceColumns: {
+          "Angriff": "w10",
+          "Angriff (belastet)": "w10",
+          "Parade": "w10",
+          "Parade (belastet)": "w10",
+          "Schaden": "w6"
+        },
+        w10Tooltip: "Angriffs- und Paradewurf: Der Prozentwurf wird mit zwei W10 gebildet. Der angezeigte Prozentwert wird unverändert aus den Quelldaten übernommen.",
+        wideFirst: true
+      }), "profile-v2-weapons");
+    }
+    const armor = findTable("E", label => label === "Rüstungen");
+    if (armor) addSub(equipmentNested, "Rüstung und Schutz", rawTableCard(armor, ""), "profile-v2-armor");
+    const possessions = findTable("E", label => label === "Sonstige Ausrüstung");
+    if (possessions) addSub(equipmentNested, "Besitz", rawTableCard(possessions, ""), "profile-v2-possessions");
+    const wealth = findTable("E", label => label === "Vermögen");
+    if (wealth) addSub(equipmentNested, "Vermögen", rawTableCard(wealth, ""), "profile-v2-wealth");
+    equipmentContent.append(equipmentNested);
+    addMain("Ausrüstung", equipmentContent, "profile-v2-equipment-main");
+
     return content;
   }
   async function run() {
