@@ -165,7 +165,7 @@ class ProductionCharacterPageTests(unittest.TestCase):
         self.assertIn('"E|Rüstungen|Rüstungsschutz"', renderer)
         self.assertIn('"E|Rüstungen|Behinderung"', renderer)
         self.assertIn('"E|Sonstige Ausrüstung|Gesamtbelastung"', renderer)
-        self.assertIn("SHARED_TOOLTIPS.dice.property", renderer)
+        self.assertIn("SHARED_TOOLTIPS.dice.rawProperty", renderer)
         self.assertIn("SHARED_TOOLTIPS.dice.attackParry", renderer)
 
         # Die gemeinsamen Texte gelten profilübergreifend; individuelle Einträge bleiben in den JSON-Daten.
