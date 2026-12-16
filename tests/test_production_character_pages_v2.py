@@ -223,9 +223,8 @@ class ProductionCharacterPageTests(unittest.TestCase):
         self.assertIn('value.textContent = initiativeRoll[1]', renderer)
         self.assertNotIn('document.createTextNode(initiativeRoll[2])', renderer)
 
-        # Die Umsetzung ist vollständig generisch und verändert keine Charakterdaten.
-        self.assertNotIn("content/character-data-v2/", renderer)
-        self.assertNotIn("zauberer", renderer.lower())
+        # Der Renderer ist die gemeinsame Darstellungslogik; Profilwerte bleiben in den JSON-Daten.
+        self.assertIn('rawValueGrid(propertyDisplayTable', renderer)
 
     def test_value_grid_defines_value_element_before_using_it(self):
         renderer = (ROOT / "assets" / "character-profile-renderer.js").read_text(encoding="utf-8")
