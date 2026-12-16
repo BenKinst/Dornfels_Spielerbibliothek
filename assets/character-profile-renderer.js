@@ -500,6 +500,8 @@
       if (options.scaleValues && isNumeric) valueClasses.push("skill-scale-candidate");
       const isScaledAttribute = attributeScaleValues.has(label);
       if (isScaledAttribute) valueClasses.push("attribute-scale-value");
+      const value = el("strong", valueClasses.join(" "), valueText);
+      if (isScaledAttribute) value.dataset.attributeScale = "";
       const dice = options.diceForRow ? options.diceForRow(row) : null;
       const valueTooltip = options.valueTooltip ? options.valueTooltip(row) : "";
       const initiativeRoll = dice === "w6" && label === "Initiative"

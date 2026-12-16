@@ -210,6 +210,16 @@ class ProductionCharacterPageTests(unittest.TestCase):
         self.assertIn('rawValueGrid(wealth, "Geldart", "Anzahl"', renderer)
         self.assertNotIn("profileDetails(", renderer)
 
+    def test_value_grid_defines_value_element_before_using_it(self):
+        renderer = (ROOT / "assets" / "character-profile-renderer.js").read_text(encoding="utf-8")
+        start = renderer.index("function rawValueGrid(")
+        end = renderer.index("\n  function sourceBreakdown(", start)
+        value_grid = renderer[start:end]
+        definition = 'const value = el("strong", valueClasses.join(" "), valueText);'
+        self.assertIn(definition, value_grid)
+        self.assertLess(value_grid.index(definition), value_grid.index("value.textContent = initiativeRoll[1]"))
+        self.assertLess(value_grid.index(definition), value_grid.index("field.append(value)"))
+
     def test_evasion_and_initiative_values_show_their_dice_symbols(self):
         renderer = (ROOT / "assets" / "character-profile-renderer.js").read_text(encoding="utf-8")
         self.assertIn('row["Eigenschaft"] === "Ausweichen") return "w20"', renderer)
