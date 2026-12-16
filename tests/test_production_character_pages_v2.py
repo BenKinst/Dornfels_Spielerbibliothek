@@ -74,37 +74,27 @@ class ProductionCharacterPageTests(unittest.TestCase):
             with self.subTest(character=slug):
                 self.assertEqual("dornfels-profile: freigegeben", profile["publicationMarker"])
 
-    def test_v2_renderer_groups_original_sections_without_showing_private_source_path(self):
+    def test_v2_renderer_uses_semantic_sections_without_changing_source_values(self):
         renderer = (ROOT / "assets" / "character-profile-renderer.js").read_text(encoding="utf-8")
-        self.assertIn("const groups = new Map()", renderer)
+        self.assertIn("function rawDataContent(sourceData)", renderer)
+        self.assertIn('addMain("Eigenschaften"', renderer)
+        self.assertIn('addMain("Fertigkeiten"', renderer)
+        self.assertIn('addMain("Magie"', renderer)
+        self.assertIn('addMain("Ausrüstung"', renderer)
+        self.assertIn('label === "Charakterprofil"', renderer)
+        self.assertIn('label === "Körperdaten"', renderer)
+        self.assertIn('label === "Eigenschaften und Grundwerte"', renderer)
+        self.assertIn('label === "Lebenswerte"', renderer)
+        self.assertIn('label === "Modifikatoren der Fertigkeitsgruppen"', renderer)
+        self.assertIn('label === "Fertigkeiten"', renderer)
+        self.assertIn('label === "Erlernte Zauber"', renderer)
+        self.assertIn('label === "Waffen"', renderer)
         self.assertIn("sourceTable.section.slice(1)", renderer)
-        self.assertNotIn("Quelldokument:", renderer)
         self.assertIn("target.append(rawDataContent(d.sourceData))", renderer)
-
-
-    def test_v2_renderer_uses_json_test_page_hierarchy_for_complete_raw_data(self):
-        renderer = (ROOT / "assets" / "character-profile-renderer.js").read_text(encoding="utf-8")
-        for code, title in (
-            ("A", "Eigenschaften"),
-            ("B", "Eigenschaften"),
-            ("C", "Fertigkeiten"),
-            ("D", "Sprachen"),
-            ("E", "Ausrüstung"),
-            ("F", "Magie"),
-        ):
-            with self.subTest(section=code):
-                self.assertIn(f'{code}: "{title}"', renderer)
-
-        self.assertIn('el("div", "nested-accordion skill-tabs")', renderer)
-        self.assertIn("subAccordion(", renderer)
-        self.assertIn("sourceData.tables.forEach(sourceTable => {", renderer)
-        self.assertIn("groups.get(title).push(sourceTable)", renderer)
-        self.assertIn("rawTableCard(sourceTable, heading)", renderer)
-        self.assertIn("in Quellreihenfolge", renderer)
+        self.assertNotIn("Quelldokument:", renderer)
 
         for slug in SLUGS:
-            profile_path = ROOT / "content" / "character-data-v2" / f"{slug}.json"
-            profile = json.loads(profile_path.read_text(encoding="utf-8"))
+            profile = json.loads((ROOT / "content" / "character-data-v2" / f"{slug}.json").read_text(encoding="utf-8"))
             tables = profile["sourceData"]["tables"]
             self.assertEqual(15, len(tables), slug)
             self.assertTrue(all(isinstance(row, dict) for table in tables for row in table["rows"]), slug)
@@ -117,6 +107,28 @@ class ProductionCharacterPageTests(unittest.TestCase):
                 ),
                 slug,
             )
+
+    def test_renderer_restores_contextual_dice_and_source_breakdown_tooltips(self):
+        renderer = (ROOT / "assets" / "character-profile-renderer.js").read_text(encoding="utf-8")
+        self.assertIn("function appendDiceImage", renderer)
+        self.assertIn('diceColumns: { "Fertigkeit": "w10" }', renderer)
+        self.assertIn('"Angriff": "w10"', renderer)
+        self.assertIn('"Parade": "w10"', renderer)
+        self.assertIn('"Schaden": "w6"', renderer)
+        self.assertIn('header === "Eigenschaft"', renderer)
+        self.assertIn("sourceBreakdown(row", renderer)
+        self.assertIn("der Renderer berechnet daraus keinen Endwert", renderer)
+
+    def test_existing_profile_illustrations_are_valid_and_have_alt_text(self):
+        for slug in SLUGS:
+            profile = json.loads((ROOT / "content" / "character-data-v2" / f"{slug}.json").read_text(encoding="utf-8"))
+            details = profile["profile"]
+            if "portrait" not in details:
+                continue
+            image_path = (ROOT / "content" / "character-data-v2" / details["portrait"]).resolve()
+            with self.subTest(character=slug):
+                self.assertTrue(image_path.is_file(), f"Profilbild fehlt: {image_path}")
+                self.assertTrue(details.get("portraitAlt", "").strip(), "Profilbild benötigt Alternativtext")
 
 
 if __name__ == "__main__":
