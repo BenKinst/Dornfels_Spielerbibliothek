@@ -728,7 +728,11 @@
     const specializationTable = findTable("C", label => label === "Handwerksspezialisierungen");
     const hasSpecializationContent = specializationTable &&
       specializationTable.rows.some(row =>
-        Object.values(row).some(value => value != null && String(value).trim() !== "")
+        Object.values(row).some(value => {
+        if (value == null) return false;
+        const text = String(value).trim();
+        return text !== "" && text.toLocaleLowerCase("de") !== "nicht vorhanden";
+      })
       );
     if (hasSpecializationContent) {
       addSub(skillNested, "Handwerksspezialisierungen",
