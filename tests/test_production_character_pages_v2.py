@@ -228,7 +228,7 @@ class ProductionCharacterPageTests(unittest.TestCase):
         renderer = (ROOT / "assets" / "character-profile-renderer.js").read_text(encoding="utf-8")
         self.assertIn('W(?:6)?(.*)$/i.exec(valueText.trim())', renderer)
         start = renderer.index("function rawValueGrid(")
-        end = renderer.index("\\n  function sourceBreakdown(", start)
+        end = renderer.index("\n  function sourceBreakdown(", start)
         value_grid = renderer[start:end]
         self.assertIn('el("div", "sheet-value-roll")', value_grid)
         self.assertIn('rollRow.style.display = "inline-flex"', value_grid)
