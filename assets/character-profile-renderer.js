@@ -19,20 +19,24 @@
   });
   if (page.hasAttribute("data-profile-root")) {
     const requestedId = new URLSearchParams(location.search).get("id");
-    if (!requestedId || !Object.prototype.hasOwnProperty.call(CHARACTER_LABELS, requestedId)) {
+    if (!requestedId || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(requestedId)) {
       const target = page.querySelector("[data-profile-content]");
       target.textContent = "Dieses Charakterprofil ist nicht verfügbar. Bitte wähle einen Helden über die Übersicht aus.";
       return;
     }
+    const characterLabel = CHARACTER_LABELS[requestedId] || requestedId
+      .split("-")
+      .map(part => part.charAt(0).toUpperCase() + part.slice(1))
+      .join(" ");
     page.dataset.characterId = requestedId;
     page.dataset.profileSrc = "../content/character-data-v2/" + requestedId + ".json";
     page.dataset.backgroundSrc = "../content/" + requestedId + ".md";
     page.dataset.releaseGate = "required";
     const title = document.querySelector("[data-profile-title]");
     const subtitle = document.querySelector("[data-profile-subtitle]");
-    if (title) title.textContent = CHARACTER_LABELS[requestedId];
+    if (title) title.textContent = characterLabel;
     if (subtitle) subtitle.textContent = "Charakterprofil wird geladen …";
-    document.title = CHARACTER_LABELS[requestedId] + " – Die Helden von Dornfels";
+    document.title = characterLabel + " – Die Helden von Dornfels";
   }
   const PROFILE_RELEASE_MARKER = "dornfels-profile: freigegeben";
   const STORY_RELEASE_PATTERN = /^\uFEFF?\s*<!--\s*dornfels-story:\s*freigegeben\s*-->\s*([\s\S]*\S)\s*$/i;
@@ -583,7 +587,7 @@
   }
   async function run() {
     const r=await fetch(page.dataset.profileSrc,{cache:"no-store"});
-    if(r.status===404) throw Error("Für " + (CHARACTER_LABELS[page.dataset.characterId] || "diesen Beruf") + " ist derzeit noch kein veröffentlichtes Charakterprofil hinterlegt.");
+    if(r.status===404) throw Error("Für " + (CHARACTER_LABELS[page.dataset.characterId] || page.dataset.characterId || "diesen Beruf") + " ist derzeit noch kein veröffentlichtes Charakterprofil hinterlegt.");
     if(!r.ok) throw Error("JSON-Profildaten konnten nicht geladen werden.");
     const d=validate(await r.json());
     if (page.dataset.releaseGate === "required" && d.publicationMarker !== PROFILE_RELEASE_MARKER) {
