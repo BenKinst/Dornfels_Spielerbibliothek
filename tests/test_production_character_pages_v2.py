@@ -183,7 +183,7 @@ class ProductionCharacterPageTests(unittest.TestCase):
         registry_start = renderer.index("fields: Object.freeze({")
         registry_end = renderer.index("\n    })", registry_start)
         registry_source = renderer[registry_start:registry_end]
-        keys = re.findall(r'"([EF]\\|[^"]+)"\\s*:', registry_source)
+        keys = re.findall(r'"([EF]\|[^"]+)"\s*:', registry_source)
         self.assertTrue(keys, "Keine zentralen Feld-Tooltip-Schlüssel gefunden.")
 
         for slug in PROFILE_SLUGS:
