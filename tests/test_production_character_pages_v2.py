@@ -154,6 +154,39 @@ class ProductionCharacterPageTests(unittest.TestCase):
                 self.assertEqual("Maximum", body["headers"][2])
                 self.assertTrue(all(row["Minimum"] and row["Maximum"] for row in body["rows"]))
 
+    def test_attribute_modifiers_are_hidden_and_included_in_each_value_tooltip(self):
+        renderer = (ROOT / "assets" / "character-profile-renderer.js").read_text(encoding="utf-8")
+        self.assertIn('const breakdownFields = [', renderer)
+        self.assertIn('"Grundwert",', renderer)
+        self.assertIn('"Weitere Boni",', renderer)
+        self.assertIn('"Weitere Mali",', renderer)
+        self.assertIn('"Belastungsmalus",', renderer)
+        self.assertIn('"Behinderungsmalus"', renderer)
+        self.assertIn('const breakdown = sourceBreakdown(row, breakdownFields)', renderer)
+        self.assertIn('valueTooltip: row => {', renderer)
+        self.assertNotIn('detailFields,', renderer)
+        self.assertNotIn('detailTooltip: (row, field)', renderer)
+        self.assertIn('value.dataset.tip = valueTooltip', renderer)
+        self.assertIn('value.tabIndex = 0', renderer)
+
+        for slug in PROFILE_SLUGS:
+            profile = json.loads((ROOT / "content" / "character-data-v2" / f"{slug}.json").read_text(encoding="utf-8"))
+            properties = next(
+                table for table in profile["sourceData"]["tables"]
+                if table["section"] == ["B. Eigenschaften und Grundwerte"]
+            )
+            expected_fields = {
+                "Eigenschaft", "Grundwert", "Weitere Boni", "Weitere Mali",
+                "Belastungsmalus", "Behinderungsmalus"
+            }
+            with self.subTest(character=slug):
+                self.assertTrue(expected_fields.issubset(set(properties["headers"])))
+                self.assertTrue(properties["rows"])
+                self.assertTrue(all(
+                    all(row.get(field) not in (None, "") for field in expected_fields)
+                    for row in properties["rows"]
+                ))
+
     def test_renderer_restores_contextual_dice_and_source_breakdown_tooltips(self):
         renderer = (ROOT / "assets" / "character-profile-renderer.js").read_text(encoding="utf-8")
         self.assertIn("function appendDiceImage", renderer)
