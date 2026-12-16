@@ -544,8 +544,7 @@
       });
       let groupIndex = 0;
       groups.forEach((rows, groupName) => {
-        const headers = ["Fertigkeit", "Grundwert", "Berufs-/Rassenbonus", "Individuelle Steigerungen"]
-          .filter(header => skillTable.headers.includes(header));
+        const headers = skillTable.headers.filter(header => header !== "Fertigkeitsgruppe");
         const groupedTable = {
           section: skillTable.section,
           headers,
@@ -608,7 +607,7 @@
       });
       let spellIndex = 0;
       lists.forEach((rows, listName) => {
-        const headers = ["Zauber", "Spruchstufe"].filter(header => spellTable.headers.includes(header));
+        const headers = spellTable.headers.filter(header => header !== "Spruchliste");
         const groupedTable = {
           section: spellTable.section,
           headers,
@@ -647,7 +646,7 @@
     if (wealth) {
       addSub(equipmentNested, "Vermögen",
         rawValueGrid(wealth, "Geldart", "Anzahl", "sheet-grid sheet-grid-4", {
-          detailFields: ["Belastung"]
+          detailFields: wealth.headers.filter(header => header !== "Geldart" && header !== "Anzahl")
         }), "profile-v2-wealth");
     }
     equipmentContent.append(equipmentNested);
