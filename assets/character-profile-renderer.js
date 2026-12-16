@@ -439,6 +439,12 @@
         const cell = document.createElement("td");
         const rawValue = sourceRow[header];
         const value = rawValue == null ? "" : String(rawValue);
+        const customCellContent = options.renderCell ? options.renderCell(header, sourceRow, value) : null;
+        if (customCellContent) {
+          cell.append(customCellContent);
+          row.append(cell);
+          return;
+        }
         const numericValue = value.trim().replace(",", ".");
         const isNumeric = numericValue !== "" && Number.isFinite(Number(numericValue));
         const classes = [];
@@ -784,7 +790,15 @@
           rows: rows.map(row => Object.fromEntries(headers.map(header => [header, row[header]])))
         };
         addSub(magicNested, listName,
-          rawTableCard(groupedTable, "", { wideFirst: true, columnOrder: ["Zauber", "Spruchstufe"], cellTooltip: (header, row) => tooltipFor(spellTable, row, header) }),
+          rawTableCard(groupedTable, "", {
+            wideFirst: true,
+            columnOrder: ["Zauber", "Spruchstufe"],
+            cellTooltip: (header, row) => tooltipFor(spellTable, row, header),
+            renderCell: (header, row, value) =>
+              header === "Zauber" && value.trim().toLocaleLowerCase("de") === "nicht vorhanden"
+                ? el("em", "spell-slot-unoccupied", "— Unbesetzt —")
+                : null
+          }),
           "profile-v2-spell-group-" + spellIndex++);
       });
     }
