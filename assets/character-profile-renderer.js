@@ -615,14 +615,23 @@
       }
       const propertyDisplayTable = { ...propertyTable, rows: propertyRows };
       const primary = ["Stärke", "Ausdauer", "Geschick/ Gewandtheit", "Intelligenz", "Intuition"];
-      const detailFields = propertyTable.headers.filter(header =>
-        header !== "Eigenschaft" && header !== "Grundwert");
+      const breakdownFields = [
+        "Grundwert",
+        "Weitere Boni",
+        "Weitere Mali",
+        "Belastungsmalus",
+        "Behinderungsmalus"
+      ];
       const grid = rawValueGrid(propertyDisplayTable, "Eigenschaft", "Grundwert",
         "sheet-grid sheet-grid-3", {
           attributeScaleValues: primary,
-          detailFields,
-          valueTooltip: row => tooltipFor(propertyTable, row, "Grundwert"),
-          detailTooltip: (row, field) => tooltipFor(propertyTable, row, field),
+          valueTooltip: row => {
+            const explanation = tooltipFor(propertyTable, row, "Grundwert");
+            const hasModifierFields = breakdownFields.slice(1).some(field =>
+              Object.prototype.hasOwnProperty.call(row, field));
+            const breakdown = hasModifierFields ? sourceBreakdown(row, breakdownFields) : "";
+            return [explanation, breakdown].filter(Boolean).join("\n\n");
+          },
           diceForRow: row => primary.includes(row["Eigenschaft"]) ? "w20" : null
         });
       addSub(attributeNested, "Eigenschaften & Grundwerte", grid, "profile-v2-attributes");
