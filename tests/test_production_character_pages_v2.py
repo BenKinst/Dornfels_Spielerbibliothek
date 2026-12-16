@@ -190,7 +190,7 @@ class ProductionCharacterPageTests(unittest.TestCase):
             )
         renderer = (ROOT / "assets" / "character-profile-renderer.js").read_text(encoding="utf-8")
         self.assertIn("function rawDataContent(sourceData, tooltipData = {})", renderer)
-        self.assertIn("tooltipFor(table, row, field)", renderer)
+        self.assertIn("const tooltipFor = (table, row, field) =>", renderer)
         self.assertIn("rawDataContent(d.sourceData, d.tooltips || {})", renderer)
 
     def test_existing_profile_illustrations_are_valid_and_have_alt_text(self):
