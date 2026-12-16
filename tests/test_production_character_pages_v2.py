@@ -176,6 +176,33 @@ class ProductionCharacterPageTests(unittest.TestCase):
                 self.assertIsInstance(profile.get("tooltips", {}).get("entries", []), list)
         self.assertLess(renderer.index("if (entry) {"), renderer.index("SHARED_TOOLTIPS.fields[sharedKey]"))
 
+    def test_shared_field_tooltip_keys_match_real_v2_tables_and_columns(self):
+        import re
+
+        renderer = (ROOT / "assets" / "character-profile-renderer.js").read_text(encoding="utf-8")
+        registry_start = renderer.index("fields: Object.freeze({")
+        registry_end = renderer.index("\n    })", registry_start)
+        registry_source = renderer[registry_start:registry_end]
+        keys = re.findall(r'"([EF]\\|[^"]+)"\\s*:', registry_source)
+        self.assertTrue(keys, "Keine zentralen Feld-Tooltip-Schlüssel gefunden.")
+
+        for slug in PROFILE_SLUGS:
+            profile = json.loads((ROOT / "content" / "character-data-v2" / f"{slug}.json").read_text(encoding="utf-8"))
+            tables = profile["sourceData"]["tables"]
+            for key in keys:
+                code, label, field = key.split("|", 2)
+                matching_tables = [
+                    table for table in tables
+                    if table["section"][0].strip().startswith(code + ".")
+                    and (table["section"][1] if len(table["section"]) > 1 else table["section"][0][3:].strip()) == label
+                ]
+                with self.subTest(character=slug, tooltip_key=key):
+                    self.assertTrue(matching_tables, f"Kein Quelltabellen-Match für {key}")
+                    self.assertTrue(
+                        any(field in table["headers"] for table in matching_tables),
+                        f"Spalte {field!r} fehlt für {key}",
+                    )
+
     def test_archived_zauberer_tooltips_are_preserved_and_mapped_without_changing_source_rows(self):
         archived = json.loads((ROOT / "_Archiv" / "content" / "zauberer.json").read_text(encoding="utf-8"))
         profile = json.loads((ROOT / "content" / "character-data-v2" / "zauberer.json").read_text(encoding="utf-8"))
