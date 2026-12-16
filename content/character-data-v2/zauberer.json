@@ -734,5 +734,898 @@
         ]
       }
     ]
+  },
+  "tooltips": {
+    "entries": [
+      {
+        "section": [
+          "A. Charakterprofil",
+          "Körperdaten"
+        ],
+        "match": {
+          "Merkmal": "Größe"
+        },
+        "field": "Merkmal",
+        "text": "Der Größenwert 11 entspricht laut Größentabelle einer Körpergröße von 1,31–1,40 m."
+      },
+      {
+        "section": [
+          "A. Charakterprofil",
+          "Körperdaten"
+        ],
+        "match": {
+          "Merkmal": "Gewicht"
+        },
+        "field": "Merkmal",
+        "text": "Aus dem Größenintervall 1,31–1,40 m berechnet; exakter Wert mangels festgelegter Körpergröße innerhalb dieses Intervalls offen."
+      },
+      {
+        "section": [
+          "B. Eigenschaften und Grundwerte"
+        ],
+        "match": {
+          "Eigenschaft": "Erscheinung"
+        },
+        "field": "Grundwert",
+        "text": "6 + W10: 7"
+      },
+      {
+        "section": [
+          "B. Eigenschaften und Grundwerte"
+        ],
+        "match": {
+          "Eigenschaft": "Größe"
+        },
+        "field": "Grundwert",
+        "text": "6 + W10: 5"
+      },
+      {
+        "section": [
+          "B. Eigenschaften und Grundwerte"
+        ],
+        "match": {
+          "Eigenschaft": "Reaktion"
+        },
+        "field": "Grundwert",
+        "text": "Abgerundet: (Intelligenz 16 + Gewandtheit 16) ÷ 2 = 16."
+      },
+      {
+        "section": [
+          "B. Eigenschaften und Grundwerte"
+        ],
+        "match": {
+          "Eigenschaft": "Initiative"
+        },
+        "field": "Grundwert",
+        "text": "Grundwurf 1W6 + Reaktion 16 + Stufe 1; Blitzreaktion erhöht die Initiative zusätzlich um 1W6."
+      },
+      {
+        "section": [
+          "B. Eigenschaften und Grundwerte"
+        ],
+        "match": {
+          "Eigenschaft": "Ausweichen"
+        },
+        "field": "Grundwert",
+        "text": "Abgerundet: (Ausdauer 10 + Gewandtheit 16) ÷ 4 + 3 = 9."
+      },
+      {
+        "section": [
+          "B. Eigenschaften und Grundwerte"
+        ],
+        "match": {
+          "Eigenschaft": "Tragkraft"
+        },
+        "field": "Grundwert",
+        "text": "Stärke 10 × 3 = 30 Belastungspunkte."
+      },
+      {
+        "section": [
+          "B. Eigenschaften und Grundwerte"
+        ],
+        "match": {
+          "Eigenschaft": "Bewegungsreichweite"
+        },
+        "field": "Grundwert",
+        "text": "Gewandtheit 16 ergibt 128,04 m/min bzw. 21,34 m je 10-Sekunden-Kampfrunde; Größenmodifikator 0."
+      },
+      {
+        "section": [
+          "B. Eigenschaften und Grundwerte"
+        ],
+        "match": {
+          "Eigenschaft": "Bewegungsreichweite"
+        },
+        "field": "Belastungsmalus",
+        "text": "Gewandtheit 15; Größenmodifikator 0"
+      },
+      {
+        "section": [
+          "B. Eigenschaften und Grundwerte"
+        ],
+        "match": {
+          "Eigenschaft": "Reaktion"
+        },
+        "field": "Belastungsmalus",
+        "text": "abgerundet (Intelligenz 16 + Gewandtheit 15) / 2"
+      },
+      {
+        "section": [
+          "B. Eigenschaften und Grundwerte"
+        ],
+        "match": {
+          "Eigenschaft": "Geschick/ Gewandtheit"
+        },
+        "field": "Belastungsmalus",
+        "text": "Gewandtheit 16 − 1 durch Belastung"
+      },
+      {
+        "section": [
+          "C. Fertigkeiten",
+          "Modifikatoren der Fertigkeitsgruppen"
+        ],
+        "match": {
+          "Fertigkeitsgruppe": "Beweglichkeit"
+        },
+        "field": "Belastungsmalus",
+        "text": "Fertigkeitsgebietsbonus +2; Belastungsmalus −10"
+      },
+      {
+        "section": [
+          "B. Eigenschaften und Grundwerte",
+          "Lebenswerte"
+        ],
+        "match": {
+          "Lebenswert": "Lebenspunkte"
+        },
+        "field": "Wert",
+        "text": "Alle Völker beginnen mit 21 Lebenspunkten.",
+        "conditional": {
+          "field": "Volk",
+          "equals": [
+            "Zwerg",
+            "Zwerge"
+          ],
+          "text": " Zwerge erhalten 10 zusätzliche Lebenspunkte."
+        }
+      },
+      {
+        "section": [
+          "B. Eigenschaften und Grundwerte",
+          "Lebenswerte"
+        ],
+        "match": {
+          "Lebenswert": "Astralpunkte"
+        },
+        "field": "Wert",
+        "text": "W10 (4) + Intuition 16 + 12 Berufsbonus + 1 gekaufter AP = 33."
+      },
+      {
+        "section": [
+          "D. Sprachen"
+        ],
+        "match": {
+          "Sprache": "Westron"
+        },
+        "field": "Wert",
+        "text": "vollständige, akzentfreie Beherrschung in Wort und Schrift"
+      },
+      {
+        "section": [
+          "C. Fertigkeiten",
+          "Fertigkeiten"
+        ],
+        "match": {
+          "Fertigkeit": "Boot"
+        },
+        "field": "Grundwert",
+        "text": "Grundwert 5 + Gebietsbonus 2 = 7"
+      },
+      {
+        "section": [
+          "C. Fertigkeiten",
+          "Fertigkeiten"
+        ],
+        "match": {
+          "Fertigkeit": "Klettern"
+        },
+        "field": "Grundwert",
+        "text": "Grundwert 20 + Gebietsbonus 2 = 22"
+      },
+      {
+        "section": [
+          "C. Fertigkeiten",
+          "Fertigkeiten"
+        ],
+        "match": {
+          "Fertigkeit": "Springen"
+        },
+        "field": "Grundwert",
+        "text": "Grundwert 15 + Gebietsbonus 2 = 17"
+      },
+      {
+        "section": [
+          "C. Fertigkeiten",
+          "Fertigkeiten"
+        ],
+        "match": {
+          "Fertigkeit": "Reiten"
+        },
+        "field": "Grundwert",
+        "text": "Grundwert 15 + Gebietsbonus 2 = 17"
+      },
+      {
+        "section": [
+          "C. Fertigkeiten",
+          "Fertigkeiten"
+        ],
+        "match": {
+          "Fertigkeit": "Schwimmen"
+        },
+        "field": "Grundwert",
+        "text": "Grundwert 15 + Gebietsbonus 2 = 17"
+      },
+      {
+        "section": [
+          "C. Fertigkeiten",
+          "Fertigkeiten"
+        ],
+        "match": {
+          "Fertigkeit": "Werfen"
+        },
+        "field": "Grundwert",
+        "text": "Grundwert 15 + Gebietsbonus 2 = 17"
+      },
+      {
+        "section": [
+          "C. Fertigkeiten",
+          "Fertigkeiten"
+        ],
+        "match": {
+          "Fertigkeit": "Verstecken"
+        },
+        "field": "Grundwert",
+        "text": "Grundwert 15 + Gebietsbonus 2 = 17"
+      },
+      {
+        "section": [
+          "C. Fertigkeiten",
+          "Fertigkeiten"
+        ],
+        "match": {
+          "Fertigkeit": "Schleichen"
+        },
+        "field": "Grundwert",
+        "text": "Grundwert 15 + Gebietsbonus 2 = 17"
+      },
+      {
+        "section": [
+          "C. Fertigkeiten",
+          "Fertigkeiten"
+        ],
+        "match": {
+          "Fertigkeit": "Pflanzen"
+        },
+        "field": "Grundwert",
+        "text": "Grundwert 20 + Gebietsbonus 6 + Magierbonus 3 = 29"
+      },
+      {
+        "section": [
+          "C. Fertigkeiten",
+          "Fertigkeiten"
+        ],
+        "match": {
+          "Fertigkeit": "Tier"
+        },
+        "field": "Grundwert",
+        "text": "Grundwert 10 + Gebietsbonus 6 + Magierbonus 3 = 19"
+      },
+      {
+        "section": [
+          "C. Fertigkeiten",
+          "Fertigkeiten"
+        ],
+        "match": {
+          "Fertigkeit": "Menschen"
+        },
+        "field": "Grundwert",
+        "text": "Grundwert 35 + Gebietsbonus 6 + Magierbonus 3 + 2 gekaufte Steigerungen = 46"
+      },
+      {
+        "section": [
+          "C. Fertigkeiten",
+          "Fertigkeiten"
+        ],
+        "match": {
+          "Fertigkeit": "Welt"
+        },
+        "field": "Grundwert",
+        "text": "Grundwert 35 + Gebietsbonus 6 + Magierbonus 3 = 44"
+      },
+      {
+        "section": [
+          "C. Fertigkeiten",
+          "Fertigkeiten"
+        ],
+        "match": {
+          "Fertigkeit": "Handwerk"
+        },
+        "field": "Grundwert",
+        "text": "Grundwert 35 + Gebietsbonus 6 + Magierbonus 3 = 44"
+      },
+      {
+        "section": [
+          "C. Fertigkeiten",
+          "Fertigkeiten"
+        ],
+        "match": {
+          "Fertigkeit": "Erste Hilfe"
+        },
+        "field": "Grundwert",
+        "text": "Grundwert 30 + Gebietsbonus 6 + Magierbonus 3 = 39"
+      },
+      {
+        "section": [
+          "C. Fertigkeiten",
+          "Fertigkeiten"
+        ],
+        "match": {
+          "Fertigkeit": "Stehlen"
+        },
+        "field": "Grundwert",
+        "text": "Grundwert 20 + Gebietsbonus 5 = 25"
+      },
+      {
+        "section": [
+          "C. Fertigkeiten",
+          "Fertigkeiten"
+        ],
+        "match": {
+          "Fertigkeit": "Spielen"
+        },
+        "field": "Grundwert",
+        "text": "Grundwert 35 + Gebietsbonus 5 = 40"
+      },
+      {
+        "section": [
+          "C. Fertigkeiten",
+          "Fertigkeiten"
+        ],
+        "match": {
+          "Fertigkeit": "Überreden"
+        },
+        "field": "Grundwert",
+        "text": "Grundwert 35 + Gebietsbonus 5 = 40"
+      },
+      {
+        "section": [
+          "C. Fertigkeiten",
+          "Fertigkeiten"
+        ],
+        "match": {
+          "Fertigkeit": "Lügen"
+        },
+        "field": "Grundwert",
+        "text": "Grundwert 15 + Gebietsbonus 5 = 20"
+      },
+      {
+        "section": [
+          "C. Fertigkeiten",
+          "Fertigkeiten"
+        ],
+        "match": {
+          "Fertigkeit": "Lehren"
+        },
+        "field": "Grundwert",
+        "text": "Grundwert 30 + Gebietsbonus 5 = 35"
+      },
+      {
+        "section": [
+          "C. Fertigkeiten",
+          "Fertigkeiten"
+        ],
+        "match": {
+          "Fertigkeit": "Schätzen"
+        },
+        "field": "Grundwert",
+        "text": "Grundwert 20 + Gebietsbonus 5 = 25"
+      },
+      {
+        "section": [
+          "C. Fertigkeiten",
+          "Fertigkeiten"
+        ],
+        "match": {
+          "Fertigkeit": "Hören"
+        },
+        "field": "Grundwert",
+        "text": "Grundwert 10 + Gebietsbonus 3 = 13"
+      },
+      {
+        "section": [
+          "C. Fertigkeiten",
+          "Fertigkeiten"
+        ],
+        "match": {
+          "Fertigkeit": "Riechen"
+        },
+        "field": "Grundwert",
+        "text": "Grundwert 10 + Gebietsbonus 3 = 13"
+      },
+      {
+        "section": [
+          "C. Fertigkeiten",
+          "Fertigkeiten"
+        ],
+        "match": {
+          "Fertigkeit": "Spähen"
+        },
+        "field": "Grundwert",
+        "text": "Grundwert 10 + Gebietsbonus 3 = 13"
+      },
+      {
+        "section": [
+          "C. Fertigkeiten",
+          "Fertigkeiten"
+        ],
+        "match": {
+          "Fertigkeit": "Geschmack"
+        },
+        "field": "Grundwert",
+        "text": "Grundwert 10 + Gebietsbonus 3 = 13"
+      },
+      {
+        "section": [
+          "C. Fertigkeiten",
+          "Fertigkeiten"
+        ],
+        "match": {
+          "Fertigkeit": "Spurenlesen"
+        },
+        "field": "Grundwert",
+        "text": "Grundwert 10 + Gebietsbonus 3 = 13"
+      },
+      {
+        "section": [
+          "C. Fertigkeiten",
+          "Fertigkeiten"
+        ],
+        "match": {
+          "Fertigkeit": "Orientierung"
+        },
+        "field": "Grundwert",
+        "text": "Grundwert 10 + Gebietsbonus 3 = 13"
+      },
+      {
+        "section": [
+          "F. Magie",
+          "Magische Fertigkeiten"
+        ],
+        "match": {
+          "Fertigkeit": "Zaubern"
+        },
+        "field": "Wert",
+        "text": "Der Wert gibt die Erfolgschance für eigene Zauberwürfe an."
+      },
+      {
+        "section": [
+          "F. Magie",
+          "Magische Fertigkeiten"
+        ],
+        "match": {
+          "Fertigkeit": "Gegenzauber"
+        },
+        "field": "Wert",
+        "text": "Der Wert gibt die Chance an, gegnerische Zauber abzuwehren."
+      },
+      {
+        "section": [
+          "F. Magie",
+          "Erlernte Zauber"
+        ],
+        "match": {
+          "Zauber": "Brise"
+        },
+        "field": "Spruchstufe",
+        "text": "Spruchstufe 1: Der Zauber kostet 1 Astralpunkte je Anwendung."
+      },
+      {
+        "section": [
+          "F. Magie",
+          "Erlernte Zauber"
+        ],
+        "match": {
+          "Zauber": "Luftwall"
+        },
+        "field": "Spruchstufe",
+        "text": "Spruchstufe 2: Der Zauber kostet 2 Astralpunkte je Anwendung."
+      },
+      {
+        "section": [
+          "F. Magie",
+          "Erlernte Zauber"
+        ],
+        "match": {
+          "Zauber": "Wolke der Benommenheit"
+        },
+        "field": "Spruchstufe",
+        "text": "Spruchstufe 4: Der Zauber kostet 4 Astralpunkte je Anwendung."
+      },
+      {
+        "section": [
+          "F. Magie",
+          "Erlernte Zauber"
+        ],
+        "match": {
+          "Zauber": "Luftstop"
+        },
+        "field": "Spruchstufe",
+        "text": "Spruchstufe 5: Der Zauber kostet 5 Astralpunkte je Anwendung."
+      },
+      {
+        "section": [
+          "F. Magie",
+          "Erlernte Zauber"
+        ],
+        "match": {
+          "Zauber": "Flüssigkeit kochen"
+        },
+        "field": "Spruchstufe",
+        "text": "Spruchstufe 1: Der Zauber kostet 1 Astralpunkte je Anwendung."
+      },
+      {
+        "section": [
+          "F. Magie",
+          "Erlernte Zauber"
+        ],
+        "match": {
+          "Zauber": "Festes Erwärmen"
+        },
+        "field": "Spruchstufe",
+        "text": "Spruchstufe 2: Der Zauber kostet 2 Astralpunkte je Anwendung."
+      },
+      {
+        "section": [
+          "F. Magie",
+          "Erlernte Zauber"
+        ],
+        "match": {
+          "Zauber": "Holzfeuer"
+        },
+        "field": "Spruchstufe",
+        "text": "Spruchstufe 3: Der Zauber kostet 3 Astralpunkte je Anwendung."
+      },
+      {
+        "section": [
+          "F. Magie",
+          "Erlernte Zauber"
+        ],
+        "match": {
+          "Zauber": "Feuerwand"
+        },
+        "field": "Spruchstufe",
+        "text": "Spruchstufe 4: Der Zauber kostet 4 Astralpunkte je Anwendung."
+      },
+      {
+        "section": [
+          "E. Kampf und Ausrüstung",
+          "Waffen"
+        ],
+        "match": {
+          "Waffe": "Zauberstab"
+        },
+        "field": "Angriff (belastet)",
+        "text": "Grundwert 48; unbelastet 50; belastet 44"
+      },
+      {
+        "section": [
+          "E. Kampf und Ausrüstung",
+          "Waffen"
+        ],
+        "match": {
+          "Waffe": "Zauberstab"
+        },
+        "field": "Parade (belastet)",
+        "text": "Grundwert 23; unbelastet 25; belastet 19"
+      },
+      {
+        "section": [
+          "E. Kampf und Ausrüstung",
+          "Waffen"
+        ],
+        "match": {
+          "Waffe": "Zauberstab"
+        },
+        "field": "Schaden",
+        "text": "Schadenswurf: 1W6+2 (W6 plus den angegebenen Schadenszuschlag)."
+      },
+      {
+        "section": [
+          "E. Kampf und Ausrüstung",
+          "Waffen"
+        ],
+        "match": {
+          "Waffe": "Zauberstab"
+        },
+        "field": "Bruchfaktor",
+        "text": "Bruchfaktor: Steigt er, muss bei einer Erhöhung mit W20 über den neuen BF gewürfelt werden; andernfalls zerbricht die Waffe."
+      },
+      {
+        "section": [
+          "E. Kampf und Ausrüstung",
+          "Waffen"
+        ],
+        "match": {
+          "Waffe": "Zauberstab"
+        },
+        "field": "Belastung",
+        "text": "Belastung: 1 Punkte; zählt zur Gesamtbelastung, wenn die Waffe mitgeführt wird."
+      },
+      {
+        "section": [
+          "E. Kampf und Ausrüstung",
+          "Waffen"
+        ],
+        "match": {
+          "Waffe": "Schwert"
+        },
+        "field": "Angriff (belastet)",
+        "text": "Grundwert 55; unbelastet 57; belastet 51"
+      },
+      {
+        "section": [
+          "E. Kampf und Ausrüstung",
+          "Waffen"
+        ],
+        "match": {
+          "Waffe": "Schwert"
+        },
+        "field": "Parade (belastet)",
+        "text": "Grundwert 45; unbelastet 47; belastet 41"
+      },
+      {
+        "section": [
+          "E. Kampf und Ausrüstung",
+          "Waffen"
+        ],
+        "match": {
+          "Waffe": "Schwert"
+        },
+        "field": "Schaden",
+        "text": "Schadenswurf: 1W6+4 (W6 plus den angegebenen Schadenszuschlag)."
+      },
+      {
+        "section": [
+          "E. Kampf und Ausrüstung",
+          "Waffen"
+        ],
+        "match": {
+          "Waffe": "Schwert"
+        },
+        "field": "Bruchfaktor",
+        "text": "Bruchfaktor: Steigt er, muss bei einer Erhöhung mit W20 über den neuen BF gewürfelt werden; andernfalls zerbricht die Waffe."
+      },
+      {
+        "section": [
+          "E. Kampf und Ausrüstung",
+          "Waffen"
+        ],
+        "match": {
+          "Waffe": "Schwert"
+        },
+        "field": "Belastung",
+        "text": "Belastung: 1 Punkte; zählt zur Gesamtbelastung, wenn die Waffe mitgeführt wird."
+      },
+      {
+        "section": [
+          "E. Kampf und Ausrüstung",
+          "Rüstungen"
+        ],
+        "match": {
+          "Rüstungsteil": "Kutte, grobe Wolle"
+        },
+        "field": "Rüstungsschutz",
+        "text": "Rüstungsschutz (RS) des jeweiligen Körperteils."
+      },
+      {
+        "section": [
+          "E. Kampf und Ausrüstung",
+          "Rüstungen"
+        ],
+        "match": {
+          "Rüstungsteil": "Kutte, grobe Wolle"
+        },
+        "field": "Belastung",
+        "text": "Belastung: 2 Punkte; zählt zur Gesamtbelastung, wenn das Rüstungsteil mitgeführt wird."
+      },
+      {
+        "section": [
+          "E. Kampf und Ausrüstung",
+          "Rüstungen"
+        ],
+        "match": {
+          "Rüstungsteil": "Kutte, grobe Wolle"
+        },
+        "field": "Behinderung",
+        "text": "Die durch die Rüstung verursachten Abzüge auf Beweglichkeit und/oder Gewandtheit."
+      },
+      {
+        "section": [
+          "E. Kampf und Ausrüstung",
+          "Rüstungen"
+        ],
+        "match": {
+          "Rüstungsteil": "Einfache Grundkleidung (Schuhe, Hose, Hemd)"
+        },
+        "field": "Rüstungsschutz",
+        "text": "Rüstungsschutz (RS) des jeweiligen Körperteils."
+      },
+      {
+        "section": [
+          "E. Kampf und Ausrüstung",
+          "Rüstungen"
+        ],
+        "match": {
+          "Rüstungsteil": "Einfache Grundkleidung (Schuhe, Hose, Hemd)"
+        },
+        "field": "Belastung",
+        "text": "Belastung: 0 Punkte; zählt zur Gesamtbelastung, wenn das Rüstungsteil mitgeführt wird."
+      },
+      {
+        "section": [
+          "E. Kampf und Ausrüstung",
+          "Rüstungen"
+        ],
+        "match": {
+          "Rüstungsteil": "Einfache Grundkleidung (Schuhe, Hose, Hemd)"
+        },
+        "field": "Behinderung",
+        "text": "Die durch die Rüstung verursachten Abzüge auf Beweglichkeit und/oder Gewandtheit."
+      },
+      {
+        "section": [
+          "E. Kampf und Ausrüstung",
+          "Sonstige Ausrüstung"
+        ],
+        "match": {
+          "Gegenstand": "Fackel"
+        },
+        "field": "Gesamtbelastung",
+        "text": "Dieser Gegenstand trägt 0.6 Belastungspunkte zur Gesamtbelastung bei."
+      },
+      {
+        "section": [
+          "E. Kampf und Ausrüstung",
+          "Sonstige Ausrüstung"
+        ],
+        "match": {
+          "Gegenstand": "Hanfseil"
+        },
+        "field": "Gesamtbelastung",
+        "text": "Dieser Gegenstand trägt 1.5 Belastungspunkte zur Gesamtbelastung bei."
+      },
+      {
+        "section": [
+          "E. Kampf und Ausrüstung",
+          "Sonstige Ausrüstung"
+        ],
+        "match": {
+          "Gegenstand": "Proviant"
+        },
+        "field": "Gesamtbelastung",
+        "text": "Dieser Gegenstand trägt 7 Belastungspunkte zur Gesamtbelastung bei."
+      },
+      {
+        "section": [
+          "E. Kampf und Ausrüstung",
+          "Sonstige Ausrüstung"
+        ],
+        "match": {
+          "Gegenstand": "Wasserschlauch"
+        },
+        "field": "Gesamtbelastung",
+        "text": "Dieser Gegenstand trägt 0.1 Belastungspunkte zur Gesamtbelastung bei."
+      },
+      {
+        "section": [
+          "E. Kampf und Ausrüstung",
+          "Sonstige Ausrüstung"
+        ],
+        "match": {
+          "Gegenstand": "Wasser"
+        },
+        "field": "Gesamtbelastung",
+        "text": "Dieser Gegenstand trägt 1 Belastungspunkte zur Gesamtbelastung bei."
+      },
+      {
+        "section": [
+          "E. Kampf und Ausrüstung",
+          "Sonstige Ausrüstung"
+        ],
+        "match": {
+          "Gegenstand": "Lederrucksack"
+        },
+        "field": "Gesamtbelastung",
+        "text": "Dieser Gegenstand trägt 1 Belastungspunkte zur Gesamtbelastung bei."
+      }
+    ],
+    "unmapped": [
+      {
+        "section": "Rüstungen",
+        "label": "Kutte, grobe Wolle",
+        "value": "0",
+        "field": "Bruchfaktor",
+        "text": "Bruchfaktor: Steigt er, muss bei einer Erhöhung mit W20 über den neuen BF gewürfelt werden; andernfalls zerbricht das Rüstungsteil.",
+        "reason": "Die aktuelle v2-Quelltabelle enthält für Rüstungen keine Bruchfaktor-Spalte."
+      },
+      {
+        "section": "Rüstungen",
+        "label": "Einfache Grundkleidung (Schuhe, Hose, Hemd; im Rucksack)",
+        "value": "0",
+        "field": "Bruchfaktor",
+        "text": "Bruchfaktor: Steigt er, muss bei einer Erhöhung mit W20 über den neuen BF gewürfelt werden; andernfalls zerbricht das Rüstungsteil.",
+        "reason": "Die aktuelle v2-Quelltabelle enthält für Rüstungen keine Bruchfaktor-Spalte."
+      },
+      {
+        "section": "Sonstige Ausrüstung",
+        "label": "Kutte, grobe Wolle",
+        "value": "2",
+        "field": "Belastung",
+        "text": "Dieser Gegenstand trägt 2 Belastungspunkte zur Gesamtbelastung bei.",
+        "reason": "Der Gegenstand ist in der aktuellen v2-Tabelle nicht als eigener Besitzposten enthalten."
+      },
+      {
+        "section": "Sonstige Ausrüstung",
+        "label": "Zauberstab",
+        "value": "1",
+        "field": "Belastung",
+        "text": "Dieser Gegenstand trägt 1 Belastungspunkte zur Gesamtbelastung bei.",
+        "reason": "Der Gegenstand ist in der aktuellen v2-Tabelle nicht als eigener Besitzposten enthalten."
+      },
+      {
+        "section": "Sonstige Ausrüstung",
+        "label": "Schwert",
+        "value": "1",
+        "field": "Belastung",
+        "text": "Dieser Gegenstand trägt 1 Belastungspunkte zur Gesamtbelastung bei.",
+        "reason": "Der Gegenstand ist in der aktuellen v2-Tabelle nicht als eigener Besitzposten enthalten."
+      },
+      {
+        "section": "Sonstige Ausrüstung",
+        "label": "Einfache Kleidung (Schuhe, Hose, Hemd)",
+        "value": "0",
+        "field": "Belastung",
+        "text": "Dieser Gegenstand trägt 0 Belastungspunkte zur Gesamtbelastung bei.",
+        "reason": "Der Gegenstand ist in der aktuellen v2-Tabelle nicht als eigener Besitzposten enthalten."
+      },
+      {
+        "section": "Besondere Eigenschaften",
+        "label": "Multiplikator",
+        "value": "Alle Sprüche haben das doppelte Wirkungsgebiet.",
+        "text": "Talentwurf W100: 46",
+        "reason": "Der aktuelle v2-Datensatz enthält keinen Bereich für besondere Eigenschaften; keine Anzeige ohne passende freigegebene Quelldaten."
+      },
+      {
+        "section": "Besondere Eigenschaften",
+        "label": "Waise",
+        "value": "Tritt im Laufe des ersten Abenteuers ein.",
+        "text": "Fehlerwurf W100: 50",
+        "reason": "Der aktuelle v2-Datensatz enthält keinen Bereich für besondere Eigenschaften; keine Anzeige ohne passende freigegebene Quelldaten."
+      },
+      {
+        "section": "Besondere Eigenschaften",
+        "label": "Rüstungsangst",
+        "value": "Rüstungen aller Art außer einfacher Kleidung und Kutten lösen den beschriebenen täglichen cDepression-Critical aus.",
+        "text": "Fehlerwurf W100: 20",
+        "reason": "Der aktuelle v2-Datensatz enthält keinen Bereich für besondere Eigenschaften; keine Anzeige ohne passende freigegebene Quelldaten."
+      },
+      {
+        "section": "Besondere Eigenschaften",
+        "label": "Blitzreaktion",
+        "value": "Die Initiative wird um 1W6 erhöht.",
+        "text": "Talentwurf W100: 17",
+        "reason": "Der aktuelle v2-Datensatz enthält keinen Bereich für besondere Eigenschaften; keine Anzeige ohne passende freigegebene Quelldaten."
+      }
+    ]
   }
 }

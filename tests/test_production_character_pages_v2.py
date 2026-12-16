@@ -86,6 +86,7 @@ class ProductionCharacterPageTests(unittest.TestCase):
     def test_all_profiles_are_marked_released_after_complete_sync(self):
         schema = json.loads((ROOT / "schemas" / "character-profile-v2.schema.json").read_text(encoding="utf-8"))
         self.assertIn("publicationMarker", schema["required"])
+        self.assertIn("tooltips", schema["properties"])
         self.assertEqual(
             ["dornfels-profile: nicht-freigegeben", "dornfels-profile: freigegeben"],
             schema["properties"]["publicationMarker"]["enum"],
@@ -97,7 +98,7 @@ class ProductionCharacterPageTests(unittest.TestCase):
 
     def test_v2_renderer_uses_semantic_sections_without_changing_source_values(self):
         renderer = (ROOT / "assets" / "character-profile-renderer.js").read_text(encoding="utf-8")
-        self.assertIn("function rawDataContent(sourceData)", renderer)
+        self.assertIn("function rawDataContent(sourceData, tooltipData = {})", renderer)
         self.assertIn('addMain("Eigenschaften"', renderer)
         self.assertIn('addMain("Fertigkeiten"', renderer)
         self.assertIn('addMain("Magie"', renderer)
@@ -111,7 +112,7 @@ class ProductionCharacterPageTests(unittest.TestCase):
         self.assertIn('label === "Erlernte Zauber"', renderer)
         self.assertIn('label === "Waffen"', renderer)
         self.assertIn("sourceTable.section.slice(1)", renderer)
-        self.assertIn("target.append(rawDataContent(d.sourceData))", renderer)
+        self.assertIn("target.append(rawDataContent(d.sourceData, d.tooltips || {}))", renderer)
         self.assertNotIn("Quelldokument:", renderer)
 
         for slug in PROFILE_SLUGS:
@@ -149,6 +150,48 @@ class ProductionCharacterPageTests(unittest.TestCase):
         self.assertIn('dice === "w6" && header === "Schaden"', renderer)
         self.assertIn('rawValueGrid(wealth, "Geldart", "Anzahl"', renderer)
         self.assertNotIn("profileDetails(", renderer)
+
+    def test_archived_zauberer_tooltips_are_preserved_and_mapped_without_changing_source_rows(self):
+        archived = json.loads((ROOT / "_Archiv" / "content" / "zauberer.json").read_text(encoding="utf-8"))
+        profile = json.loads((ROOT / "content" / "character-data-v2" / "zauberer.json").read_text(encoding="utf-8"))
+        metadata = profile["tooltips"]
+        self.assertEqual(74, len(metadata["entries"]))
+        self.assertEqual(10, len(metadata["unmapped"]))
+        self.assertEqual(1, sum("conditional" in entry for entry in metadata["entries"]))
+
+        def archived_tooltip_texts(value):
+            found = []
+            if isinstance(value, dict):
+                for key, child in value.items():
+                    if key == "tooltip" and isinstance(child, str):
+                        found.append(child)
+                    elif key == "conditionalTooltip" and isinstance(child, dict) and isinstance(child.get("text"), str):
+                        found.append(child["text"])
+                    else:
+                        found.extend(archived_tooltip_texts(child))
+            elif isinstance(value, list):
+                for child in value:
+                    found.extend(archived_tooltip_texts(child))
+            return found
+
+        saved_texts = [entry["text"] for entry in metadata["entries"]]
+        saved_texts.extend(entry["text"] for entry in metadata["unmapped"])
+        saved_texts.extend(entry["conditional"]["text"] for entry in metadata["entries"] if "conditional" in entry)
+        self.assertCountEqual(archived_tooltip_texts(archived), saved_texts)
+
+        tables = profile["sourceData"]["tables"]
+        for entry in metadata["entries"]:
+            matching_tables = [table for table in tables if table["section"] == entry["section"]]
+            self.assertTrue(matching_tables, entry)
+            self.assertTrue(
+                any(all(row.get(key) == value for key, value in entry["match"].items()) and entry["field"] in row
+                    for table in matching_tables for row in table["rows"]),
+                entry,
+            )
+        renderer = (ROOT / "assets" / "character-profile-renderer.js").read_text(encoding="utf-8")
+        self.assertIn("function rawDataContent(sourceData, tooltipData = {})", renderer)
+        self.assertIn("const tooltipFor = (table, row, field) =>", renderer)
+        self.assertIn("rawDataContent(d.sourceData, d.tooltips || {})", renderer)
 
     def test_existing_profile_illustrations_are_valid_and_have_alt_text(self):
         for slug in PROFILE_SLUGS:
