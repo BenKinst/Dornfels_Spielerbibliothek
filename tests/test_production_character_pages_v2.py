@@ -33,6 +33,7 @@ class ProductionCharacterPageTests(unittest.TestCase):
         self.assertIn('../assets/eigenschaftsfarben.js', central_page)
         self.assertIn('data-profile-root', renderer)
         self.assertIn('new URLSearchParams(location.search)', renderer)
+        self.assertIn('/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(requestedId)', renderer)
 
         for slug in PROFILE_SLUGS:
             with self.subTest(character=slug):
