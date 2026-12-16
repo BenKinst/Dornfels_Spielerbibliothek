@@ -185,11 +185,16 @@ class ProductionCharacterPageTests(unittest.TestCase):
         registry_source = renderer[registry_start:registry_end]
         keys = re.findall(r'"([EF]\|[^"]+)"\s*:', registry_source)
         self.assertTrue(keys, "Keine zentralen Feld-Tooltip-Schlüssel gefunden.")
+        # Dieses Feld existiert nur im älteren Schema-v1-Ausrüstungsmodell, nicht in den v2-Rohdatentabellen.
+        legacy_only_keys = {"E|Rüstungen|Bruchfaktor"}
+        self.assertTrue(legacy_only_keys.issubset(set(keys)))
+        self.assertIn('SHARED_TOOLTIPS.fields["E|Rüstungen|Bruchfaktor"]', renderer)
+        v2_keys = [key for key in keys if key not in legacy_only_keys]
 
         for slug in PROFILE_SLUGS:
             profile = json.loads((ROOT / "content" / "character-data-v2" / f"{slug}.json").read_text(encoding="utf-8"))
             tables = profile["sourceData"]["tables"]
-            for key in keys:
+            for key in v2_keys:
                 code, label, field = key.split("|", 2)
                 matching_tables = [
                     table for table in tables
