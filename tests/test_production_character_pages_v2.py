@@ -29,6 +29,8 @@ class ProductionCharacterPageTests(unittest.TestCase):
 
         self.assertIn('data-profile-root', central_page)
         self.assertIn('data-profile-content', central_page)
+        self.assertIn('<h1>Geschichten am Lagerfeuer</h1>', central_page)
+        self.assertNotIn('data-profile-title', central_page)
         self.assertIn('../assets/character-profile-renderer.js', central_page)
         self.assertIn('../assets/eigenschaftsfarben.js', central_page)
         self.assertIn('data-profile-root', renderer)
