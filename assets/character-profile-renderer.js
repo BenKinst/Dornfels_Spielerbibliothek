@@ -627,8 +627,10 @@
           attributeScaleValues: primary,
           valueTooltip: row => {
             const explanation = tooltipFor(propertyTable, row, "Grundwert");
-            const breakdown = sourceBreakdown(row, breakdownFields);
-            return [explanation, breakdown].filter(Boolean).join("\\n\\n");
+            const hasModifierFields = breakdownFields.slice(1).some(field =>
+              Object.prototype.hasOwnProperty.call(row, field));
+            const breakdown = hasModifierFields ? sourceBreakdown(row, breakdownFields) : "";
+            return [explanation, breakdown].filter(Boolean).join("\n\n");
           },
           diceForRow: row => primary.includes(row["Eigenschaft"]) ? "w20" : null
         });
