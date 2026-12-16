@@ -130,6 +130,24 @@ class ProductionCharacterPageTests(unittest.TestCase):
                 slug,
             )
 
+    def test_skill_bonus_columns_are_hidden_and_exposed_in_tooltips(self):
+        renderer = (ROOT / "assets" / "character-profile-renderer.js").read_text(encoding="utf-8")
+        self.assertIn('function subAccordion(title, content, id, tooltip = "")', renderer)
+        self.assertIn('button.dataset.tip=tooltip', renderer)
+        self.assertIn('const groupTooltip = modifier', renderer)
+        self.assertIn('sourceBreakdown(modifier, ["Weitere Boni", "Weitere Mali", "Belastungsmalus", "Behinderungsmalus"])', renderer)
+        self.assertIn('groupIndex++, groupTooltip)', renderer)
+        self.assertIn('!["Fertigkeitsgruppe", "Berufs-/Rassenbonus", "Individuelle Steigerungen"].includes(header)', renderer)
+        self.assertIn('sourceBreakdown(row, ["Berufs-/Rassenbonus", "Individuelle Steigerungen"])', renderer)
+        self.assertIn('diceForCell: header => header === "Grundwert" ? "w10" : null', renderer)
+
+        for slug in PROFILE_SLUGS:
+            profile = json.loads((ROOT / "content" / "character-data-v2" / f"{slug}.json").read_text(encoding="utf-8"))
+            modifier = next(table for table in profile["sourceData"]["tables"] if table["section"] == ["C. Fertigkeiten", "Modifikatoren der Fertigkeitsgruppen"])
+            skills = next(table for table in profile["sourceData"]["tables"] if table["section"] == ["C. Fertigkeiten", "Fertigkeiten"])
+            self.assertTrue({"Weitere Boni", "Weitere Mali", "Belastungsmalus", "Behinderungsmalus"}.issubset(modifier["headers"]), slug)
+            self.assertTrue({"Grundwert", "Berufs-/Rassenbonus", "Individuelle Steigerungen"}.issubset(skills["headers"]), slug)
+
     def test_body_data_is_rendered_as_value_fields_between_size_and_reaction(self):
         renderer = (ROOT / "assets" / "character-profile-renderer.js").read_text(encoding="utf-8")
         self.assertIn('const bodyTable = findTable("A", label => label === "Körperdaten")', renderer)
