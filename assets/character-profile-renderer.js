@@ -37,6 +37,45 @@
     document.title = characterLabel + " – Die Helden von Dornfels";
   }
   const PROFILE_RELEASE_MARKER = "dornfels-profile: freigegeben";
+  // Gemeinsame, charakterunabhängige Tooltip-Texte. Individuelle Erklärungen bleiben in den Charakterdaten.
+  const SHARED_TOOLTIPS = Object.freeze({
+    dice: Object.freeze({
+      percent: "Für einen Prozentwurf verwendest du zwei W10: Der Zehnerwürfel bestimmt die Zehnerstelle, der Einerwürfel die Einerstelle. Zusammen ergeben sie deinen Prozentwurf. Er ist erfolgreich, wenn das Ergebnis höchstens deinem Fertigkeits- bzw. Angriffs-/Paradewert entspricht.",
+      skill: "Für eine Fertigkeitsprobe bildest du mit zwei W10 einen Prozentwurf: Der Zehnerwürfel bestimmt die Zehnerstelle, der Einerwürfel die Einerstelle. Der zusammengesetzte Wert ist dein Wurf. Die Probe gelingt, wenn der Prozentwurf höchstens deinem Fertigkeitswert entspricht.",
+      magic: "Magische Fertigkeitsprobe: Der Prozentwurf wird mit zwei W10 gebildet. Der angezeigte Wert stammt unverändert aus den Quelldaten.",
+      attackParry: "Angriffs- und Paradewurf: Der Prozentwurf wird mit zwei W10 gebildet. Der angezeigte Prozentwert wird unverändert aus den Quelldaten übernommen.",
+      property: "Für eine Eigenschaftsprobe würfelst du mit einem W20. Das Ergebnis muss kleiner oder gleich deinem Eigenschaftswert sein, damit die Probe gelingt.",
+      damage: "Würfle mit einem W6 und addiere anschließend den angegebenen Schadenszuschlag.",
+      rawDamage: "Schadenswurf: Wirf einen W6. Ein angegebener Schadensbonus wird anschließend addiert.",
+      rawProperty: "Eigenschaftsprobe: Wirf einen W20. Der Wurf gelingt, wenn das Ergebnis höchstens deinem Eigenschaftswert entspricht.",
+      skillSource: "Fertigkeitsprobe: Der Prozentwurf wird mit zwei W10 gebildet. Der angezeigte Grundwert und die dokumentierten Boni bleiben getrennt; der Renderer berechnet keinen Fertigkeitsendwert."
+    }),
+    fields: Object.freeze({
+      "F|Magische Fertigkeiten|Wert": row => row["Fertigkeit"] === "Zaubern"
+        ? "Der Wert gibt die Erfolgschance für eigene Zauberwürfe an."
+        : row["Fertigkeit"] === "Gegenzauber"
+          ? "Der Wert gibt die Chance an, gegnerische Zauber abzuwehren."
+          : "",
+      "F|Erlernte Zauber|Spruchstufe": row => {
+        const level = String(row["Spruchstufe"] || "").trim();
+        return /^\d+$/.test(level)
+          ? "Spruchstufe " + level + ": Der Zauber kostet " + level + " Astralpunkte je Anwendung."
+          : "";
+      },
+      "E|Waffen|Angriff": "Angriffswert der Waffe in Prozent.",
+      "E|Waffen|Angriff (belastet)": "Angriffswert der Waffe in Prozent.",
+      "E|Waffen|Parade": "Wert der Waffe zur Abwehr eines Angriffs in Prozent.",
+      "E|Waffen|Parade (belastet)": "Wert der Waffe zur Abwehr eines Angriffs in Prozent.",
+      "E|Waffen|Schaden": "Schadenswurf mit W6; ein angegebener Zuschlag wird addiert.",
+      "E|Waffen|Bruchfaktor": "Bruchfaktor: Steigt er, muss bei einer Erhöhung mit W20 über den neuen BF gewürfelt werden; andernfalls zerbricht die Waffe.",
+      "E|Waffen|Belastung": "Belastungspunkte des Gegenstands; zählen zur Gesamtbelastung, wenn mitgeführt.",
+      "E|Rüstungen|Rüstungsschutz": "Rüstungsschutz (RS) des jeweiligen Körperteils.",
+      "E|Rüstungen|Belastung": "Belastungspunkte des Rüstungsteils; zählen zur Gesamtbelastung, wenn mitgeführt.",
+      "E|Rüstungen|Behinderung": "Die durch die Rüstung verursachten Abzüge auf Beweglichkeit und/oder Gewandtheit.",
+      "E|Rüstungen|Bruchfaktor": "Bruchfaktor: Steigt er, muss bei einer Erhöhung mit W20 über den neuen BF gewürfelt werden; andernfalls zerbricht das Rüstungsteil.",
+      "E|Sonstige Ausrüstung|Gesamtbelastung": "Die Gesamtbelastung dieses Gegenstands in Belastungspunkten."
+    })
+  });
   const STORY_RELEASE_PATTERN = /^\uFEFF?\s*<!--\s*dornfels-story:\s*freigegeben\s*-->\s*([\s\S]*\S)\s*$/i;
   const el = (tag, cls, value) => {
     const n = document.createElement(tag);
@@ -101,14 +140,14 @@
     const img = el("img", "dice-icon " + cls);
     img.src = "../assets/wuerfel/" + file;
     img.alt = alt;
-    const diceTooltip = tooltip || (cls === "w10" ? "Für einen Prozentwurf verwendest du zwei W10: Der Zehnerwürfel bestimmt die Zehnerstelle, der Einerwürfel die Einerstelle. Zusammen ergeben sie deinen Prozentwurf. Er ist erfolgreich, wenn das Ergebnis höchstens deinem Fertigkeits- bzw. Angriffs-/Paradewert entspricht." : cls === "w6" ? "Würfle mit einem W6 und addiere anschließend den angegebenen Schadenszuschlag." : "");
+    const diceTooltip = tooltip || (cls === "w10" ? SHARED_TOOLTIPS.dice.percent : cls === "w6" ? SHARED_TOOLTIPS.dice.damage : "");
     if (diceTooltip) { img.dataset.tip = diceTooltip; img.tabIndex = 0; }
     return img;
   }
   function appendW10Pair(parent, tooltip) {
     const pair = el("span", "dice-pair");
     pair.setAttribute("aria-label", "W10-Zehnerwürfel und W10-Einerwürfel");
-    const pairTooltip = tooltip || "Für einen Prozentwurf verwendest du zwei W10: Der Zehnerwürfel bestimmt die Zehnerstelle, der Einerwürfel die Einerstelle. Zusammen ergeben sie deinen Prozentwurf. Er ist erfolgreich, wenn das Ergebnis höchstens deinem Fertigkeits- bzw. Angriffs-/Paradewert entspricht.";
+    const pairTooltip = tooltip || SHARED_TOOLTIPS.dice.percent;
     pair.dataset.tip = pairTooltip; pair.dataset.diceTip = pairTooltip; pair.tabIndex = 0;
     pair.append(diceImage("w10_90.png", "w10", "Zehnerwürfel"), diceImage("w10_9.png", "w10", "Einerwürfel"));
     parent.append(pair);
@@ -289,7 +328,7 @@
     const root=el("div","profile-section-content");
     const nested=el("div","nested-accordion skill-tabs");
     (s.groups || []).forEach((g,i) => {
-      const t=table(null,g.skills,[{key:"name",label:"Fertigkeit"},{key:"value",label:"Endwert"}],{dicePairOnValue:true,scaleValues:true,dicePairTooltip:"Für eine Fertigkeitsprobe bildest du mit zwei W10 einen Prozentwurf: Der Zehnerwürfel bestimmt die Zehnerstelle, der Einerwürfel die Einerstelle. Der zusammengesetzte Wert ist dein Wurf. Die Probe gelingt, wenn der Prozentwurf höchstens deinem Fertigkeitswert entspricht."});
+      const t=table(null,g.skills,[{key:"name",label:"Fertigkeit"},{key:"value",label:"Endwert"}],{dicePairOnValue:true,scaleValues:true,dicePairTooltip:SHARED_TOOLTIPS.dice.skill});
       if(t) {
         t.classList.add("skill-card");
         const content=el("div","profile-skill-group");
@@ -312,7 +351,7 @@
         if (value) {
           const pair = el("span", "dice-pair");
           pair.setAttribute("aria-label", "W10-Zehnerwürfel und W10-Einerwürfel");
-          pair.dataset.tip = "Für einen Prozentwurf verwendest du zwei W10: Der Zehnerwürfel bestimmt die Zehnerstelle, der Einerwürfel die Einerstelle. Zusammen ergeben sie deinen Prozentwurf. Er ist erfolgreich, wenn das Ergebnis höchstens deinem Fertigkeits- bzw. Angriffs-/Paradewert entspricht."; pair.tabIndex = 0;
+          pair.dataset.tip = SHARED_TOOLTIPS.dice.percent; pair.tabIndex = 0;
           pair.append(diceImage("w10_90.png", "w10", "Zehnerwürfel"), diceImage("w10_9.png", "w10", "Einerwürfel"));
           value.after(pair);
         }
@@ -342,8 +381,8 @@
   function equipment(e) {
     const root=el("div","profile-section-content");
     [
-      ["Waffen",e.weapons,[["name","Waffe"],["attack","Attacke","Angriffswert der Waffe in Prozent."],["parry","Parade","Wert der Waffe zur Abwehr eines Angriffs in Prozent."],["damage","Schaden","Schadenswurf mit W6; ein angegebener Zuschlag wird addiert."],["breakFactor","BF","Bruchfaktor: Bei einer Erhöhung W20 über den neuen Wert würfeln, sonst zerbricht die Waffe."],["burden","Belastung","Belastungspunkte des Gegenstands; zählen zur Gesamtbelastung, wenn mitgeführt."]]],
-      ["Rüstung und Schutz",e.armor,[["name","Rüstungsteil"],["protection","RS","Rüstungsschutz des jeweiligen Körperteils."],["burden","Belastung","Belastungspunkte des Rüstungsteils; zählen zur Gesamtbelastung, wenn mitgeführt."],["impairment","Behinderung","Abzüge der Rüstung auf Beweglichkeit und/oder Gewandtheit."],["breakFactor","BF","Bruchfaktor: Bei einer Erhöhung W20 über den neuen Wert würfeln, sonst zerbricht das Rüstungsteil."]]],
+      ["Waffen",e.weapons,[["name","Waffe"],["attack","Attacke",SHARED_TOOLTIPS.fields["E|Waffen|Angriff"]],["parry","Parade",SHARED_TOOLTIPS.fields["E|Waffen|Parade"]],["damage","Schaden",SHARED_TOOLTIPS.fields["E|Waffen|Schaden"]],["breakFactor","BF",SHARED_TOOLTIPS.fields["E|Waffen|Bruchfaktor"]],["burden","Belastung",SHARED_TOOLTIPS.fields["E|Waffen|Belastung"]]]],
+      ["Rüstung und Schutz",e.armor,[["name","Rüstungsteil"],["protection","RS",SHARED_TOOLTIPS.fields["E|Rüstungen|Rüstungsschutz"]],["burden","Belastung",SHARED_TOOLTIPS.fields["E|Rüstungen|Belastung"]],["impairment","Behinderung",SHARED_TOOLTIPS.fields["E|Rüstungen|Behinderung"]],["breakFactor","BF",SHARED_TOOLTIPS.fields["E|Rüstungen|Bruchfaktor"]]]],
       ["Besitz",(e.possessions || []).map(item => ({...item, quantity: typeof item.quantity === "string" ? item.quantity.split(" · ")[0] : item.quantity})),[["name","Gegenstand"],["quantity","Anzahl"],["burden","Belastung","Belastungspunkte des jeweiligen Gegenstands."]]]
     ].forEach(([title,rows,cols])=>{ const t=table(title,rows,cols.map(([key,label,tooltip])=>({key,label,tooltip}))); if(t) root.append(t); });
     const wealth=valueGroup("Vermögen",e.wealth,"sheet-grid sheet-grid-4"); if(wealth) root.append(wealth);
@@ -415,12 +454,12 @@
           if (match) {
             cell.append(el("span", "", match[1]));
             appendDiceImage(cell, "w6", options.diceTooltips && options.diceTooltips.w6 ||
-              "Schadenswurf: Wirf einen W6. Ein angegebener Schadensbonus wird anschließend addiert.");
+              SHARED_TOOLTIPS.dice.rawDamage);
             if (match[2]) cell.append(document.createTextNode(" " + match[2].replace(/\s+/g, " ")));
           } else {
             cell.append(valueNode);
             appendDiceImage(cell, "w6", options.diceTooltips && options.diceTooltips.w6 ||
-              "Schadenswurf: Wirf einen W6. Ein angegebener Schadensbonus wird anschließend addiert.");
+              SHARED_TOOLTIPS.dice.rawDamage);
           }
         } else {
           cell.append(valueNode);
@@ -428,8 +467,8 @@
           else if (dice === "w6" || dice === "w20") {
             appendDiceImage(cell, dice, options.diceTooltips && options.diceTooltips[dice] || (
               dice === "w6"
-                ? "Schadenswurf: Wirf einen W6. Ein angegebener Schadensbonus wird anschließend addiert."
-                : "Eigenschaftsprobe: Wirf einen W20. Der Wurf gelingt, wenn das Ergebnis höchstens deinem Eigenschaftswert entspricht."
+                ? SHARED_TOOLTIPS.dice.rawDamage
+                : SHARED_TOOLTIPS.dice.rawProperty
             ));
           }
         }
@@ -470,8 +509,8 @@
       else if (dice === "w6" || dice === "w20") {
         appendDiceImage(field, dice, options.diceTooltips && options.diceTooltips[dice] || (
           dice === "w6"
-            ? "Schadenswurf: Wirf einen W6. Ein angegebener Schadensbonus wird anschließend addiert."
-            : "Eigenschaftsprobe: Wirf einen W20. Der Wurf gelingt, wenn das Ergebnis höchstens deinem Eigenschaftswert entspricht."
+            ? SHARED_TOOLTIPS.dice.rawDamage
+            : SHARED_TOOLTIPS.dice.rawProperty
         ));
       }
       const details = (options.detailFields || [])
@@ -513,16 +552,21 @@
         JSON.stringify(item.section) === JSON.stringify(table.section) &&
         Object.entries(item.match).every(([key, value]) => row[key] === value)
       );
-      if (!entry) return "";
-      let text = entry.text;
-      if (entry.conditional) {
-        const profileTable = sourceData.tables.find(item =>
-          item.section.length === 1 && item.section[0] === "A. Charakterprofil"
-        );
-        const race = profileTable?.rows.find(item => item.Feld === entry.conditional.field)?.Wert || "";
-        if (entry.conditional.equals.includes(race)) text += entry.conditional.text;
+      if (entry) {
+        let text = entry.text;
+        if (entry.conditional) {
+          const profileTable = sourceData.tables.find(item =>
+            item.section.length === 1 && item.section[0] === "A. Charakterprofil"
+          );
+          const race = profileTable?.rows.find(item => item.Feld === entry.conditional.field)?.Wert || "";
+          if (entry.conditional.equals.includes(race)) text += entry.conditional.text;
+        }
+        return text;
       }
-      return text;
+      const sectionCode = table.section[0].trim().charAt(0);
+      const sharedKey = [sectionCode, sectionLabel(table), field].join("|");
+      const sharedTooltip = SHARED_TOOLTIPS.fields[sharedKey];
+      return typeof sharedTooltip === "function" ? sharedTooltip(row) : sharedTooltip || "";
     };
     const addSub = (parent, title, child, id) => {
       if (!child) return;
@@ -600,7 +644,7 @@
         const card = rawTableCard(groupedTable, "", {
           scaleColumns: ["Grundwert"],
           diceForCell: header => header === "Grundwert" ? "w10" : null,
-          w10Tooltip: "Fertigkeitsprobe: Der Prozentwurf wird mit zwei W10 gebildet. Der angezeigte Grundwert und die dokumentierten Boni bleiben getrennt; der Renderer berechnet keinen Fertigkeitsendwert.",
+          w10Tooltip: SHARED_TOOLTIPS.dice.skillSource,
           cellTooltip: (header, row) => header === "Grundwert"
             ? (tooltipFor(skillTable, row, header) || sourceBreakdown(row, ["Grundwert", "Berufs-/Rassenbonus", "Individuelle Steigerungen"]))
             : ""
@@ -632,7 +676,7 @@
       addSub(magicNested, "Magische Fertigkeiten",
         rawTableCard(magicSkills, "", {
           diceColumns: { "Wert": "w10" },
-          w10Tooltip: "Magische Fertigkeitsprobe: Der Prozentwurf wird mit zwei W10 gebildet. Der angezeigte Wert stammt unverändert aus den Quelldaten.",
+          w10Tooltip: SHARED_TOOLTIPS.dice.magic,
           cellTooltip: (header, row) => tooltipFor(magicSkills, row, header)
         }), "profile-v2-magic-skills");
     }
@@ -682,7 +726,7 @@
           "Parade (belastet)": "w10",
           "Schaden": "w6"
         },
-        w10Tooltip: "Angriffs- und Paradewurf: Der Prozentwurf wird mit zwei W10 gebildet. Der angezeigte Prozentwert wird unverändert aus den Quelldaten übernommen.",
+        w10Tooltip: SHARED_TOOLTIPS.dice.attackParry,
         cellTooltip: (header, row) => tooltipFor(weapons, row, header),
         wideFirst: true
       }), "profile-v2-weapons");
