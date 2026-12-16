@@ -130,6 +130,30 @@ class ProductionCharacterPageTests(unittest.TestCase):
                 slug,
             )
 
+    def test_body_data_is_rendered_as_value_fields_between_size_and_reaction(self):
+        renderer = (ROOT / "assets" / "character-profile-renderer.js").read_text(encoding="utf-8")
+        self.assertIn('const bodyTable = findTable("A", label => label === "Körperdaten")', renderer)
+        self.assertIn('const bodySize = bodyRows.find(row => row["Merkmal"] === "Größe")', renderer)
+        self.assertIn('const bodyWeight = bodyRows.find(row => row["Merkmal"] === "Gewicht")', renderer)
+        self.assertIn('Eigenschaft: "Körpergröße"', renderer)
+        self.assertIn('Eigenschaft: "Gewicht"', renderer)
+        self.assertIn('propertyRows.splice(reactionIndex, 0, ...bodyFields)', renderer)
+        self.assertNotIn('addSub(attributeNested, "Körperdaten"', renderer)
+        self.assertNotIn("rawTableCard(bodyTable", renderer)
+
+        for slug in PROFILE_SLUGS:
+            profile = json.loads((ROOT / "content" / "character-data-v2" / f"{slug}.json").read_text(encoding="utf-8"))
+            tables = profile["sourceData"]["tables"]
+            body = next(table for table in tables if table["section"] == ["A. Charakterprofil", "Körperdaten"])
+            properties = next(table for table in tables if table["section"] == ["B. Eigenschaften und Grundwerte"])
+            labels = [row["Eigenschaft"] for row in properties["rows"]]
+            with self.subTest(character=slug):
+                self.assertEqual(["Größe", "Gewicht"], [row["Merkmal"] for row in body["rows"]])
+                self.assertLess(labels.index("Größe"), labels.index("Reaktion"))
+                self.assertEqual("Minimum", body["headers"][1])
+                self.assertEqual("Maximum", body["headers"][2])
+                self.assertTrue(all(row["Minimum"] and row["Maximum"] for row in body["rows"]))
+
     def test_renderer_restores_contextual_dice_and_source_breakdown_tooltips(self):
         renderer = (ROOT / "assets" / "character-profile-renderer.js").read_text(encoding="utf-8")
         self.assertIn("function appendDiceImage", renderer)

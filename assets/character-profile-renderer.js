@@ -588,15 +588,36 @@
         "profile-v2-character-data");
     }
     const bodyTable = findTable("A", label => label === "Körperdaten");
-    if (bodyTable) {
-      addSub(attributeNested, "Körperdaten", rawTableCard(bodyTable, "", { cellTooltip: (header, row) => tooltipFor(bodyTable, row, header) }), "profile-v2-body-data");
-    }
     const propertyTable = findTable("B", label => label === "Eigenschaften und Grundwerte");
     if (propertyTable) {
+      // Körpergröße und Gewicht werden als normale Wertfelder zwischen der Eigenschaft Größe und Reaktion gezeigt.
+      // Die vollständigen Quelldaten bleiben unverändert in sourceData erhalten.
+      const propertyRows = propertyTable.rows.map(row => ({ ...row }));
+      const bodyRows = bodyTable?.rows || [];
+      const bodySize = bodyRows.find(row => row["Merkmal"] === "Größe");
+      const bodyWeight = bodyRows.find(row => row["Merkmal"] === "Gewicht");
+      const reactionIndex = propertyRows.findIndex(row => row["Eigenschaft"] === "Reaktion");
+      if (reactionIndex !== -1) {
+        const bodyFields = [];
+        if (bodySize) {
+          bodyFields.push({
+            Eigenschaft: "Körpergröße",
+            Grundwert: [bodySize["Minimum"], bodySize["Maximum"]].filter(Boolean).join(" – ")
+          });
+        }
+        if (bodyWeight) {
+          bodyFields.push({
+            Eigenschaft: "Gewicht",
+            Grundwert: [bodyWeight["Minimum"], bodyWeight["Maximum"]].filter(Boolean).join(" – ")
+          });
+        }
+        propertyRows.splice(reactionIndex, 0, ...bodyFields);
+      }
+      const propertyDisplayTable = { ...propertyTable, rows: propertyRows };
       const primary = ["Stärke", "Ausdauer", "Geschick/ Gewandtheit", "Intelligenz", "Intuition"];
       const detailFields = propertyTable.headers.filter(header =>
         header !== "Eigenschaft" && header !== "Grundwert");
-      const grid = rawValueGrid(propertyTable, "Eigenschaft", "Grundwert",
+      const grid = rawValueGrid(propertyDisplayTable, "Eigenschaft", "Grundwert",
         "sheet-grid sheet-grid-3", {
           attributeScaleValues: primary,
           detailFields,
