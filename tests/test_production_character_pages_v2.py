@@ -194,7 +194,8 @@ class ProductionCharacterPageTests(unittest.TestCase):
         self.assertIn('"Angriff": "w10"', renderer)
         self.assertIn('"Parade": "w10"', renderer)
         self.assertIn('"Schaden": "w6"', renderer)
-        self.assertIn('row => primary.includes(row["Eigenschaft"]) ? "w20" : null', renderer)
+        self.assertIn('primary.includes(row["Eigenschaft"]) || row["Eigenschaft"] === "Ausweichen"', renderer)
+        self.assertIn('row["Eigenschaft"] === "Initiative") return "w6"', renderer)
         self.assertIn("sourceBreakdown(row", renderer)
         self.assertIn("der Renderer berechnet daraus keinen Endwert", renderer)
         self.assertIn('attributeScaleValues: primary', renderer)
@@ -228,8 +229,8 @@ class ProductionCharacterPageTests(unittest.TestCase):
             with self.subTest(character=slug):
                 self.assertIn("Ausweichen", rows)
                 self.assertIn("Initiative", rows)
-                self.assertRegex(rows["Initiative"]["Grundwert"], r"^\\d+W(?:6)?")
-                self.assertRegex(rows["Ausweichen"]["Grundwert"], r"^\\d+$")
+                self.assertRegex(rows["Initiative"]["Grundwert"], r"^[0-9]+W(?:6)?")
+                self.assertRegex(rows["Ausweichen"]["Grundwert"], r"^[0-9]+$")
 
     def test_shared_tooltip_library_supplies_general_explanations_for_all_profiles(self):
         renderer = (ROOT / "assets" / "character-profile-renderer.js").read_text(encoding="utf-8")
