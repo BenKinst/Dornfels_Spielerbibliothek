@@ -151,6 +151,31 @@ class ProductionCharacterPageTests(unittest.TestCase):
         self.assertIn('rawValueGrid(wealth, "Geldart", "Anzahl"', renderer)
         self.assertNotIn("profileDetails(", renderer)
 
+    def test_shared_tooltip_library_supplies_general_explanations_for_all_profiles(self):
+        renderer = (ROOT / "assets" / "character-profile-renderer.js").read_text(encoding="utf-8")
+        self.assertIn("const SHARED_TOOLTIPS = Object.freeze({", renderer)
+        self.assertIn('const sharedKey = [sectionCode, sectionLabel(table), field].join("|")', renderer)
+        self.assertIn("const sharedTooltip = SHARED_TOOLTIPS.fields[sharedKey]", renderer)
+        self.assertIn("return typeof sharedTooltip === \"function\" ? sharedTooltip(row) : sharedTooltip || \"\"", renderer)
+        self.assertIn('"F|Magische Fertigkeiten|Wert"', renderer)
+        self.assertIn('"F|Erlernte Zauber|Spruchstufe"', renderer)
+        self.assertIn('"E|Waffen|Angriff"', renderer)
+        self.assertIn('"E|Waffen|Parade"', renderer)
+        self.assertIn('"E|Waffen|Schaden"', renderer)
+        self.assertIn('"E|Rüstungen|Rüstungsschutz"', renderer)
+        self.assertIn('"E|Rüstungen|Behinderung"', renderer)
+        self.assertIn('"E|Sonstige Ausrüstung|Gesamtbelastung"', renderer)
+        self.assertIn("SHARED_TOOLTIPS.dice.property", renderer)
+        self.assertIn("SHARED_TOOLTIPS.dice.attackParry", renderer)
+
+        # Die gemeinsamen Texte gelten profilübergreifend; individuelle Einträge bleiben in den JSON-Daten.
+        for slug in PROFILE_SLUGS:
+            profile = json.loads((ROOT / "content" / "character-data-v2" / f"{slug}.json").read_text(encoding="utf-8"))
+            with self.subTest(character=slug):
+                self.assertEqual(2, profile["schemaVersion"])
+                self.assertIsInstance(profile.get("tooltips", {}).get("entries", []), list)
+        self.assertLess(renderer.index("if (entry) {"), renderer.index("SHARED_TOOLTIPS.fields[sharedKey]"))
+
     def test_archived_zauberer_tooltips_are_preserved_and_mapped_without_changing_source_rows(self):
         archived = json.loads((ROOT / "_Archiv" / "content" / "zauberer.json").read_text(encoding="utf-8"))
         profile = json.loads((ROOT / "content" / "character-data-v2" / "zauberer.json").read_text(encoding="utf-8"))
