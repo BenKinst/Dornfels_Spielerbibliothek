@@ -615,7 +615,7 @@
           rows: rows.map(row => Object.fromEntries(headers.map(header => [header, row[header]])))
         };
         addSub(magicNested, listName,
-          rawTableCard(groupedTable, "", { wideFirst: true }),
+          rawTableCard(groupedTable, "", { wideFirst: true, columnOrder: ["Zauber", "Spruchstufe"] }),
           "profile-v2-spell-group-" + spellIndex++);
       });
     }
