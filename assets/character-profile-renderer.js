@@ -509,38 +509,38 @@
         ? /^(\d+)\s*W(?:6)?(.*)$/i.exec(valueText.trim())
         : null;
       if (valueTooltip) { value.dataset.tip = valueTooltip; value.tabIndex = 0; }
-      field.append(value);
-      if (initiativeRoll) {
-        // Die Würfelgrafik ersetzt die Textnotation W6; Anzahl und Modifikator bleiben erhalten.
-        value.textContent = initiativeRoll[1];
-        field.style.display = "grid";
-        labelNode.style.gridColumn = "1 / -1";
-        field.style.gridTemplateColumns = "max-content max-content max-content";
-        field.style.justifyContent = "start";
-        field.style.alignItems = "center";
-        field.style.columnGap = "6px";
-        const diceNode = appendDiceImage(field, "w6", options.diceTooltips && options.diceTooltips.w6 || SHARED_TOOLTIPS.dice.initiative);
-        diceNode.style.gridColumn = "auto";
-        if (initiativeRoll[2]) {
-          const modifier = el("span", "initiative-modifier", initiativeRoll[2].trim());
-          modifier.style.gridColumn = "auto";
-          field.append(modifier);
+      if (initiativeRoll) value.textContent = initiativeRoll[1];
+      if (dice === "w10" || dice === "w6" || dice === "w20") {
+        // Wert und Würfel liegen in einer eigenen Flex-Zeile. Die Beschriftung
+        // beeinflusst dadurch nicht mehr den Abstand zwischen Wert und Grafik.
+        const rollRow = el("div", "sheet-value-roll");
+        rollRow.style.display = "inline-flex";
+        rollRow.style.alignItems = "center";
+        rollRow.style.justifyContent = "flex-start";
+        rollRow.style.gap = "6px";
+        rollRow.style.gridColumn = "1 / -1";
+        value.style.color = "var(--text)";
+        value.style.font = "14px/1.5 Georgia, serif";
+        value.style.fontWeight = "400";
+        value.style.overflowWrap = "anywhere";
+        rollRow.append(value);
+        if (initiativeRoll) {
+          appendDiceImage(rollRow, "w6", options.diceTooltips && options.diceTooltips.w6 || SHARED_TOOLTIPS.dice.initiative);
+          if (initiativeRoll[2]) {
+            rollRow.append(el("span", "initiative-modifier", initiativeRoll[2].trim()));
+          }
+        } else if (dice === "w10") {
+          appendW10Pair(rollRow, options.w10Tooltip);
+        } else {
+          appendDiceImage(rollRow, dice, options.diceTooltips && options.diceTooltips[dice] || (
+            dice === "w6"
+              ? SHARED_TOOLTIPS.dice.rawDamage
+              : SHARED_TOOLTIPS.dice.rawProperty
+          ));
         }
-      } else if (dice === "w10") {
-        appendW10Pair(field, options.w10Tooltip);
-      } else if (dice === "w6" || dice === "w20") {
-        field.style.display = "grid";
-        labelNode.style.gridColumn = "1 / -1";
-        field.style.gridTemplateColumns = "max-content max-content";
-        field.style.justifyContent = "start";
-        field.style.alignItems = "center";
-        field.style.columnGap = "6px";
-        const diceNode = appendDiceImage(field, dice, options.diceTooltips && options.diceTooltips[dice] || (
-          dice === "w6"
-            ? SHARED_TOOLTIPS.dice.rawDamage
-            : SHARED_TOOLTIPS.dice.rawProperty
-        ));
-        diceNode.style.gridColumn = "auto";
+        field.append(rollRow);
+      } else {
+        field.append(value);
       }
       const details = (options.detailFields || [])
         .filter(key => row[key] !== undefined && row[key] !== null && row[key] !== "");
