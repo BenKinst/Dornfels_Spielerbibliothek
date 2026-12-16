@@ -353,9 +353,15 @@
     const wrap = el("div", "table-scroll");
     const table = el("table", "sheet-table");
     if (options.wideFirst) table.dataset.tableVariant = "wide-first";
+    const headers = Array.isArray(options.columnOrder)
+      ? [
+          ...options.columnOrder.filter(header => sourceTable.headers.includes(header)),
+          ...sourceTable.headers.filter(header => !options.columnOrder.includes(header))
+        ]
+      : sourceTable.headers;
     const head = document.createElement("thead");
     const headerRow = document.createElement("tr");
-    sourceTable.headers.forEach(label => {
+    headers.forEach(label => {
       const th = el("th", "", label);
       th.scope = "col";
       const tip = options.headerTooltips && options.headerTooltips[label];
@@ -365,23 +371,50 @@
     head.append(headerRow);
     table.append(head);
     const body = document.createElement("tbody");
+    const scaleColumns = new Set(options.scaleColumns || []);
+    const attributeScaleValues = new Set(options.attributeScaleValues || []);
     sourceTable.rows.forEach(sourceRow => {
       const row = document.createElement("tr");
-      sourceTable.headers.forEach(header => {
+      headers.forEach(header => {
         const cell = document.createElement("td");
-        const value = sourceRow[header] == null ? "" : sourceRow[header];
-        const valueNode = el("span", "", value);
+        const rawValue = sourceRow[header];
+        const value = rawValue == null ? "" : String(rawValue);
+        const numericValue = value.trim().replace(",", ".");
+        const isNumeric = numericValue !== "" && Number.isFinite(Number(numericValue));
+        const classes = [];
+        if (scaleColumns.has(header) && isNumeric) classes.push("skill-scale-candidate");
+        const isScaledAttribute = header === options.attributeScaleColumn &&
+          attributeScaleValues.has(sourceRow[options.attributeLabelColumn]);
+        if (isScaledAttribute) classes.push("attribute-scale-value");
+        const valueNode = el("span", classes.join(" "), value);
+        if (isScaledAttribute) valueNode.dataset.attributeScale = "";
         const tooltip = options.cellTooltip ? options.cellTooltip(header, sourceRow) : "";
         if (tooltip) { valueNode.dataset.tip = tooltip; valueNode.tabIndex = 0; }
-        cell.append(valueNode);
         const dice = options.diceForCell ? options.diceForCell(header, sourceRow) :
           (options.diceColumns && options.diceColumns[header]);
-        if (dice === "w10") appendW10Pair(cell, options.w10Tooltip);
-        else if (dice === "w6" || dice === "w20") appendDiceImage(cell, dice, options.diceTooltips && options.diceTooltips[dice] || (
-          dice === "w6"
-            ? "Schadenswurf: Wirf einen W6. Ein angegebener Schadensbonus wird anschließend addiert."
-            : "Eigenschaftsprobe: Wirf einen W20. Der Wurf gelingt, wenn das Ergebnis höchstens deinem Eigenschaftswert entspricht."
-        ));
+        if (dice === "w6" && header === "Schaden") {
+          const match = /^(\d+)W(?:6)?([+-]\s*\d+)?$/i.exec(value.trim());
+          if (match) {
+            cell.append(el("span", "", match[1]));
+            appendDiceImage(cell, "w6", options.diceTooltips && options.diceTooltips.w6 ||
+              "Schadenswurf: Wirf einen W6. Ein angegebener Schadensbonus wird anschließend addiert.");
+            if (match[2]) cell.append(document.createTextNode(" " + match[2].replace(/\s+/g, " ")));
+          } else {
+            cell.append(valueNode);
+            appendDiceImage(cell, "w6", options.diceTooltips && options.diceTooltips.w6 ||
+              "Schadenswurf: Wirf einen W6. Ein angegebener Schadensbonus wird anschließend addiert.");
+          }
+        } else {
+          cell.append(valueNode);
+          if (dice === "w10") appendW10Pair(cell, options.w10Tooltip);
+          else if (dice === "w6" || dice === "w20") {
+            appendDiceImage(cell, dice, options.diceTooltips && options.diceTooltips[dice] || (
+              dice === "w6"
+                ? "Schadenswurf: Wirf einen W6. Ein angegebener Schadensbonus wird anschließend addiert."
+                : "Eigenschaftsprobe: Wirf einen W20. Der Wurf gelingt, wenn das Ergebnis höchstens deinem Eigenschaftswert entspricht."
+            ));
+          }
+        }
         row.append(cell);
       });
       body.append(row);
@@ -391,13 +424,37 @@
     card.append(wrap);
     return card;
   }
-  function rawValueGrid(sourceTable, labelKey, valueKey, gridClass = "sheet-grid sheet-grid-3") {
+  function rawValueGrid(sourceTable, labelKey, valueKey, gridClass = "sheet-grid sheet-grid-3", options = {}) {
     if (!sourceTable || !Array.isArray(sourceTable.rows) || !sourceTable.rows.length) return null;
     const grid = el("div", gridClass);
+    const attributeScaleValues = new Set(options.attributeScaleValues || []);
     sourceTable.rows.forEach(row => {
       const field = el("div", "sheet-field");
-      field.append(el("span", "", row[labelKey] == null ? "" : row[labelKey]));
-      field.append(el("strong", "", row[valueKey] == null ? "" : row[valueKey]));
+      const label = row[labelKey] == null ? "" : String(row[labelKey]);
+      const valueText = row[valueKey] == null ? "" : String(row[valueKey]);
+      field.append(el("span", "", label));
+      const numericValue = valueText.trim().replace(",", ".");
+      const isNumeric = numericValue !== "" && Number.isFinite(Number(numericValue));
+      const valueClasses = [];
+      if (options.scaleValues && isNumeric) valueClasses.push("skill-scale-candidate");
+      const isScaledAttribute = attributeScaleValues.has(label);
+      if (isScaledAttribute) valueClasses.push("attribute-scale-value");
+      const value = el("strong", valueClasses.join(" "), valueText);
+      if (isScaledAttribute) value.dataset.attributeScale = "";
+      field.append(value);
+      const dice = options.diceForRow ? options.diceForRow(row) : null;
+      if (dice === "w10") appendW10Pair(field, options.w10Tooltip);
+      else if (dice === "w6" || dice === "w20") {
+        appendDiceImage(field, dice, options.diceTooltips && options.diceTooltips[dice] || (
+          dice === "w6"
+            ? "Schadenswurf: Wirf einen W6. Ein angegebener Schadensbonus wird anschließend addiert."
+            : "Eigenschaftsprobe: Wirf einen W20. Der Wurf gelingt, wenn das Ergebnis höchstens deinem Eigenschaftswert entspricht."
+        ));
+      }
+      const details = (options.detailFields || [])
+        .filter(key => row[key] !== undefined && row[key] !== null && row[key] !== "")
+        .map(key => key + ": " + row[key]);
+      if (details.length) field.append(el("small", "attribute-help", details.join(" · ")));
       grid.append(field);
     });
     return grid;
@@ -432,46 +489,51 @@
       if (item) content.append(item);
     };
 
-    // Eigenschaften: Stammdaten, Körperdaten, Eigenschaften und Lebenswerte.
+    // Eigenschaften: Die Karten- und Wertfeldoptik folgt dem Zauberer-Prototyp.
     const attributeContent = el("div", "profile-section-content");
     const attributeNested = el("div", "nested-accordion");
     const profileTable = findTable("A", label => label === "Charakterprofil");
     if (profileTable) {
-      const grid = rawValueGrid(profileTable, "Feld", "Wert");
-      addSub(attributeNested, "Charakterdaten", grid, "profile-v2-character-data");
+      addSub(attributeNested, "Charakterdaten",
+        rawValueGrid(profileTable, "Feld", "Wert", "sheet-grid sheet-grid-3"),
+        "profile-v2-character-data");
     }
     const bodyTable = findTable("A", label => label === "Körperdaten");
     if (bodyTable) {
-      const card = rawTableCard(bodyTable, "");
-      addSub(attributeNested, "Körperdaten", card, "profile-v2-body-data");
+      addSub(attributeNested, "Körperdaten", rawTableCard(bodyTable, ""), "profile-v2-body-data");
     }
     const propertyTable = findTable("B", label => label === "Eigenschaften und Grundwerte");
     if (propertyTable) {
-      const primary = new Set(["Stärke", "Ausdauer", "Geschick/ Gewandtheit", "Intelligenz", "Intuition"]);
-      const card = rawTableCard(propertyTable, "", {
-        diceForCell: (header, row) => header === "Eigenschaft" && primary.has(row["Eigenschaft"]) ? "w20" : null,
-        cellTooltip: (header, row) => header === "Grundwert"
-          ? sourceBreakdown(row, ["Grundwert", "Weitere Boni", "Weitere Mali", "Belastungsmalus", "Behinderungsmalus"])
-          : ""
-      });
-      addSub(attributeNested, "Eigenschaften & Grundwerte", card, "profile-v2-attributes");
+      const primary = ["Stärke", "Ausdauer", "Geschick/ Gewandtheit", "Intelligenz", "Intuition"];
+      const detailFields = propertyTable.headers.filter(header =>
+        header !== "Eigenschaft" && header !== "Grundwert");
+      const grid = rawValueGrid(propertyTable, "Eigenschaft", "Grundwert",
+        "sheet-grid sheet-grid-3", {
+          attributeScaleValues: primary,
+          detailFields,
+          diceForRow: row => primary.includes(row["Eigenschaft"]) ? "w20" : null
+        });
+      addSub(attributeNested, "Eigenschaften & Grundwerte", grid, "profile-v2-attributes");
     }
     const lifeTable = findTable("B", label => label === "Lebenswerte");
     if (lifeTable) {
-      const grid = rawValueGrid(lifeTable, "Lebenswert", "Wert", "sheet-grid sheet-grid-4");
-      addSub(attributeNested, "Lebenswerte", grid, "profile-v2-life-values");
+      addSub(attributeNested, "Lebenswerte",
+        rawValueGrid(lifeTable, "Lebenswert", "Wert", "sheet-grid sheet-grid-4"),
+        "profile-v2-life-values");
     }
     attributeContent.append(attributeNested);
     addMain("Eigenschaften", attributeContent, "profile-v2-attributes-main");
 
-    // Fertigkeiten: Gruppenzuschläge und Fertigkeiten bleiben getrennt; es werden keine Endwerte errechnet.
+    // Fertigkeiten: Gruppen bleiben aufklappbar; Rohwerte und Boni werden nicht verrechnet.
     const skillContent = el("div", "profile-section-content");
-    const skillNested = el("div", "nested-accordion skill-tabs");
     const modifierTable = findTable("C", label => label === "Modifikatoren der Fertigkeitsgruppen");
+    const groupModifiers = new Map();
     if (modifierTable) {
-      addSub(skillNested, "Modifikatoren der Fertigkeitsgruppen",
-        rawTableCard(modifierTable, ""), "profile-v2-skill-modifiers");
+      modifierTable.rows.forEach(row => groupModifiers.set(row["Fertigkeitsgruppe"], row["Gruppenbonus"]));
+      const modifierCard = rawTableCard(modifierTable, "Modifikatoren der Fertigkeitsgruppen");
+      if (modifierCard) skillContent.append(modifierCard);
     }
+    const skillNested = el("div", "nested-accordion skill-tabs");
     const skillTable = findTable("C", label => label === "Fertigkeiten");
     if (skillTable) {
       const groups = new Map();
@@ -489,13 +551,16 @@
           rows: rows.map(row => Object.fromEntries(headers.map(header => [header, row[header]])))
         };
         const card = rawTableCard(groupedTable, "", {
-          diceColumns: { "Fertigkeit": "w10" },
-          w10Tooltip: "Fertigkeitsprobe: Der Prozentwurf wird mit zwei W10 gebildet. Die Quelldaten zeigen hier Grundwert und dokumentierte Boni getrennt; der Renderer berechnet keinen Fertigkeitsendwert.",
+          scaleColumns: ["Grundwert"],
+          diceForCell: header => header === "Grundwert" ? "w10" : null,
+          w10Tooltip: "Fertigkeitsprobe: Der Prozentwurf wird mit zwei W10 gebildet. Der angezeigte Grundwert und die dokumentierten Boni bleiben getrennt; der Renderer berechnet keinen Fertigkeitsendwert.",
           cellTooltip: (header, row) => header === "Grundwert"
             ? sourceBreakdown(row, ["Grundwert", "Berufs-/Rassenbonus", "Individuelle Steigerungen"])
             : ""
         });
-        addSub(skillNested, groupName, card, "profile-v2-skill-group-" + groupIndex++);
+        const bonus = groupModifiers.get(groupName);
+        const title = groupName + (bonus ? " · " + bonus : "");
+        addSub(skillNested, title, card, "profile-v2-skill-group-" + groupIndex++);
       });
     }
     const specializationTable = findTable("C", label => label === "Handwerksspezialisierungen");
@@ -505,13 +570,14 @@
     }
     const languageTable = sections.get("D")[0];
     if (languageTable) {
-      const grid = rawValueGrid(languageTable, "Sprache", "Wert", "sheet-grid sheet-grid-3");
-      addSub(skillNested, "Sprachen", grid, "profile-v2-languages");
+      addSub(skillNested, "Sprachen",
+        rawValueGrid(languageTable, "Sprache", "Wert", "sheet-grid sheet-grid-3"),
+        "profile-v2-languages");
     }
     skillContent.append(skillNested);
     addMain("Fertigkeiten", skillContent, "profile-v2-skills-main");
 
-    // Magie: Listen und Zauber werden nach den originalen Spruchlisten gruppiert.
+    // Magie: Wertkarten, Spruchlisten und Zaubertabellen nutzen dieselbe Komponentenoptik.
     const magicContent = el("div", "profile-section-content");
     const magicNested = el("div", "nested-accordion");
     const magicSkills = findTable("F", label => label === "Magische Fertigkeiten");
@@ -525,6 +591,7 @@
     const spellLists = findTable("F", label => label === "Erlernte Spruchlisten");
     if (spellLists) {
       const listCard = el("div", "sheet-card");
+      listCard.append(el("h3", "", "Spruchlisten"));
       const list = document.createElement("ul");
       spellLists.rows.forEach(row => list.append(el("li", "", row["Spruchliste"] || "")));
       listCard.append(list);
@@ -546,14 +613,15 @@
           headers,
           rows: rows.map(row => Object.fromEntries(headers.map(header => [header, row[header]])))
         };
-        addSub(magicNested, listName, rawTableCard(groupedTable, "", { wideFirst: true }),
+        addSub(magicNested, listName,
+          rawTableCard(groupedTable, "", { wideFirst: true, columnOrder: ["Zauber", "Spruchstufe"] }),
           "profile-v2-spell-group-" + spellIndex++);
       });
     }
     magicContent.append(magicNested);
     addMain("Magie", magicContent, "profile-v2-magic-main");
 
-    // Ausrüstung: alle vier Originaltabellen bleiben vollständig erhalten.
+    // Ausrüstung: einheitliche Tabellen; der W6 sitzt unmittelbar zwischen Würfelzahl und Zuschlag.
     const equipmentContent = el("div", "profile-section-content");
     const equipmentNested = el("div", "nested-accordion");
     const weapons = findTable("E", label => label === "Waffen");
@@ -575,7 +643,12 @@
     const possessions = findTable("E", label => label === "Sonstige Ausrüstung");
     if (possessions) addSub(equipmentNested, "Besitz", rawTableCard(possessions, ""), "profile-v2-possessions");
     const wealth = findTable("E", label => label === "Vermögen");
-    if (wealth) addSub(equipmentNested, "Vermögen", rawTableCard(wealth, ""), "profile-v2-wealth");
+    if (wealth) {
+      addSub(equipmentNested, "Vermögen",
+        rawValueGrid(wealth, "Geldart", "Anzahl", "sheet-grid sheet-grid-4", {
+          detailFields: wealth.headers.filter(header => header !== "Geldart" && header !== "Anzahl")
+        }), "profile-v2-wealth");
+    }
     equipmentContent.append(equipmentNested);
     addMain("Ausrüstung", equipmentContent, "profile-v2-equipment-main");
 

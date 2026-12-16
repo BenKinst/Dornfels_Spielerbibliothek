@@ -132,13 +132,23 @@ class ProductionCharacterPageTests(unittest.TestCase):
     def test_renderer_restores_contextual_dice_and_source_breakdown_tooltips(self):
         renderer = (ROOT / "assets" / "character-profile-renderer.js").read_text(encoding="utf-8")
         self.assertIn("function appendDiceImage", renderer)
-        self.assertIn('diceColumns: { "Fertigkeit": "w10" }', renderer)
         self.assertIn('"Angriff": "w10"', renderer)
         self.assertIn('"Parade": "w10"', renderer)
         self.assertIn('"Schaden": "w6"', renderer)
-        self.assertIn('header === "Eigenschaft"', renderer)
+        self.assertIn('row => primary.includes(row["Eigenschaft"]) ? "w20" : null', renderer)
         self.assertIn("sourceBreakdown(row", renderer)
         self.assertIn("der Renderer berechnet daraus keinen Endwert", renderer)
+        self.assertIn('attributeScaleValues: primary', renderer)
+        self.assertIn('scaleColumns: ["Grundwert"]', renderer)
+        self.assertIn('skillTable.headers.filter(header => header !== "Fertigkeitsgruppe")', renderer)
+        self.assertIn('spellTable.headers.filter(header => header !== "Spruchliste")', renderer)
+        self.assertIn('wealth.headers.filter(header => header !== "Geldart" && header !== "Anzahl")', renderer)
+        self.assertIn('diceForCell: header => header === "Grundwert" ? "w10" : null', renderer)
+        self.assertIn('columnOrder', renderer)
+        self.assertIn('["Zauber", "Spruchstufe"]', renderer)
+        self.assertIn('dice === "w6" && header === "Schaden"', renderer)
+        self.assertIn('rawValueGrid(wealth, "Geldart", "Anzahl"', renderer)
+        self.assertNotIn("profileDetails(", renderer)
 
     def test_existing_profile_illustrations_are_valid_and_have_alt_text(self):
         for slug in PROFILE_SLUGS:
