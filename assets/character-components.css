@@ -378,3 +378,9 @@
     max-height: min(56svh, 460px);
   }
 }
+
+/* Das versteckte Bild-Element bleibt auch gegenüber der allgemeinen
+   .character-image-Darstellung tatsächlich ausgeblendet. */
+.character-page-standard .character-image[hidden] {
+  display: none !important;
+}
