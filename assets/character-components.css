@@ -354,3 +354,33 @@
   min-height: 2.4rem;
   background: rgba(255, 255, 255, 0.015);
 }
+
+
+/* Profilillustrationen im gemeinsamen Kopfbereich: vollständig sichtbar,
+   responsiv skaliert und ohne Verzerrung. */
+.character-page-standard .page-hero .character-image {
+  display: block;
+  width: 100%;
+  max-width: min(100%, 980px);
+  max-height: min(68svh, 720px);
+  height: auto;
+  object-fit: contain;
+  object-position: left center;
+  margin: 24px 0 0;
+}
+@media (max-width: 760px) {
+  .character-page-standard .page-hero .character-image {
+    max-height: min(62svh, 560px);
+  }
+}
+@media (max-width: 480px) {
+  .character-page-standard .page-hero .character-image {
+    max-height: min(56svh, 460px);
+  }
+}
+
+/* Das versteckte Bild-Element bleibt auch gegenüber der allgemeinen
+   .character-image-Darstellung tatsächlich ausgeblendet. */
+.character-page-standard .character-image[hidden] {
+  display: none !important;
+}

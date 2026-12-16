@@ -6,7 +6,9 @@
     "name": "Der Dieb",
     "title": "Der Dieb",
     "people": "Hobbit (Kuduk)",
-    "profession": "Dieb"
+    "profession": "Dieb",
+    "portrait": "../../assets/Dieb_Beruf.jpg",
+    "portraitAlt": "Berufsillustration des Diebes"
   },
   "sourceData": {
     "source": "02_Charaktere/04.01_Hobbit_Dieb.md",

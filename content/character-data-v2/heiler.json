@@ -6,7 +6,9 @@
     "name": "Der Heiler",
     "title": "Der Heiler",
     "people": "Peredhil (Halbelf), sterbliche Linie",
-    "profession": "Heiler"
+    "profession": "Heiler",
+    "portrait": "../../assets/Heiler_Beruf.jpg",
+    "portraitAlt": "Berufsillustration des Heilers"
   },
   "sourceData": {
     "source": "02_Charaktere/01.01_Peredhil_Heiler.md",

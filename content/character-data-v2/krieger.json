@@ -6,7 +6,9 @@
     "name": "Der Krieger",
     "title": "Der Krieger",
     "people": "Zwerg",
-    "profession": "Krieger"
+    "profession": "Krieger",
+    "portrait": "../../assets/Krieger_Beruf.jpg",
+    "portraitAlt": "Berufsillustration des Kriegers"
   },
   "sourceData": {
     "source": "02_Charaktere/08.01_Zwerg_Krieger.md",
