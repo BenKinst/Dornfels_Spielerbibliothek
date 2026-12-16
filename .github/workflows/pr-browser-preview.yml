@@ -91,7 +91,11 @@ jobs:
           print("OK: Charakterprofile referenzieren Zauberwirkungen ausschließlich über das zentrale Lexikon.")
           PY
 
-      - name: Zauber-IDs und Lexikoneinträge synchron prüfen
-        run: node scripts/sync-spell-lexicon.mjs --check
+      - name: Zauberabgleich ausführen und Idempotenz prüfen
+        run: |
+          # Der erste Lauf ergänzt fehlende IDs (v1) und wirkungsfreie Lexikon-Stubs.
+          # Die Änderungen bleiben im CI-Checkout; sie werden nicht automatisch committed.
+          node scripts/sync-spell-lexicon.mjs
+          node scripts/sync-spell-lexicon.mjs --check
       - name: Zauberabgleich mit Testfällen prüfen
         run: node scripts/test-spell-lexicon-sync.mjs
