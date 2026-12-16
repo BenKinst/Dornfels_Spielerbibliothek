@@ -98,7 +98,7 @@ class ProductionCharacterPageTests(unittest.TestCase):
 
     def test_v2_renderer_uses_semantic_sections_without_changing_source_values(self):
         renderer = (ROOT / "assets" / "character-profile-renderer.js").read_text(encoding="utf-8")
-        self.assertIn("function rawDataContent(sourceData)", renderer)
+        self.assertIn("function rawDataContent(sourceData, tooltipData = {})", renderer)
         self.assertIn('addMain("Eigenschaften"', renderer)
         self.assertIn('addMain("Fertigkeiten"', renderer)
         self.assertIn('addMain("Magie"', renderer)
