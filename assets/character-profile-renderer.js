@@ -726,7 +726,11 @@
       });
     }
     const specializationTable = findTable("C", label => label === "Handwerksspezialisierungen");
-    if (specializationTable) {
+    const hasSpecializationContent = specializationTable &&
+      specializationTable.rows.some(row =>
+        Object.values(row).some(value => value != null && String(value).trim() !== "")
+      );
+    if (hasSpecializationContent) {
       addSub(skillNested, "Handwerksspezialisierungen",
         rawTableCard(specializationTable, ""), "profile-v2-specializations");
     }
