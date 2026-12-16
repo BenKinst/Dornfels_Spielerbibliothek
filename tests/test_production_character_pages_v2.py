@@ -210,6 +210,20 @@ class ProductionCharacterPageTests(unittest.TestCase):
         self.assertIn('rawValueGrid(wealth, "Geldart", "Anzahl"', renderer)
         self.assertNotIn("profileDetails(", renderer)
 
+    def test_dice_icons_are_inline_and_initiative_replaces_w6_notation(self):
+        renderer = (ROOT / "assets" / "character-profile-renderer.js").read_text(encoding="utf-8")
+        self.assertIn(r'/^(\\d+)\\s*W(?:6)?(.*)$/i.exec(valueText.trim())', renderer)
+        self.assertIn('field.style.gridTemplateColumns = "max-content max-content"', renderer)
+        self.assertIn('field.style.justifyContent = "start"', renderer)
+        self.assertIn('field.style.gridTemplateColumns = "max-content max-content max-content"', renderer)
+        self.assertIn('const modifier = el("span", "initiative-modifier", initiativeRoll[2].trim())', renderer)
+        self.assertIn('value.textContent = initiativeRoll[1]', renderer)
+        self.assertNotIn('document.createTextNode(initiativeRoll[2])', renderer)
+
+        # Die Umsetzung ist vollständig generisch und verändert keine Charakterdaten.
+        self.assertNotIn("content/character-data-v2/", renderer)
+        self.assertNotIn("zauberer", renderer.lower())
+
     def test_value_grid_defines_value_element_before_using_it(self):
         renderer = (ROOT / "assets" / "character-profile-renderer.js").read_text(encoding="utf-8")
         start = renderer.index("function rawValueGrid(")
