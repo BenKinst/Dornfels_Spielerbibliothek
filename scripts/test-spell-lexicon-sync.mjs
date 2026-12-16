@@ -26,6 +26,7 @@ try {
   const content = path.join(tempRoot, "content");
   const lexiconFile = path.join(content, "zauberlexikon.json");
   const profileFile = path.join(content, "charakter.json");
+  const v2ProfileFile = path.join(content, "character-data-v2", "zauberer.json");
 
   writeJson(lexiconFile, {
     schemaVersion: 1,
@@ -47,6 +48,27 @@ try {
     ] }
   });
 
+  const v2Profile = {
+    schemaVersion: 2,
+    profile: { id: "zauberer", name: "Der Zauberer" },
+    sourceData: {
+      source: "test.md",
+      tables: [
+        {
+          section: ["F. Magie", "Erlernte Zauber"],
+          headers: ["Spruchliste", "Spruchstufe", "Zauber"],
+          rows: [
+            { "Spruchliste": "Gesetz des Windes", "Spruchstufe": "1", "Zauber": "Schutz" },
+            { "Spruchliste": "Gesetz des Windes", "Spruchstufe": "2", "Zauber": "Neuer Zauber aus v2" },
+            { "Spruchliste": "Gesetz des Windes", "Spruchstufe": "3", "Zauber": "Nicht vorhanden" }
+          ]
+        }
+      ]
+    }
+  };
+  writeJson(v2ProfileFile, v2Profile);
+  const originalV2Text = fs.readFileSync(v2ProfileFile, "utf8");
+
   let result = run();
   assert.equal(result.status, 0, result.stderr || result.stdout);
 
@@ -64,16 +86,25 @@ try {
   assert.equal(lexicon.spells.find(entry => entry.id === "schutz-wind").effect,
     "Wirkung A aus dem Lexikon.",
     "Eine vorhandene Lexikonwirkung bleibt unverändert.");
-  const newEntry = lexicon.spells.find(entry => entry.id === spells[2].lexiconId);
-  assert.equal(newEntry.name, "Neuer Zauber");
-  assert.equal(Object.hasOwn(newEntry, "effect"), false,
+  const newV1Entry = lexicon.spells.find(entry => entry.id === spells[2].lexiconId);
+  assert.equal(newV1Entry.name, "Neuer Zauber");
+  assert.equal(Object.hasOwn(newV1Entry, "effect"), false,
     "Ein neuer Lexikoneintrag bleibt bis zur Regelwerksprüfung ohne erfundene Wirkung.");
+
+  const newV2Entry = lexicon.spells.find(entry => entry.name === "Neuer Zauber aus v2");
+  assert.ok(newV2Entry, "Zauber aus sourceData.tables werden im Schema v2 erkannt.");
+  assert.equal(Object.hasOwn(newV2Entry, "effect"), false,
+    "Ein v2-Lexikonstub erhält keine automatisch erzeugte Wirkung.");
+  assert.equal(fs.readFileSync(v2ProfileFile, "utf8"), originalV2Text,
+    "Schema-v2-Rohdaten bleiben bytegenau unverändert.");
+  assert.equal(readJson(v2ProfileFile).sourceData.tables[0].rows.length, 3,
+    "Auch der ursprüngliche Tabelleninhalt einschließlich Nicht-vorhanden-Zeile bleibt erhalten.");
 
   result = run(["--check"]);
   assert.equal(result.status, 0, result.stderr || result.stdout);
 
-  // Gleiche Namen im Lexikon sind zulässig, müssen bei einer neuen Profilzuordnung
-  // ohne explizite lexiconId aber als mehrdeutig erkannt werden.
+  // Gleiche Namen im Lexikon müssen bei einer neuen Profilzuordnung
+  // ohne explizite lexiconId als mehrdeutig erkannt werden.
   lexicon.spells.push({ id: "schutz-feuer", name: "Schutz", effect: "Wirkung B aus dem Lexikon." });
   writeJson(lexiconFile, lexicon);
   writeJson(profileFile, {
@@ -109,7 +140,7 @@ try {
   assert.notEqual(result.status, 0);
   assert.match(result.stderr, /Name passt nicht zur lexiconId/);
 
-  console.log("OK: zentrale Wirkungsdaten, ID-Zuordnung, wirkungsfreie Profile und Mehrdeutigkeiten geprüft.");
+  console.log("OK: Schema v1 und v2, Rohdatenerhalt, zentrale Wirkungsdaten, ID-Zuordnung und Mehrdeutigkeiten geprüft.");
 } finally {
   fs.rmSync(tempRoot, { recursive: true, force: true });
 }
