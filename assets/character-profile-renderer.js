@@ -57,6 +57,24 @@
     if (!sourceData || typeof sourceData.source !== "string" || !sourceData.source.trim() || !Array.isArray(sourceData.tables) || !sourceData.tables.length) {
       throw Error("Vollständige Quelldaten fehlen oder sind ungültig.");
     }
+    if (d.tooltips !== undefined) {
+      if (!d.tooltips || !Array.isArray(d.tooltips.entries) || !Array.isArray(d.tooltips.unmapped)) {
+        throw Error("Tooltip-Metadaten sind ungültig.");
+      }
+      d.tooltips.entries.forEach((entry, index) => {
+        if (!entry || !Array.isArray(entry.section) || !entry.section.length ||
+            !entry.match || typeof entry.match !== "object" || Array.isArray(entry.match) ||
+            typeof entry.field !== "string" || typeof entry.text !== "string" || !entry.text) {
+          throw Error("Ungültige Tooltip-Zuordnung " + (index + 1) + ".");
+        }
+      });
+      d.tooltips.unmapped.forEach((entry, index) => {
+        if (!entry || typeof entry.text !== "string" || !entry.text ||
+            typeof entry.reason !== "string" || !entry.reason) {
+          throw Error("Ungültiger nicht zuordenbarer Tooltip " + (index + 1) + ".");
+        }
+      });
+    }
     const allowedSections = new Set(["A", "B", "C", "D", "E", "F"]);
     sourceData.tables.forEach((table, index) => {
       if (!table || !Array.isArray(table.section) || !table.section.length || !table.section.every(x => typeof x === "string")) {
@@ -432,7 +450,10 @@
       const field = el("div", "sheet-field");
       const label = row[labelKey] == null ? "" : String(row[labelKey]);
       const valueText = row[valueKey] == null ? "" : String(row[valueKey]);
-      field.append(el("span", "", label));
+      const labelNode = el("span", "", label);
+      const labelTooltip = options.labelTooltip ? options.labelTooltip(row) : "";
+      if (labelTooltip) { labelNode.dataset.tip = labelTooltip; labelNode.tabIndex = 0; }
+      field.append(labelNode);
       const numericValue = valueText.trim().replace(",", ".");
       const isNumeric = numericValue !== "" && Number.isFinite(Number(numericValue));
       const valueClasses = [];
@@ -441,6 +462,8 @@
       if (isScaledAttribute) valueClasses.push("attribute-scale-value");
       const value = el("strong", valueClasses.join(" "), valueText);
       if (isScaledAttribute) value.dataset.attributeScale = "";
+      const valueTooltip = options.valueTooltip ? options.valueTooltip(row) : "";
+      if (valueTooltip) { value.dataset.tip = valueTooltip; value.tabIndex = 0; }
       field.append(value);
       const dice = options.diceForRow ? options.diceForRow(row) : null;
       if (dice === "w10") appendW10Pair(field, options.w10Tooltip);
@@ -452,9 +475,14 @@
         ));
       }
       const details = (options.detailFields || [])
-        .filter(key => row[key] !== undefined && row[key] !== null && row[key] !== "")
-        .map(key => key + ": " + row[key]);
-      if (details.length) field.append(el("small", "attribute-help", details.join(" · ")));
+        .filter(key => row[key] !== undefined && row[key] !== null && row[key] !== "");
+      details.forEach((key, index) => {
+        if (index) field.append(document.createTextNode(" · "));
+        const detail = el("small", "attribute-help", key + ": " + row[key]);
+        const detailTooltip = options.detailTooltip ? options.detailTooltip(row, key) : "";
+        if (detailTooltip) { detail.dataset.tip = detailTooltip; detail.tabIndex = 0; }
+        field.append(detail);
+      });
       grid.append(field);
     });
     return grid;
@@ -467,7 +495,7 @@
     return "Aufschlüsselung der übernommenen Quelldaten: " + parts.join("; ") +
       ". Die Angaben werden unverändert gezeigt; der Renderer berechnet daraus keinen Endwert.";
   }
-  function rawDataContent(sourceData) {
+  function rawDataContent(sourceData, tooltipData = {}) {
     const content = el("div", "profile-section-content");
     const sections = new Map([["A", []], ["B", []], ["C", []], ["D", []], ["E", []], ["F", []]]);
     sourceData.tables.forEach(sourceTable => {
@@ -479,6 +507,23 @@
       ? sourceTable.section.slice(1).join(" / ")
       : sourceTable.section[0].replace(/^[A-F]\.\s*/, "");
     const findTable = (code, matcher) => sections.get(code).find(table => matcher(sectionLabel(table)));
+    const tooltipFor = (table, row, field) => {
+      const entry = (tooltipData.entries || []).find(item =>
+        item.field === field &&
+        JSON.stringify(item.section) === JSON.stringify(table.section) &&
+        Object.entries(item.match).every(([key, value]) => row[key] === value)
+      );
+      if (!entry) return "";
+      let text = entry.text;
+      if (entry.conditional) {
+        const profileTable = sourceData.tables.find(item =>
+          item.section.length === 1 && item.section[0] === "A. Charakterprofil"
+        );
+        const race = profileTable?.rows.find(item => item.Feld === entry.conditional.field)?.Wert || "";
+        if (entry.conditional.equals.includes(race)) text += entry.conditional.text;
+      }
+      return text;
+    };
     const addSub = (parent, title, child, id) => {
       if (!child) return;
       const item = subAccordion(title, child, id);
@@ -500,7 +545,7 @@
     }
     const bodyTable = findTable("A", label => label === "Körperdaten");
     if (bodyTable) {
-      addSub(attributeNested, "Körperdaten", rawTableCard(bodyTable, ""), "profile-v2-body-data");
+      addSub(attributeNested, "Körperdaten", rawTableCard(bodyTable, "", { cellTooltip: (header, row) => tooltipFor(bodyTable, row, header) }), "profile-v2-body-data");
     }
     const propertyTable = findTable("B", label => label === "Eigenschaften und Grundwerte");
     if (propertyTable) {
@@ -511,6 +556,8 @@
         "sheet-grid sheet-grid-3", {
           attributeScaleValues: primary,
           detailFields,
+          valueTooltip: row => tooltipFor(propertyTable, row, "Grundwert"),
+          detailTooltip: (row, field) => tooltipFor(propertyTable, row, field),
           diceForRow: row => primary.includes(row["Eigenschaft"]) ? "w20" : null
         });
       addSub(attributeNested, "Eigenschaften & Grundwerte", grid, "profile-v2-attributes");
@@ -518,7 +565,7 @@
     const lifeTable = findTable("B", label => label === "Lebenswerte");
     if (lifeTable) {
       addSub(attributeNested, "Lebenswerte",
-        rawValueGrid(lifeTable, "Lebenswert", "Wert", "sheet-grid sheet-grid-4"),
+        rawValueGrid(lifeTable, "Lebenswert", "Wert", "sheet-grid sheet-grid-4", { valueTooltip: row => tooltipFor(lifeTable, row, "Wert") }),
         "profile-v2-life-values");
     }
     attributeContent.append(attributeNested);
@@ -530,7 +577,7 @@
     const groupModifiers = new Map();
     if (modifierTable) {
       modifierTable.rows.forEach(row => groupModifiers.set(row["Fertigkeitsgruppe"], row["Gruppenbonus"]));
-      const modifierCard = rawTableCard(modifierTable, "Modifikatoren der Fertigkeitsgruppen");
+      const modifierCard = rawTableCard(modifierTable, "Modifikatoren der Fertigkeitsgruppen", { cellTooltip: (header, row) => tooltipFor(modifierTable, row, header) });
       if (modifierCard) skillContent.append(modifierCard);
     }
     const skillNested = el("div", "nested-accordion skill-tabs");
@@ -555,7 +602,7 @@
           diceForCell: header => header === "Grundwert" ? "w10" : null,
           w10Tooltip: "Fertigkeitsprobe: Der Prozentwurf wird mit zwei W10 gebildet. Der angezeigte Grundwert und die dokumentierten Boni bleiben getrennt; der Renderer berechnet keinen Fertigkeitsendwert.",
           cellTooltip: (header, row) => header === "Grundwert"
-            ? sourceBreakdown(row, ["Grundwert", "Berufs-/Rassenbonus", "Individuelle Steigerungen"])
+            ? (tooltipFor(skillTable, row, header) || sourceBreakdown(row, ["Grundwert", "Berufs-/Rassenbonus", "Individuelle Steigerungen"]))
             : ""
         });
         const bonus = groupModifiers.get(groupName);
@@ -571,7 +618,7 @@
     const languageTable = sections.get("D")[0];
     if (languageTable) {
       addSub(skillNested, "Sprachen",
-        rawValueGrid(languageTable, "Sprache", "Wert", "sheet-grid sheet-grid-3"),
+        rawValueGrid(languageTable, "Sprache", "Wert", "sheet-grid sheet-grid-3", { valueTooltip: row => tooltipFor(languageTable, row, "Wert") }),
         "profile-v2-languages");
     }
     skillContent.append(skillNested);
@@ -585,7 +632,8 @@
       addSub(magicNested, "Magische Fertigkeiten",
         rawTableCard(magicSkills, "", {
           diceColumns: { "Wert": "w10" },
-          w10Tooltip: "Magische Fertigkeitsprobe: Der Prozentwurf wird mit zwei W10 gebildet. Der angezeigte Wert stammt unverändert aus den Quelldaten."
+          w10Tooltip: "Magische Fertigkeitsprobe: Der Prozentwurf wird mit zwei W10 gebildet. Der angezeigte Wert stammt unverändert aus den Quelldaten.",
+          cellTooltip: (header, row) => tooltipFor(magicSkills, row, header)
         }), "profile-v2-magic-skills");
     }
     const spellLists = findTable("F", label => label === "Erlernte Spruchlisten");
@@ -614,7 +662,7 @@
           rows: rows.map(row => Object.fromEntries(headers.map(header => [header, row[header]])))
         };
         addSub(magicNested, listName,
-          rawTableCard(groupedTable, "", { wideFirst: true, columnOrder: ["Zauber", "Spruchstufe"] }),
+          rawTableCard(groupedTable, "", { wideFirst: true, columnOrder: ["Zauber", "Spruchstufe"], cellTooltip: (header, row) => tooltipFor(spellTable, row, header) }),
           "profile-v2-spell-group-" + spellIndex++);
       });
     }
@@ -635,13 +683,14 @@
           "Schaden": "w6"
         },
         w10Tooltip: "Angriffs- und Paradewurf: Der Prozentwurf wird mit zwei W10 gebildet. Der angezeigte Prozentwert wird unverändert aus den Quelldaten übernommen.",
+        cellTooltip: (header, row) => tooltipFor(weapons, row, header),
         wideFirst: true
       }), "profile-v2-weapons");
     }
     const armor = findTable("E", label => label === "Rüstungen");
-    if (armor) addSub(equipmentNested, "Rüstung und Schutz", rawTableCard(armor, ""), "profile-v2-armor");
+    if (armor) addSub(equipmentNested, "Rüstung und Schutz", rawTableCard(armor, "", { cellTooltip: (header, row) => tooltipFor(armor, row, header) }), "profile-v2-armor");
     const possessions = findTable("E", label => label === "Sonstige Ausrüstung");
-    if (possessions) addSub(equipmentNested, "Besitz", rawTableCard(possessions, ""), "profile-v2-possessions");
+    if (possessions) addSub(equipmentNested, "Besitz", rawTableCard(possessions, "", { cellTooltip: (header, row) => tooltipFor(possessions, row, header) }), "profile-v2-possessions");
     const wealth = findTable("E", label => label === "Vermögen");
     if (wealth) {
       addSub(equipmentNested, "Vermögen",
@@ -686,7 +735,7 @@
       const a=accordion("Hintergrundgeschichte",story,"profile-background",true); if(a) target.append(a);
     }
     if (d.schemaVersion === 2) {
-      target.append(rawDataContent(d.sourceData));
+      target.append(rawDataContent(d.sourceData, d.tooltips || {}));
     } else {
       [
         ["Eigenschaften",d.attributes && attributes(d.attributes),"profile-attributes"],
