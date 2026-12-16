@@ -248,6 +248,23 @@
     }
     document.title = (profile.name || profile.title || "Charakterprofil") + " – Die Helden von Dornfels";
   }
+  function profileDetails(profile) {
+    const people = typeof profile.people === "string" ? profile.people.trim() : "";
+    const profession = typeof profile.profession === "string" ? profile.profession.trim() : "";
+    if (!people && !profession) return null;
+    const section = el("section", "content-section");
+    if (people) {
+      const line = el("p");
+      line.append(el("strong", "", "Rasse: "), document.createTextNode(people));
+      section.append(line);
+    }
+    if (profession) {
+      const line = el("p");
+      line.append(el("strong", "", "Beruf: "), document.createTextNode(profession));
+      section.append(line);
+    }
+    return section;
+  }
   function attributes(a) {
     window.__profileData = window.__profileData || {};
     window.__profileData.attributes = a;
@@ -602,6 +619,8 @@
       spellLexicon = new Map(lexicon.spells.filter(entry => entry && typeof entry.id === "string").map(entry => [entry.id,entry]));
     }
     const target=page.querySelector("[data-profile-content]"); target.replaceChildren();
+    const details = profileDetails(d.profile);
+    if (details) target.append(details);
     if(page.dataset.backgroundSrc) {
       const sr=await fetch(page.dataset.backgroundSrc,{cache:"no-store"});
       if(!sr.ok) throw Error("Hintergrund-Markdown konnte nicht geladen werden.");
