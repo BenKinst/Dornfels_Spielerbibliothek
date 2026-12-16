@@ -227,15 +227,18 @@ class ProductionCharacterPageTests(unittest.TestCase):
     def test_dice_icons_are_inline_and_initiative_replaces_w6_notation(self):
         renderer = (ROOT / "assets" / "character-profile-renderer.js").read_text(encoding="utf-8")
         self.assertIn('W(?:6)?(.*)$/i.exec(valueText.trim())', renderer)
-        self.assertIn('field.style.gridTemplateColumns = "max-content max-content"', renderer)
-        self.assertIn('field.style.justifyContent = "start"', renderer)
-        self.assertIn('labelNode.style.gridColumn = "1 / -1"', renderer)
-        self.assertIn('diceNode.style.gridColumn = "auto"', renderer)
-        self.assertIn('return wrapper;', renderer)
-        self.assertIn('field.style.gridTemplateColumns = "max-content max-content max-content"', renderer)
-        self.assertIn('const modifier = el("span", "initiative-modifier", initiativeRoll[2].trim())', renderer)
-        self.assertIn('value.textContent = initiativeRoll[1]', renderer)
-        self.assertNotIn('document.createTextNode(initiativeRoll[2])', renderer)
+        start = renderer.index("function rawValueGrid(")
+        end = renderer.index("\\n  function sourceBreakdown(", start)
+        value_grid = renderer[start:end]
+        self.assertIn('el("div", "sheet-value-roll")', value_grid)
+        self.assertIn('rollRow.style.display = "inline-flex"', value_grid)
+        self.assertIn('rollRow.style.gap = "6px"', value_grid)
+        self.assertIn('rollRow.append(value)', value_grid)
+        self.assertIn('appendDiceImage(rollRow, "w6"', value_grid)
+        self.assertIn('const modifier = el("span", "initiative-modifier", initiativeRoll[2].trim())', value_grid)
+        self.assertNotIn('field.style.gridTemplateColumns', value_grid)
+        self.assertNotIn('labelNode.style.gridColumn', value_grid)
+        self.assertNotIn('document.createTextNode(initiativeRoll[2])', value_grid)
 
         # Der Renderer ist die gemeinsame Darstellungslogik; Profilwerte bleiben in den JSON-Daten.
         self.assertIn('rawValueGrid(propertyDisplayTable', renderer)
@@ -257,7 +260,7 @@ class ProductionCharacterPageTests(unittest.TestCase):
         self.assertIn('const initiativeRoll = dice === "w6" && label === "Initiative"', renderer)
         self.assertIn('initiative: "Initiative: Wirf die angegebene Anzahl W6', renderer)
         self.assertIn('SHARED_TOOLTIPS.dice.initiative', renderer)
-        self.assertIn('appendDiceImage(field, "w6"', renderer)
+        self.assertIn('appendDiceImage(rollRow, "w6"', renderer)
 
         for slug in PROFILE_SLUGS:
             profile = json.loads((ROOT / "content" / "character-data-v2" / f"{slug}.json").read_text(encoding="utf-8"))
