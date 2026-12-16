@@ -762,7 +762,6 @@
     const spellLists = findTable("F", label => label === "Erlernte Spruchlisten");
     if (spellLists) {
       const listCard = el("div", "sheet-card");
-      listCard.append(el("h3", "", "Spruchlisten"));
       const list = document.createElement("ul");
       spellLists.rows.forEach(row => list.append(el("li", "", row["Spruchliste"] || "")));
       listCard.append(list);
