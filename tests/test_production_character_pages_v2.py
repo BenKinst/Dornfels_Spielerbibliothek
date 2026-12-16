@@ -136,8 +136,10 @@ class ProductionCharacterPageTests(unittest.TestCase):
         end = renderer.index('const languageTable = sections.get("D")[0]', start)
         block = renderer[start:end]
         self.assertIn("specializationTable.rows.some(row =>", block)
-        self.assertIn('String(value).trim() !== ""', block)
+        self.assertIn('text.toLocaleLowerCase("de") !== "nicht vorhanden"', block)
+        self.assertIn('text !== ""', block)
         self.assertIn("if (hasSpecializationContent)", block)
+        self.assertIn('String(value).trim()', block)
         self.assertNotIn("if (specializationTable)", block)
 
     def test_skill_bonus_columns_are_hidden_and_exposed_in_tooltips(self):
