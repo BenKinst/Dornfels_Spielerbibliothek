@@ -130,6 +130,20 @@ class ProductionCharacterPageTests(unittest.TestCase):
                 slug,
             )
 
+    def test_v2_spell_names_load_effect_tooltips_from_the_central_lexicon(self):
+        renderer = (ROOT / "assets" / "character-profile-renderer.js").read_text(encoding="utf-8")
+        lexicon = json.loads((ROOT / "content" / "zauberlexikon.json").read_text(encoding="utf-8"))
+        self.assertIn('d.schemaVersion === 2', renderer)
+        self.assertIn('"../content/zauberlexikon.json"', renderer)
+        self.assertIn('spellLexiconByName = new Map([...spellsByName].filter(([,entries]) => entries.length === 1)', renderer)
+        self.assertIn('spellLexiconByName.get(normalizeSpellName(row["Zauber"] || ""))', renderer)
+        self.assertIn('if (entry && typeof entry.effect === "string" && entry.effect.trim()) return entry.effect', renderer)
+        self.assertIn('target.append(rawDataContent(d.sourceData, d.tooltips || {}, spellLexiconByName))', renderer)
+
+        names = [entry["name"].strip().casefold() for entry in lexicon["spells"]]
+        self.assertEqual(len(names), len(set(names)), "Lexikon-Namen müssen für die v2-Namenszuordnung eindeutig sein.")
+        self.assertTrue(all(entry.get("effect", "").strip() for entry in lexicon["spells"]), "Alle aktuellen Lexikoneinträge benötigen eine Wirkung.")
+
     def test_unoccupied_spell_levels_use_the_agreed_italic_label(self):
         renderer = (ROOT / "assets" / "character-profile-renderer.js").read_text(encoding="utf-8")
         self.assertIn('renderCell: (header, row, value) =>', renderer)
