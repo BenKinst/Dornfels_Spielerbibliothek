@@ -44,10 +44,10 @@
       skill: "Für eine Fertigkeitsprobe bildest du mit zwei W10 einen Prozentwurf: Der Zehnerwürfel bestimmt die Zehnerstelle, der Einerwürfel die Einerstelle. Der zusammengesetzte Wert ist dein Wurf. Die Probe gelingt, wenn der Prozentwurf höchstens deinem Fertigkeitswert entspricht.",
       magic: "Magische Fertigkeitsprobe: Der Prozentwurf wird mit zwei W10 gebildet. Der angezeigte Wert stammt unverändert aus den Quelldaten.",
       attackParry: "Angriffs- und Paradewurf: Der Prozentwurf wird mit zwei W10 gebildet. Der angezeigte Prozentwert wird unverändert aus den Quelldaten übernommen.",
-      property: SHARED_TOOLTIPS.dice.property,
+      property: "Für eine Eigenschaftsprobe würfelst du mit einem W20. Das Ergebnis muss kleiner oder gleich deinem Eigenschaftswert sein, damit die Probe gelingt.",
       damage: "Würfle mit einem W6 und addiere anschließend den angegebenen Schadenszuschlag.",
-      rawDamage: SHARED_TOOLTIPS.dice.rawDamage,
-      rawProperty: SHARED_TOOLTIPS.dice.rawProperty,
+      rawDamage: "Schadenswurf: Wirf einen W6. Ein angegebener Schadensbonus wird anschließend addiert.",
+      rawProperty: "Eigenschaftsprobe: Wirf einen W20. Der Wurf gelingt, wenn das Ergebnis höchstens deinem Eigenschaftswert entspricht.",
       skillSource: "Fertigkeitsprobe: Der Prozentwurf wird mit zwei W10 gebildet. Der angezeigte Grundwert und die dokumentierten Boni bleiben getrennt; der Renderer berechnet keinen Fertigkeitsendwert."
     }),
     fields: Object.freeze({
