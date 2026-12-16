@@ -112,7 +112,7 @@ class ProductionCharacterPageTests(unittest.TestCase):
         self.assertIn('label === "Erlernte Zauber"', renderer)
         self.assertIn('label === "Waffen"', renderer)
         self.assertIn("sourceTable.section.slice(1)", renderer)
-        self.assertIn("target.append(rawDataContent(d.sourceData, d.tooltips || {}))", renderer)
+        self.assertIn("target.append(rawDataContent(d.sourceData, d.tooltips || {}, spellLexiconByName))", renderer)
         self.assertNotIn("Quelldokument:", renderer)
 
         for slug in PROFILE_SLUGS:
@@ -437,7 +437,7 @@ class ProductionCharacterPageTests(unittest.TestCase):
         renderer = (ROOT / "assets" / "character-profile-renderer.js").read_text(encoding="utf-8")
         self.assertIn("function rawDataContent(sourceData, tooltipData = {}, spellLexiconByName = new Map())", renderer)
         self.assertIn("const tooltipFor = (table, row, field) =>", renderer)
-        self.assertIn("rawDataContent(d.sourceData, d.tooltips || {})", renderer)
+        self.assertIn("rawDataContent(d.sourceData, d.tooltips || {}, spellLexiconByName)", renderer)
 
     def test_existing_profile_illustrations_are_valid_and_have_alt_text(self):
         for slug in PROFILE_SLUGS:
