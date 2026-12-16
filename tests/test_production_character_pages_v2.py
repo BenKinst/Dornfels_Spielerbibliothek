@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SLUGS = (
+PROFILE_SLUGS = (
     "heiler",
     "zauberer",
     "kopfgeldjaeger",
@@ -13,42 +13,57 @@ SLUGS = (
     "druide",
     "krieger",
 )
+ENTRYPOINT_SLUGS = PROFILE_SLUGS + (
+    "tierbaendiger",
+    "kampfmagier",
+    "barde",
+    "priester",
+)
 
 
 class ProductionCharacterPageTests(unittest.TestCase):
-    def test_all_eight_pages_use_the_v2_renderer_and_approved_story_files(self):
+    def test_all_profile_data_uses_the_shared_profile_page(self):
         index = (ROOT / "index.html").read_text(encoding="utf-8")
-        for slug in SLUGS:
+        central_page = (ROOT / "charaktere" / "profil.html").read_text(encoding="utf-8")
+        renderer = (ROOT / "assets" / "character-profile-renderer.js").read_text(encoding="utf-8")
+
+        self.assertIn('data-profile-root', central_page)
+        self.assertIn('data-profile-content', central_page)
+        self.assertIn('../assets/character-profile-renderer.js', central_page)
+        self.assertIn('../assets/eigenschaftsfarben.js', central_page)
+        self.assertIn('data-profile-root', renderer)
+        self.assertIn('new URLSearchParams(location.search)', renderer)
+        self.assertIn('/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(requestedId)', renderer)
+
+        for slug in PROFILE_SLUGS:
             with self.subTest(character=slug):
-                page_path = ROOT / "charaktere" / f"{slug}.html"
                 profile_path = ROOT / "content" / "character-data-v2" / f"{slug}.json"
                 story_path = ROOT / "content" / f"{slug}.md"
-                self.assertTrue(page_path.is_file(), f"Produktionsseite fehlt: {page_path}")
                 self.assertTrue(profile_path.is_file(), f"v2-Profil fehlt: {profile_path}")
                 self.assertTrue(story_path.is_file(), f"Hintergrundgeschichte fehlt: {story_path}")
 
-                page = page_path.read_text(encoding="utf-8")
                 profile = json.loads(profile_path.read_text(encoding="utf-8"))
                 story = story_path.read_text(encoding="utf-8")
-
                 self.assertEqual(2, profile.get("schemaVersion"))
                 self.assertEqual("dornfels-profile: freigegeben", profile.get("publicationMarker"))
                 self.assertEqual(slug, profile.get("profile", {}).get("id"))
                 self.assertEqual(15, len(profile.get("sourceData", {}).get("tables", [])))
                 self.assertIn(f'href="charaktere/{slug}.html"', index)
-                self.assertIn(f'data-profile-src="../content/character-data-v2/{slug}.json"', page)
-                self.assertIn(f'data-background-src="../content/{slug}.md"', page)
-                self.assertIn('data-release-gate="required"', page)
-                self.assertIn(f'data-character-id="{slug}"', page)
-                self.assertIn('class="character-page-standard"', page)
-                self.assertIn('data-profile-title', page)
-                self.assertIn('data-profile-subtitle', page)
-                self.assertIn('data-profile-content', page)
-                self.assertIn('../assets/character-profile-renderer.js', page)
-                self.assertIn('../assets/eigenschaftsfarben.js', page)
+                self.assertIn(f'profil.html?id={slug}', (ROOT / "charaktere" / f"{slug}.html").read_text(encoding="utf-8"))
                 self.assertIn('dornfels-story: automatisch-generiert output-sha256=', story)
-                self.assertNotIn('Der freigegebene Hintergrundtext wird hier ergänzt', page)
-                self.assertNotIn('Diese Seite ist ein Gestaltungsgerüst', page)
+
+    def test_all_existing_homepage_links_keep_working_through_legacy_entrypoints(self):
+        index = (ROOT / "index.html").read_text(encoding="utf-8")
+        for slug in ENTRYPOINT_SLUGS:
+            with self.subTest(character=slug):
+                page_path = ROOT / "charaktere" / f"{slug}.html"
+                self.assertTrue(page_path.is_file(), f"Startseitenziel fehlt: {page_path}")
+                page = page_path.read_text(encoding="utf-8")
+                self.assertIn(f'profil.html?id={slug}', page)
+                self.assertIn('http-equiv="refresh"', page)
+                self.assertIn('window.location.replace', page)
+                self.assertIn(f'href="charaktere/{slug}.html"', index)
+                self.assertNotIn('data-profile-content', page)
 
     def test_homepage_and_renderer_require_both_independent_release_markers(self):
         index = (ROOT / "index.html").read_text(encoding="utf-8")
@@ -69,7 +84,7 @@ class ProductionCharacterPageTests(unittest.TestCase):
             ["dornfels-profile: nicht-freigegeben", "dornfels-profile: freigegeben"],
             schema["properties"]["publicationMarker"]["enum"],
         )
-        for slug in SLUGS:
+        for slug in PROFILE_SLUGS:
             profile = json.loads((ROOT / "content" / "character-data-v2" / f"{slug}.json").read_text(encoding="utf-8"))
             with self.subTest(character=slug):
                 self.assertEqual("dornfels-profile: freigegeben", profile["publicationMarker"])
@@ -93,7 +108,7 @@ class ProductionCharacterPageTests(unittest.TestCase):
         self.assertIn("target.append(rawDataContent(d.sourceData))", renderer)
         self.assertNotIn("Quelldokument:", renderer)
 
-        for slug in SLUGS:
+        for slug in PROFILE_SLUGS:
             profile = json.loads((ROOT / "content" / "character-data-v2" / f"{slug}.json").read_text(encoding="utf-8"))
             tables = profile["sourceData"]["tables"]
             self.assertEqual(15, len(tables), slug)
@@ -120,7 +135,7 @@ class ProductionCharacterPageTests(unittest.TestCase):
         self.assertIn("der Renderer berechnet daraus keinen Endwert", renderer)
 
     def test_existing_profile_illustrations_are_valid_and_have_alt_text(self):
-        for slug in SLUGS:
+        for slug in PROFILE_SLUGS:
             profile = json.loads((ROOT / "content" / "character-data-v2" / f"{slug}.json").read_text(encoding="utf-8"))
             details = profile["profile"]
             if "portrait" not in details:

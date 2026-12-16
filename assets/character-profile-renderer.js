@@ -1,8 +1,43 @@
 /* JSON/Markdown-Profilrenderer. Keine Regelwerte berechnen oder ergänzen. */
 (() => {
   "use strict";
-  const page = document.querySelector("[data-profile-src]");
+  const page = document.querySelector("[data-profile-root], [data-profile-src]");
   if (!page || !page.querySelector("[data-profile-content]")) return;
+  const CHARACTER_LABELS = Object.freeze({
+    heiler: "Der Heiler",
+    zauberer: "Der Zauberer",
+    kopfgeldjaeger: "Der Kopfgeldjäger",
+    dieb: "Der Dieb",
+    waldlaeufer: "Der Waldläufer",
+    duellist: "Der Duellist",
+    druide: "Der Druide",
+    krieger: "Der Krieger",
+    tierbaendiger: "Der Tierbändiger",
+    kampfmagier: "Der Kampfmagier",
+    barde: "Der Barde",
+    priester: "Der Priester"
+  });
+  if (page.hasAttribute("data-profile-root")) {
+    const requestedId = new URLSearchParams(location.search).get("id");
+    if (!requestedId || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(requestedId)) {
+      const target = page.querySelector("[data-profile-content]");
+      target.textContent = "Dieses Charakterprofil ist nicht verfügbar. Bitte wähle einen Helden über die Übersicht aus.";
+      return;
+    }
+    const characterLabel = CHARACTER_LABELS[requestedId] || requestedId
+      .split("-")
+      .map(part => part.charAt(0).toUpperCase() + part.slice(1))
+      .join(" ");
+    page.dataset.characterId = requestedId;
+    page.dataset.profileSrc = "../content/character-data-v2/" + requestedId + ".json";
+    page.dataset.backgroundSrc = "../content/" + requestedId + ".md";
+    page.dataset.releaseGate = "required";
+    const title = document.querySelector("[data-profile-title]");
+    const subtitle = document.querySelector("[data-profile-subtitle]");
+    if (title) title.textContent = characterLabel;
+    if (subtitle) subtitle.textContent = "Charakterprofil wird geladen …";
+    document.title = characterLabel + " – Die Helden von Dornfels";
+  }
   const PROFILE_RELEASE_MARKER = "dornfels-profile: freigegeben";
   const STORY_RELEASE_PATTERN = /^\uFEFF?\s*<!--\s*dornfels-story:\s*freigegeben\s*-->\s*([\s\S]*\S)\s*$/i;
   const el = (tag, cls, value) => {
@@ -552,6 +587,7 @@
   }
   async function run() {
     const r=await fetch(page.dataset.profileSrc,{cache:"no-store"});
+    if(r.status===404) throw Error("Für " + (CHARACTER_LABELS[page.dataset.characterId] || page.dataset.characterId || "diesen Beruf") + " ist derzeit noch kein veröffentlichtes Charakterprofil hinterlegt.");
     if(!r.ok) throw Error("JSON-Profildaten konnten nicht geladen werden.");
     const d=validate(await r.json());
     if (page.dataset.releaseGate === "required" && d.publicationMarker !== PROFILE_RELEASE_MARKER) {
@@ -602,5 +638,5 @@
     const show=node=>{if(!node.dataset.tip)return;active=node;popup.textContent=node.dataset.tip;popup.hidden=false;node.setAttribute("aria-describedby",popup.id);const r=node.getBoundingClientRect();const left=Math.max(8,Math.min(r.left+r.width/2-popup.offsetWidth/2,window.innerWidth-popup.offsetWidth-8));let top=r.top-popup.offsetHeight-9;if(top<8)top=Math.min(window.innerHeight-popup.offsetHeight-8,r.bottom+9);popup.style.left=left+"px";popup.style.top=Math.max(8,top)+"px";};
     target.querySelectorAll("[data-tip]").forEach(node=>{if(!node.hasAttribute("tabindex"))node.tabIndex=0;node.addEventListener("mouseenter",()=>show(node));node.addEventListener("mouseleave",hide);node.addEventListener("focus",()=>show(node));node.addEventListener("blur",hide);});
   }
-  run().catch(error=>{ console.error(error); const t=page.querySelector("[data-profile-content]"); if(t) t.textContent="Das Charakterprofil konnte nicht geladen werden: "+error.message; });
+  run().catch(error=>{ console.error(error); const t=page.querySelector("[data-profile-content]"); if(t) t.replaceChildren(el("p","profile-load-state",error.message)); });
 })();
