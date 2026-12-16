@@ -58,7 +58,7 @@
     const pair = el("span", "dice-pair");
     pair.setAttribute("aria-label", "W10-Zehnerwürfel und W10-Einerwürfel");
     const pairTooltip = tooltip || "Für einen Prozentwurf verwendest du zwei W10: Der Zehnerwürfel bestimmt die Zehnerstelle, der Einerwürfel die Einerstelle. Zusammen ergeben sie deinen Prozentwurf. Er ist erfolgreich, wenn das Ergebnis höchstens deinem Fertigkeits- bzw. Angriffs-/Paradewert entspricht.";
-    pair.dataset.tip = pairTooltip; pair.tabIndex = 0;
+    pair.dataset.tip = pairTooltip; pair.dataset.diceTip = pairTooltip; pair.tabIndex = 0;
     pair.append(diceImage("w10_90.png", "w10", "Zehnerwürfel"), diceImage("w10_9.png", "w10", "Einerwürfel"));
     parent.append(pair);
   }
