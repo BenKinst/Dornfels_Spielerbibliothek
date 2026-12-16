@@ -210,6 +210,20 @@ class ProductionCharacterPageTests(unittest.TestCase):
         self.assertIn('rawValueGrid(wealth, "Geldart", "Anzahl"', renderer)
         self.assertNotIn("profileDetails(", renderer)
 
+    def test_dice_values_use_a_compact_flex_row_independent_of_label_width(self):
+        renderer = (ROOT / "assets" / "character-profile-renderer.js").read_text(encoding="utf-8")
+        start = renderer.index("function rawValueGrid(")
+        end = renderer.index("\n  function sourceBreakdown(", start)
+        value_grid = renderer[start:end]
+        self.assertIn('el("div", "sheet-value-roll")', value_grid)
+        self.assertIn('rollRow.style.display = "inline-flex"', value_grid)
+        self.assertIn('rollRow.style.gap = "6px"', value_grid)
+        self.assertIn('rollRow.append(value)', value_grid)
+        self.assertIn('appendDiceImage(rollRow, "w6"', value_grid)
+        self.assertNotIn('field.style.gridTemplateColumns', value_grid)
+        self.assertNotIn('labelNode.style.gridColumn', value_grid)
+        self.assertIn('rollRow.append(el("span", "initiative-modifier"', value_grid)
+
     def test_dice_icons_are_inline_and_initiative_replaces_w6_notation(self):
         renderer = (ROOT / "assets" / "character-profile-renderer.js").read_text(encoding="utf-8")
         self.assertIn('W(?:6)?(.*)$/i.exec(valueText.trim())', renderer)
