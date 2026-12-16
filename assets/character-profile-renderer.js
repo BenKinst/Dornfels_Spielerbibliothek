@@ -47,6 +47,7 @@
       property: "Für eine Eigenschaftsprobe würfelst du mit einem W20. Das Ergebnis muss kleiner oder gleich deinem Eigenschaftswert sein, damit die Probe gelingt.",
       damage: "Würfle mit einem W6 und addiere anschließend den angegebenen Schadenszuschlag.",
       rawDamage: "Schadenswurf: Wirf einen W6. Ein angegebener Schadensbonus wird anschließend addiert.",
+      initiative: "Initiative: Wirf die angegebene Anzahl W6 und addiere anschließend die dokumentierten festen Modifikatoren.",
       rawProperty: "Eigenschaftsprobe: Wirf einen W20. Der Wurf gelingt, wenn das Ergebnis höchstens deinem Eigenschaftswert entspricht.",
       skillSource: "Fertigkeitsprobe: Der Prozentwurf wird mit zwei W10 gebildet. Der angezeigte Grundwert und die dokumentierten Boni bleiben getrennt; der Renderer berechnet keinen Fertigkeitsendwert."
     }),
@@ -499,19 +500,29 @@
       if (options.scaleValues && isNumeric) valueClasses.push("skill-scale-candidate");
       const isScaledAttribute = attributeScaleValues.has(label);
       if (isScaledAttribute) valueClasses.push("attribute-scale-value");
-      const value = el("strong", valueClasses.join(" "), valueText);
-      if (isScaledAttribute) value.dataset.attributeScale = "";
-      const valueTooltip = options.valueTooltip ? options.valueTooltip(row) : "";
-      if (valueTooltip) { value.dataset.tip = valueTooltip; value.tabIndex = 0; }
-      field.append(value);
       const dice = options.diceForRow ? options.diceForRow(row) : null;
-      if (dice === "w10") appendW10Pair(field, options.w10Tooltip);
-      else if (dice === "w6" || dice === "w20") {
-        appendDiceImage(field, dice, options.diceTooltips && options.diceTooltips[dice] || (
-          dice === "w6"
-            ? SHARED_TOOLTIPS.dice.rawDamage
-            : SHARED_TOOLTIPS.dice.rawProperty
-        ));
+      const valueTooltip = options.valueTooltip ? options.valueTooltip(row) : "";
+      const initiativeRoll = dice === "w6" && label === "Initiative"
+        ? /^(\\d+)\\s*W(?:6)?(.*)$/i.exec(valueText.trim())
+        : null;
+      if (initiativeRoll) {
+        // Die dokumentierte W6-Anzahl und alle folgenden Modifikatoren bleiben unverändert sichtbar.
+        value.textContent = initiativeRoll[1];
+        if (valueTooltip) { value.dataset.tip = valueTooltip; value.tabIndex = 0; }
+        field.append(value);
+        appendDiceImage(field, "w6", options.diceTooltips && options.diceTooltips.w6 || SHARED_TOOLTIPS.dice.initiative);
+        if (initiativeRoll[2]) field.append(document.createTextNode(initiativeRoll[2]));
+      } else {
+        if (valueTooltip) { value.dataset.tip = valueTooltip; value.tabIndex = 0; }
+        field.append(value);
+        if (dice === "w10") appendW10Pair(field, options.w10Tooltip);
+        else if (dice === "w6" || dice === "w20") {
+          appendDiceImage(field, dice, options.diceTooltips && options.diceTooltips[dice] || (
+            dice === "w6"
+              ? SHARED_TOOLTIPS.dice.rawDamage
+              : SHARED_TOOLTIPS.dice.rawProperty
+          ));
+        }
       }
       const details = (options.detailFields || [])
         .filter(key => row[key] !== undefined && row[key] !== null && row[key] !== "");
@@ -632,7 +643,11 @@
             const breakdown = hasModifierFields ? sourceBreakdown(row, breakdownFields) : "";
             return [explanation, breakdown].filter(Boolean).join("\n\n");
           },
-          diceForRow: row => primary.includes(row["Eigenschaft"]) ? "w20" : null
+          diceForRow: row => {
+            if (primary.includes(row["Eigenschaft"]) || row["Eigenschaft"] === "Ausweichen") return "w20";
+            if (row["Eigenschaft"] === "Initiative") return "w6";
+            return null;
+          }
         });
       addSub(attributeNested, "Eigenschaften & Grundwerte", grid, "profile-v2-attributes");
     }
