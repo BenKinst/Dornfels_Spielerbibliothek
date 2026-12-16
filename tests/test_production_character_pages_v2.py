@@ -218,7 +218,7 @@ class ProductionCharacterPageTests(unittest.TestCase):
         self.assertIn("der Renderer berechnet daraus keinen Endwert", renderer)
         self.assertIn('attributeScaleValues: primary', renderer)
         self.assertIn('scaleColumns: ["Grundwert"]', renderer)
-        self.assertIn('skillTable.headers.filter(header => header !== "Fertigkeitsgruppe")', renderer)
+        self.assertIn('!["Fertigkeitsgruppe", "Berufs-/Rassenbonus", "Individuelle Steigerungen"].includes(header)', renderer)
         self.assertIn('spellTable.headers.filter(header => header !== "Spruchliste")', renderer)
         self.assertIn('wealth.headers.filter(header => header !== "Geldart" && header !== "Anzahl")', renderer)
         self.assertIn('diceForCell: header => header === "Grundwert" ? "w10" : null', renderer)
