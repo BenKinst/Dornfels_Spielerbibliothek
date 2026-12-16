@@ -316,10 +316,11 @@
       .forEach(([t,v,hidden]) => { const g=valueGroup(t,v,"sheet-grid sheet-grid-3",hidden); if(g) root.append(g); });
     return root;
   }
-  function subAccordion(title, content, id) {
+  function subAccordion(title, content, id, tooltip = "") {
     if (!content || !content.childNodes.length) return null;
     const section=el("section","subaccordion-item profile-subaccordion-item");
     const button=el("button","subaccordion-trigger",title);
+    if (tooltip) { button.dataset.tip=tooltip; button.tabIndex=0; } 
     button.type="button"; button.setAttribute("aria-expanded","false"); button.setAttribute("aria-controls",id);
     const panel=el("div","subaccordion-panel"); panel.id=id; panel.hidden=true; panel.append(content);
     button.addEventListener("click",()=>{const open=button.getAttribute("aria-expanded")!=="true";button.setAttribute("aria-expanded",String(open));panel.hidden=!open;});
@@ -597,9 +598,9 @@
       const sharedTooltip = SHARED_TOOLTIPS.fields[sharedKey];
       return typeof sharedTooltip === "function" ? sharedTooltip(row) : sharedTooltip || "";
     };
-    const addSub = (parent, title, child, id) => {
+    const addSub = (parent, title, child, id, tooltip = "") => {
       if (!child) return;
-      const item = subAccordion(title, child, id);
+      const item = subAccordion(title, child, id, tooltip);
       if (item) parent.append(item);
     };
     const addMain = (title, child, id) => {
@@ -683,9 +684,7 @@
     const modifierTable = findTable("C", label => label === "Modifikatoren der Fertigkeitsgruppen");
     const groupModifiers = new Map();
     if (modifierTable) {
-      modifierTable.rows.forEach(row => groupModifiers.set(row["Fertigkeitsgruppe"], row["Gruppenbonus"]));
-      const modifierCard = rawTableCard(modifierTable, "Modifikatoren der Fertigkeitsgruppen", { cellTooltip: (header, row) => tooltipFor(modifierTable, row, header) });
-      if (modifierCard) skillContent.append(modifierCard);
+      modifierTable.rows.forEach(row => groupModifiers.set(row["Fertigkeitsgruppe"], row));
     }
     const skillNested = el("div", "nested-accordion skill-tabs");
     const skillTable = findTable("C", label => label === "Fertigkeiten");
@@ -698,7 +697,9 @@
       });
       let groupIndex = 0;
       groups.forEach((rows, groupName) => {
-        const headers = skillTable.headers.filter(header => header !== "Fertigkeitsgruppe");
+        const headers = skillTable.headers.filter(header =>
+          !["Fertigkeitsgruppe", "Berufs-/Rassenbonus", "Individuelle Steigerungen"].includes(header)
+        );
         const groupedTable = {
           section: skillTable.section,
           headers,
@@ -708,13 +709,20 @@
           scaleColumns: ["Grundwert"],
           diceForCell: header => header === "Grundwert" ? "w10" : null,
           w10Tooltip: SHARED_TOOLTIPS.dice.skillSource,
-          cellTooltip: (header, row) => header === "Grundwert"
-            ? (tooltipFor(skillTable, row, header) || sourceBreakdown(row, ["Grundwert", "Berufs-/Rassenbonus", "Individuelle Steigerungen"]))
-            : ""
+          cellTooltip: (header, row) => {
+            if (header !== "Grundwert") return "";
+            const explanation = tooltipFor(skillTable, row, header);
+            const breakdown = sourceBreakdown(row, ["Berufs-/Rassenbonus", "Individuelle Steigerungen"]);
+            return [explanation, breakdown].filter(Boolean).join("\n\n");
+          }
         });
-        const bonus = groupModifiers.get(groupName);
+        const modifier = groupModifiers.get(groupName);
+        const bonus = modifier && modifier["Gruppenbonus"];
         const title = groupName + (bonus ? " · " + bonus : "");
-        addSub(skillNested, title, card, "profile-v2-skill-group-" + groupIndex++);
+        const groupTooltip = modifier
+          ? sourceBreakdown(modifier, ["Weitere Boni", "Weitere Mali", "Belastungsmalus", "Behinderungsmalus"])
+          : "";
+        addSub(skillNested, title, card, "profile-v2-skill-group-" + groupIndex++, groupTooltip);
       });
     }
     const specializationTable = findTable("C", label => label === "Handwerksspezialisierungen");
