@@ -112,7 +112,7 @@ class ProductionCharacterPageTests(unittest.TestCase):
         self.assertIn('label === "Erlernte Zauber"', renderer)
         self.assertIn('label === "Waffen"', renderer)
         self.assertIn("sourceTable.section.slice(1)", renderer)
-        self.assertIn("target.append(rawDataContent(d.sourceData))", renderer)
+        self.assertIn("target.append(rawDataContent(d.sourceData, d.tooltips || {}))", renderer)
         self.assertNotIn("Quelldokument:", renderer)
 
         for slug in PROFILE_SLUGS:
