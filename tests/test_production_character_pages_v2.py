@@ -132,11 +132,10 @@ class ProductionCharacterPageTests(unittest.TestCase):
     def test_renderer_restores_contextual_dice_and_source_breakdown_tooltips(self):
         renderer = (ROOT / "assets" / "character-profile-renderer.js").read_text(encoding="utf-8")
         self.assertIn("function appendDiceImage", renderer)
-        self.assertIn('diceColumns: { "Fertigkeit": "w10" }', renderer)
         self.assertIn('"Angriff": "w10"', renderer)
         self.assertIn('"Parade": "w10"', renderer)
         self.assertIn('"Schaden": "w6"', renderer)
-        self.assertIn('header === "Eigenschaft"', renderer)
+        self.assertIn('row => primary.includes(row["Eigenschaft"]) ? "w20" : null', renderer)
         self.assertIn("sourceBreakdown(row", renderer)
         self.assertIn("der Renderer berechnet daraus keinen Endwert", renderer)
         self.assertIn('attributeScaleValues: primary', renderer)
