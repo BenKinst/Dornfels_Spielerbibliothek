@@ -235,7 +235,7 @@ class ProductionCharacterPageTests(unittest.TestCase):
         self.assertIn('rollRow.style.gap = "6px"', value_grid)
         self.assertIn('rollRow.append(value)', value_grid)
         self.assertIn('appendDiceImage(rollRow, "w6"', value_grid)
-        self.assertIn('const modifier = el("span", "initiative-modifier", initiativeRoll[2].trim())', value_grid)
+        self.assertIn('rollRow.append(el("span", "initiative-modifier", initiativeRoll[2].trim()))', value_grid)
         self.assertNotIn('field.style.gridTemplateColumns', value_grid)
         self.assertNotIn('labelNode.style.gridColumn', value_grid)
         self.assertNotIn('document.createTextNode(initiativeRoll[2])', value_grid)
