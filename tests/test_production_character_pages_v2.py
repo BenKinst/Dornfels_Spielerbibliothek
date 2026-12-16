@@ -139,6 +139,14 @@ class ProductionCharacterPageTests(unittest.TestCase):
         self.assertIn('header === "Eigenschaft"', renderer)
         self.assertIn("sourceBreakdown(row", renderer)
         self.assertIn("der Renderer berechnet daraus keinen Endwert", renderer)
+        self.assertIn('attributeScaleValues: primary', renderer)
+        self.assertIn('scaleColumns: ["Grundwert"]', renderer)
+        self.assertIn('diceForCell: header => header === "Grundwert" ? "w10" : null', renderer)
+        self.assertIn('columnOrder', renderer)
+        self.assertIn('["Zauber", "Spruchstufe"]', renderer)
+        self.assertIn('dice === "w6" && header === "Schaden"', renderer)
+        self.assertIn('rawValueGrid(wealth, "Geldart", "Anzahl"', renderer)
+        self.assertNotIn("profileDetails(", renderer)
 
     def test_existing_profile_illustrations_are_valid_and_have_alt_text(self):
         for slug in PROFILE_SLUGS:
