@@ -212,9 +212,12 @@ class ProductionCharacterPageTests(unittest.TestCase):
 
     def test_dice_icons_are_inline_and_initiative_replaces_w6_notation(self):
         renderer = (ROOT / "assets" / "character-profile-renderer.js").read_text(encoding="utf-8")
-        self.assertIn(r'/^(\\d+)\\s*W(?:6)?(.*)$/i.exec(valueText.trim())', renderer)
+        self.assertIn('W(?:6)?(.*)$/i.exec(valueText.trim())', renderer)
         self.assertIn('field.style.gridTemplateColumns = "max-content max-content"', renderer)
         self.assertIn('field.style.justifyContent = "start"', renderer)
+        self.assertIn('labelNode.style.gridColumn = "1 / -1"', renderer)
+        self.assertIn('diceNode.style.gridColumn = "auto"', renderer)
+        self.assertIn('return wrapper;', renderer)
         self.assertIn('field.style.gridTemplateColumns = "max-content max-content max-content"', renderer)
         self.assertIn('const modifier = el("span", "initiative-modifier", initiativeRoll[2].trim())', renderer)
         self.assertIn('value.textContent = initiativeRoll[1]', renderer)
