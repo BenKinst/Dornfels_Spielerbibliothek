@@ -130,6 +130,16 @@ class ProductionCharacterPageTests(unittest.TestCase):
                 slug,
             )
 
+    def test_empty_craft_specializations_are_hidden_by_renderer(self):
+        renderer = (ROOT / "assets" / "character-profile-renderer.js").read_text(encoding="utf-8")
+        start = renderer.index('const specializationTable = findTable("C", label => label === "Handwerksspezialisierungen")')
+        end = renderer.index('const languageTable = sections.get("D")[0]', start)
+        block = renderer[start:end]
+        self.assertIn("specializationTable.rows.some(row =>", block)
+        self.assertIn('String(value).trim() !== ""', block)
+        self.assertIn("if (hasSpecializationContent)", block)
+        self.assertNotIn("if (specializationTable)", block)
+
     def test_skill_bonus_columns_are_hidden_and_exposed_in_tooltips(self):
         renderer = (ROOT / "assets" / "character-profile-renderer.js").read_text(encoding="utf-8")
         self.assertIn('function subAccordion(title, content, id, tooltip = "")', renderer)
