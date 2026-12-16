@@ -55,7 +55,7 @@
           : "",
       "F|Erlernte Zauber|Spruchstufe": row => {
         const level = String(row["Spruchstufe"] || "").trim();
-        return /^\\d+$/.test(level)
+        return /^\d+$/.test(level)
           ? "Spruchstufe " + level + ": Der Zauber kostet " + level + " Astralpunkte je Anwendung."
           : "";
       },
