@@ -130,6 +130,15 @@ class ProductionCharacterPageTests(unittest.TestCase):
                 slug,
             )
 
+    def test_learned_spell_lists_do_not_repeat_their_heading_inside_the_accordion(self):
+        renderer = (ROOT / "assets" / "character-profile-renderer.js").read_text(encoding="utf-8")
+        start = renderer.index('const spellLists = findTable("F", label => label === "Erlernte Spruchlisten")')
+        end = renderer.index('const spellTable = findTable("F", label => label === "Erlernte Zauber")', start)
+        block = renderer[start:end]
+        self.assertIn('addSub(magicNested, "Erlernte Spruchlisten", listCard', block)
+        self.assertNotIn('listCard.append(el("h3"', block)
+        self.assertIn('document.createElement("ul")', block)
+
     def test_empty_craft_specializations_are_hidden_by_renderer(self):
         renderer = (ROOT / "assets" / "character-profile-renderer.js").read_text(encoding="utf-8")
         start = renderer.index('const specializationTable = findTable("C", label => label === "Handwerksspezialisierungen")')
