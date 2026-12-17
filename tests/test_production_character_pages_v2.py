@@ -475,5 +475,12 @@ class ProductionCharacterPageTests(unittest.TestCase):
                 self.assertTrue(details.get("portraitAlt", "").strip(), "Profilbild benötigt Alternativtext")
 
 
+
+    def test_equipment_tables_hide_besonderheiten_column(self):
+        renderer = (ROOT / "assets" / "character-profile-renderer.js").read_text(encoding="utf-8")
+        self.assertIn('hiddenColumns: ["Besonderheiten"]', renderer)
+        self.assertEqual(2, renderer.count('hiddenColumns: ["Besonderheiten"]'))
+        self.assertIn('const visibleHeaders = sourceTable.headers.filter(header => !(options.hiddenColumns || []).includes(header));')
+
 if __name__ == "__main__":
     unittest.main()
