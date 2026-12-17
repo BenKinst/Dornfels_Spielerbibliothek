@@ -99,3 +99,11 @@ jobs:
           node scripts/sync-spell-lexicon.mjs --check
       - name: Zauberabgleich mit Testfällen prüfen
         run: node scripts/test-spell-lexicon-sync.mjs
+
+      - name: Ergebnis des Zauberabgleichs bereitstellen
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: zauberlexikon-sync-preview
+          path: content/zauberlexikon.json
+          if-no-files-found: error
