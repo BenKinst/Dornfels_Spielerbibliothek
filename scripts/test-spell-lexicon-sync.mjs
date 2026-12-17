@@ -33,7 +33,8 @@ try {
     spells: [
       { id: "schutz-wind", name: "Schutz", effect: "Wirkung A aus dem Lexikon." },
       { id: "gleicher-zauber", name: "Gleicher Zauber", effect: "Zentrale Wirkung." },
-      { id: "anderer-name", name: "Andere Bezeichnung", effect: "Zentrale Wirkung." }
+      { id: "anderer-name", name: "Andere Bezeichnung", effect: "Zentrale Wirkung." },
+      { id: "gesetz_des_windes_1", name: "Buchbezeichnung statt Profilname", effect: "Bereits gepflegte Wirkung bleibt erhalten." }
     ]
   });
   writeJson(profileFile, {
@@ -60,7 +61,9 @@ try {
           rows: [
             { "Spruchliste": "Gesetz des Windes", "Spruchstufe": "1", "Zauber": "Schutz" },
             { "Spruchliste": "Gesetz des Windes", "Spruchstufe": "2", "Zauber": "Neuer Zauber aus v2" },
-            { "Spruchliste": "Gesetz des Windes", "Spruchstufe": "3", "Zauber": "Nicht vorhanden" }
+            { "Spruchliste": "Gesetz des Windes", "Spruchstufe": "3", "Zauber": "Schutz" },
+            { "Spruchliste": "Gesetz des Windes", "Spruchstufe": "4", "Zauber": "Nicht vorhanden" },
+            { "Spruchliste": "Rituelle Reinigung und Oberflächenheilung", "Spruchstufe": "1", "Zauber": "Abweichender Profilname" }
           ]
         }
       ]
@@ -91,10 +94,21 @@ try {
   assert.equal(Object.hasOwn(newV1Entry, "effect"), false,
     "Ein neuer Lexikoneintrag bleibt bis zur Regelwerksprüfung ohne erfundene Wirkung.");
 
-  const newV2Entry = lexicon.spells.find(entry => entry.name === "Neuer Zauber aus v2");
-  assert.ok(newV2Entry, "Zauber aus sourceData.tables werden im Schema v2 erkannt.");
+  const newV2Entry = lexicon.spells.find(entry => entry.id === "gesetz_des_windes_2");
+  assert.ok(newV2Entry, "Schema v2 bildet die ID aus Spruchliste und Spruchstufe.");
+  assert.equal(newV2Entry.name, "Neuer Zauber aus v2");
   assert.equal(Object.hasOwn(newV2Entry, "effect"), false,
     "Ein v2-Lexikonstub erhält keine automatisch erzeugte Wirkung.");
+  assert.equal(lexicon.spells.find(entry => entry.id === "gesetz_des_windes_1").effect,
+    "Bereits gepflegte Wirkung bleibt erhalten.",
+    "Die Zuordnung verwendet die Listen-ID und nicht den abweichenden Zaubernamen.");
+  assert.equal(lexicon.spells.find(entry => entry.id === "gesetz_des_windes_3").name, "Schutz",
+    "Gleichnamige Zauber auf unterschiedlichen Stufen erhalten getrennte Lexikon-IDs.");
+  assert.equal(lexicon.spells.find(entry => entry.id === "rituelle_reinigung_und_oberflaechenheilung_1").name,
+    "Abweichender Profilname",
+    "Umlaute und lange Spruchlistennamen werden stabil in IDs umgewandelt.");
+  assert.equal(lexicon.spells.some(entry => entry.id === "gesetz_des_windes_4"), false,
+    "Nicht vorhandene Zauberplätze erzeugen keinen Lexikoneintrag.");
   assert.equal(fs.readFileSync(v2ProfileFile, "utf8"), originalV2Text,
     "Schema-v2-Rohdaten bleiben bytegenau unverändert.");
   assert.equal(readJson(v2ProfileFile).sourceData.tables[0].rows.length, 3,
@@ -140,7 +154,7 @@ try {
   assert.notEqual(result.status, 0);
   assert.match(result.stderr, /Name passt nicht zur lexiconId/);
 
-  console.log("OK: Schema v1 und v2, Rohdatenerhalt, zentrale Wirkungsdaten, ID-Zuordnung und Mehrdeutigkeiten geprüft.");
+  console.log("OK: Schema v1 und v2, listen-/stufenbasierte IDs, unabhängige Zaubernamen, Rohdatenerhalt und zentrale Wirkungsdaten geprüft.");
 } finally {
   fs.rmSync(tempRoot, { recursive: true, force: true });
 }
