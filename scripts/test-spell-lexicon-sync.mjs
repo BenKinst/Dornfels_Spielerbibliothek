@@ -111,7 +111,7 @@ try {
     "Nicht vorhandene Zauberplätze erzeugen keinen Lexikoneintrag.");
   assert.equal(fs.readFileSync(v2ProfileFile, "utf8"), originalV2Text,
     "Schema-v2-Rohdaten bleiben bytegenau unverändert.");
-  assert.equal(readJson(v2ProfileFile).sourceData.tables[0].rows.length, 3,
+  assert.equal(readJson(v2ProfileFile).sourceData.tables[0].rows.length, 5,
     "Auch der ursprüngliche Tabelleninhalt einschließlich Nicht-vorhanden-Zeile bleibt erhalten.");
 
   result = run(["--check"]);
