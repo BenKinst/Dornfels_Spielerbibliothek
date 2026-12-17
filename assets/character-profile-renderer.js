@@ -718,10 +718,7 @@
         const groupedTable = {
           section: skillTable.section,
           headers,
-          rows: rows.map(row => ({
-            ...Object.fromEntries(headers.map(header => [header, row[header]])),
-            Spruchliste: row["Spruchliste"]
-          }))
+          rows: rows.map(row => Object.fromEntries(headers.map(header => [header, row[header]])))
         };
         const card = rawTableCard(groupedTable, "", {
           scaleColumns: ["Grundwert"],
@@ -799,7 +796,10 @@
         const groupedTable = {
           section: spellTable.section,
           headers,
-          rows: rows.map(row => Object.fromEntries(headers.map(header => [header, row[header]])))
+          rows: rows.map(row => ({
+            ...Object.fromEntries(headers.map(header => [header, row[header]])),
+            Spruchliste: row["Spruchliste"]
+          }))
         };
         addSub(magicNested, listName,
           rawTableCard(groupedTable, "", {
