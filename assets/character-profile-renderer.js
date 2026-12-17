@@ -776,51 +776,62 @@
         }), "profile-v2-magic-skills");
     }
     const spellLists = findTable("F", label => label === "Erlernte Spruchlisten");
-    if (spellLists) {
-      const listCard = el("div", "sheet-card");
-      const list = document.createElement("ul");
-      spellLists.rows.forEach(row => list.append(el("li", "", row["Spruchliste"] || "")));
-      listCard.append(list);
-      addSub(magicNested, "Erlernte Spruchlisten", listCard, "profile-v2-spell-lists");
-    }
     const spellTable = findTable("F", label => label === "Erlernte Zauber");
+    const spellGroups = new Map();
     if (spellTable) {
-      const lists = new Map();
       spellTable.rows.forEach(row => {
         const listName = row["Spruchliste"] || "Nicht zugeordnet";
-        if (!lists.has(listName)) lists.set(listName, []);
-        lists.get(listName).push(row);
+        if (!spellGroups.has(listName)) spellGroups.set(listName, []);
+        spellGroups.get(listName).push(row);
       });
-      let spellIndex = 0;
-      lists.forEach((rows, listName) => {
-        const headers = spellTable.headers.filter(header => header !== "Spruchliste");
-        const groupedTable = {
-          section: spellTable.section,
-          headers,
-          rows: rows.map(row => ({
-            ...Object.fromEntries(headers.map(header => [header, row[header]])),
-            Spruchliste: row["Spruchliste"]
-          }))
-        };
-        addSub(magicNested, listName,
-          rawTableCard(groupedTable, "", {
-            wideFirst: true,
-            columnOrder: ["Zauber", "Spruchstufe"],
-            cellTooltip: (header, row) => {
-              if (header === "Zauber") {
-                const lexiconId = spellListLevelId(row["Spruchliste"], row["Spruchstufe"]);
-                const entry = lexiconId ? spellLexicon.get(lexiconId) : null;
-                if (entry && typeof entry.effect === "string" && entry.effect.trim()) return entry.effect;
-              }
-              return tooltipFor(spellTable, row, header);
-            },
-            renderCell: (header, row, value) =>
-              header === "Zauber" && value.trim().toLocaleLowerCase("de") === "nicht vorhanden"
-                ? el("em", "spell-slot-unoccupied", "— Unbesetzt —")
-                : null
-          }),
-          "profile-v2-spell-group-" + spellIndex++);
+    }
+    // Die einzelnen Spruchlisten liegen als eigene Akkordeons innerhalb von
+    // „Erlernte Spruchlisten“; die Zaubertabellen bleiben unverändert.
+    const spellListContent = el("div", "nested-accordion");
+    const orderedListNames = [];
+    if (spellLists) {
+      spellLists.rows.forEach(row => {
+        const name = (row["Spruchliste"] || "").trim();
+        if (name && !orderedListNames.includes(name)) orderedListNames.push(name);
       });
+    }
+    spellGroups.forEach((rows, name) => {
+      if (!orderedListNames.includes(name)) orderedListNames.push(name);
+    });
+    let spellIndex = 0;
+    orderedListNames.forEach(listName => {
+      const rows = spellGroups.get(listName) || [];
+      if (!rows.length || !spellTable) return;
+      const headers = spellTable.headers.filter(header => header !== "Spruchliste");
+      const groupedTable = {
+        section: spellTable.section,
+        headers,
+        rows: rows.map(row => ({
+          ...Object.fromEntries(headers.map(header => [header, row[header]])),
+          Spruchliste: row["Spruchliste"]
+        }))
+      };
+      addSub(spellListContent, listName,
+        rawTableCard(groupedTable, "", {
+          wideFirst: true,
+          columnOrder: ["Zauber", "Spruchstufe"],
+          cellTooltip: (header, row) => {
+            if (header === "Zauber") {
+              const lexiconId = spellListLevelId(row["Spruchliste"], row["Spruchstufe"]);
+              const entry = lexiconId ? spellLexicon.get(lexiconId) : null;
+              if (entry && typeof entry.effect === "string" && entry.effect.trim()) return entry.effect;
+            }
+            return tooltipFor(spellTable, row, header);
+          },
+          renderCell: (header, row, value) =>
+            header === "Zauber" && value.trim().toLocaleLowerCase("de") === "nicht vorhanden"
+              ? el("em", "spell-slot-unoccupied", "— Unbesetzt —")
+              : null
+        }),
+        "profile-v2-spell-group-" + spellIndex++);
+    });
+    if (spellListContent.childNodes.length) {
+      addSub(magicNested, "Erlernte Spruchlisten", spellListContent, "profile-v2-spell-lists");
     }
     magicContent.append(magicNested);
     addMain("Magie", magicContent, "profile-v2-magic-main");

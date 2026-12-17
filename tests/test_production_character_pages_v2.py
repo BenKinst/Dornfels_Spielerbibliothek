@@ -176,14 +176,18 @@ class ProductionCharacterPageTests(unittest.TestCase):
             spell_table = next(table for table in profile["sourceData"]["tables"] if table["section"] == ["F. Magie", "Erlernte Zauber"])
             self.assertTrue(all(isinstance(row.get("Zauber", ""), str) for row in spell_table["rows"]), slug)
 
-    def test_learned_spell_lists_do_not_repeat_their_heading_inside_the_accordion(self):
+    def test_learned_spell_lists_contain_their_own_spell_accordions(self):
         renderer = (ROOT / "assets" / "character-profile-renderer.js").read_text(encoding="utf-8")
         start = renderer.index('const spellLists = findTable("F", label => label === "Erlernte Spruchlisten")')
-        end = renderer.index('const spellTable = findTable("F", label => label === "Erlernte Zauber")', start)
+        end = renderer.index('magicContent.append(magicNested)', start)
         block = renderer[start:end]
-        self.assertIn('addSub(magicNested, "Erlernte Spruchlisten", listCard', block)
-        self.assertNotIn('listCard.append(el("h3"', block)
-        self.assertIn('document.createElement("ul")', block)
+        self.assertIn('const spellListContent = el("div", "nested-accordion")', block)
+        self.assertIn('addSub(spellListContent, listName', block)
+        self.assertIn('addSub(magicNested, "Erlernte Spruchlisten", spellListContent', block)
+        self.assertIn('orderedListNames.forEach(listName =>', block)
+        self.assertIn('spellGroups.get(listName)', block)
+        self.assertNotIn('addSub(magicNested, listName', block)
+        self.assertNotIn('document.createElement("ul")', block)
 
     def test_empty_craft_specializations_are_hidden_by_renderer(self):
         renderer = (ROOT / "assets" / "character-profile-renderer.js").read_text(encoding="utf-8")
