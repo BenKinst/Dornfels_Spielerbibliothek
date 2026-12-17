@@ -3,21 +3,20 @@
  * Gleicht Zauber aus Charakterprofilen mit dem zentralen Zauberlexikon ab.
  *
  * Verwendung:
- *   node scripts/sync-spell-lexicon.mjs         # fehlende IDs (v1) und Lexikon-Stubs anlegen
+ *   node scripts/sync-spell-lexicon.mjs         # Lexikon-Stubs anlegen
  *   node scripts/sync-spell-lexicon.mjs --check  # nur prüfen, nichts verändern
  *
  * Datenhoheit:
  *   - Zauberwirkungen werden ausschließlich in content/zauberlexikon.json gepflegt.
- *   - Schema v1: Das Skript darf lexiconId im normalisierten Profil ergänzen.
+ *   - Schema v1: Die normalisierten Profile enthalten die explizite lexiconId.
  *   - Schema v2: sourceData.tables bleiben vollständig unverändert. Das Skript
  *     bildet die Lexikon-ID ausschließlich aus Spruchlistenname und Spruchstufe
  *     (z. B. kampfwissen_3); der Zaubername ist kein Zuordnungsschlüssel.
- *   - Neue Lexikoneinträge sind wirkungsfreie Stubs. Wirkungen werden niemals
+ *   - Lexikoneinträge enthalten ausschließlich id und optional effect. Der Zaubername bleibt im Profil bzw. in den Quelldaten.\n  - Neue Lexikoneinträge sind wirkungsfreie Stubs. Wirkungen werden niemals
  *     automatisch erzeugt, kopiert oder verändert.
  */
 import fs from "node:fs";
 import path from "node:path";
-import { createHash } from "node:crypto";
 
 const root = process.cwd();
 const contentDir = path.join(root, "content");
@@ -64,11 +63,8 @@ function spellListLevelId(listName, level) {
   }
   return slugify(list).replace(/-/g, "_") + "_" + rank;
 }
-function hash(value) {
-  return createHash("sha256").update(value, "utf8").digest("hex").slice(0, 12);
-}
-function addLexiconEntry(id, name, byId, lexicon) {
-  const entry = { id, name: name.trim() };
+function addLexiconEntry(id, byId, lexicon) {
+  const entry = { id };
   lexicon.spells.push(entry);
   byId.set(id, entry);
   return entry;
@@ -137,26 +133,14 @@ if (lexicon.schemaVersion !== 1 || !Array.isArray(lexicon.spells)) {
 }
 
 const byId = new Map();
-const byName = new Map();
 for (const entry of lexicon.spells) {
   if (!entry || typeof entry.id !== "string" || !entry.id.trim() ||
-      typeof entry.name !== "string" || !entry.name.trim()) {
-    throw new Error("Jeder Lexikoneintrag benötigt eine nichtleere id und einen nichtleeren name.");
+      Object.keys(entry).some(key => !["id", "effect"].includes(key)) ||
+      (Object.hasOwn(entry, "effect") && typeof entry.effect !== "string")) {
+    throw new Error("Jeder Lexikoneintrag darf ausschließlich eine nichtleere id und optional eine Wirkung (effect) enthalten.");
   }
   if (byId.has(entry.id)) throw new Error("Doppelte Lexikon-ID: " + entry.id);
   byId.set(entry.id, entry);
-  if (Array.isArray(entry.legacyIds)) {
-    for (const legacyId of entry.legacyIds) {
-      if (typeof legacyId !== "string" || !legacyId.trim() || byId.has(legacyId)) {
-        throw new Error("Ungültige oder doppelte Legacy-Lexikon-ID bei „" + entry.name + "“.");
-      }
-      byId.set(legacyId, entry);
-    }
-  }
-  const key = normalize(entry.name);
-  const matches = byName.get(key) || [];
-  matches.push(entry);
-  byName.set(key, matches);
 }
 
 const spells = profiles.flatMap(extractSpells);
@@ -164,7 +148,6 @@ if (spells.length === 0) {
   throw new Error("Keine Zauber in den unterstützten Profilstrukturen gefunden. Profilformat oder Tabellenabschnitt prüfen.");
 }
 
-let assigned = 0;
 let created = 0;
 for (const item of spells) {
   const { name, version, profile, spell } = item;
@@ -173,43 +156,20 @@ for (const item of spells) {
     // In Schema v2 ist Spruchliste + Spruchstufe die eindeutige Identität.
     // Der Name dient nur als Lexikon-Anzeigetext und wird nicht verglichen.
     if (!byId.has(item.id)) {
-      addLexiconEntry(item.id, name, byId, lexicon);
+      addLexiconEntry(item.id, byId, lexicon);
       created++;
     }
     continue;
   }
 
-  const key = normalize(name);
   const id = typeof spell.lexiconId === "string" && spell.lexiconId.trim()
     ? spell.lexiconId : null;
-  if (id) {
-    const entry = byId.get(id);
-    if (!entry) throw new Error("Unbekannte lexiconId „" + id + "“ bei „" + name + "“.");
-    if (normalize(entry.name) !== key) {
-      throw new Error("Name passt nicht zur lexiconId „" + id + "“: Profil „" + name + "“, Lexikon „" + entry.name + "“.");
-    }
-    continue;
+  if (!id) {
+    throw new Error("Schema-v1-Zauber benötigt eine explizite lexiconId, da das Lexikon keine Zaubernamen mehr enthält: „" + name + "“.");
   }
-
-  const matches = byName.get(key) || [];
-  if (matches.length > 1) {
-    throw new Error("Mehrere Lexikoneinträge heißen „" + name + "“. Bitte die Zuordnung ausdrücklich klären.");
+  if (!byId.has(id)) {
+    throw new Error("Unbekannte lexiconId „" + id + "“ bei „" + name + "“.");
   }
-  let entry = matches[0] || null;
-  if (!entry) {
-    const base = slugify(name);
-    let newId = base + "-" + hash(key);
-    let suffix = 2;
-    while (byId.has(newId)) newId = base + "-" + hash(key) + "-" + suffix++;
-    entry = addLexiconEntry(newId, name, byId, lexicon);
-    const matchesForName = byName.get(key) || [];
-    matchesForName.push(entry);
-    byName.set(key, matchesForName);
-    created++;
-  }
-  spell.lexiconId = entry.id;
-  profile.changed = true;
-  assigned++;
 }
 
 if (checkOnly) {
@@ -229,7 +189,6 @@ if (checkOnly) {
     writeJson(lexiconPath, lexicon);
   }
   console.log("Zauberabgleich abgeschlossen: " + spells.length + " Zauber geprüft, " +
-    assigned + " IDs in Schema-v1-Profilen ergänzt, " +
     created + " wirkungsfreie Lexikon-Stubs angelegt (Schema v2: Spruchliste + Spruchstufe).");
 }
 
@@ -241,5 +200,5 @@ if (created > 0) {
 }
 if (missingEffects.length > 0) {
   console.warn("::warning::Im Zauberlexikon fehlen noch Wirkungen für " +
-    missingEffects.map(entry => entry.name + " [" + entry.id + "]").join(", ") + ".");
+    missingEffects.map(entry => entry.id).join(", ") + ".");
 }
