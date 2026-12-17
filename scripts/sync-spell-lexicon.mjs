@@ -145,6 +145,14 @@ for (const entry of lexicon.spells) {
   }
   if (byId.has(entry.id)) throw new Error("Doppelte Lexikon-ID: " + entry.id);
   byId.set(entry.id, entry);
+  if (Array.isArray(entry.legacyIds)) {
+    for (const legacyId of entry.legacyIds) {
+      if (typeof legacyId !== "string" || !legacyId.trim() || byId.has(legacyId)) {
+        throw new Error("Ungültige oder doppelte Legacy-Lexikon-ID bei „" + entry.name + "“.");
+      }
+      byId.set(legacyId, entry);
+    }
+  }
   const key = normalize(entry.name);
   const matches = byName.get(key) || [];
   matches.push(entry);
