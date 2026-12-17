@@ -423,12 +423,13 @@
     const wrap = el("div", "table-scroll");
     const table = el("table", "sheet-table");
     if (options.wideFirst) table.dataset.tableVariant = "wide-first";
+    const visibleHeaders = sourceTable.headers.filter(header => !(options.hiddenColumns || []).includes(header));
     const headers = Array.isArray(options.columnOrder)
       ? [
-          ...options.columnOrder.filter(header => sourceTable.headers.includes(header)),
-          ...sourceTable.headers.filter(header => !options.columnOrder.includes(header))
+          ...options.columnOrder.filter(header => visibleHeaders.includes(header)),
+          ...visibleHeaders.filter(header => !options.columnOrder.includes(header))
         ]
-      : sourceTable.headers;
+      : visibleHeaders;
     const head = document.createElement("thead");
     const headerRow = document.createElement("tr");
     headers.forEach(label => {
@@ -842,6 +843,7 @@
     const weapons = findTable("E", label => label === "Waffen");
     if (weapons) {
       addSub(equipmentNested, "Waffen", rawTableCard(weapons, "", {
+        hiddenColumns: ["Besonderheiten"],
         diceColumns: {
           "Angriff": "w10",
           "Angriff (belastet)": "w10",
@@ -855,7 +857,7 @@
       }), "profile-v2-weapons");
     }
     const armor = findTable("E", label => label === "Rüstungen");
-    if (armor) addSub(equipmentNested, "Rüstung und Schutz", rawTableCard(armor, "", { cellTooltip: (header, row) => tooltipFor(armor, row, header) }), "profile-v2-armor");
+    if (armor) addSub(equipmentNested, "Rüstung und Schutz", rawTableCard(armor, "", { hiddenColumns: ["Besonderheiten"], cellTooltip: (header, row) => tooltipFor(armor, row, header) }), "profile-v2-armor");
     const possessions = findTable("E", label => label === "Sonstige Ausrüstung");
     if (possessions) addSub(equipmentNested, "Besitz", rawTableCard(possessions, "", { cellTooltip: (header, row) => tooltipFor(possessions, row, header) }), "profile-v2-possessions");
     const wealth = findTable("E", label => label === "Vermögen");
