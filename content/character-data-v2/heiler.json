@@ -703,42 +703,42 @@
           {
             "Spruchliste": "Rituelle Reinigung und Oberflächenheilung",
             "Spruchstufe": "1",
-            "Zauber": "Wunden/Krankheit/Sucht übertragen oder W10 Trefferpunkte heilen"
+            "Zauber": "Wunden / Krankheit / Sucht übertragen (auf Heiler)"
           },
           {
             "Spruchliste": "Rituelle Reinigung und Oberflächenheilung",
             "Spruchstufe": "2",
-            "Zauber": "Krankheit/Infektion stoppen oder Hitze-/Kältewunden 1. Grades heilen"
+            "Zauber": "Krankheit / Infektion stoppen"
           },
           {
             "Spruchliste": "Rituelle Reinigung und Oberflächenheilung",
             "Spruchstufe": "3",
-            "Zauber": "Gift neutralisieren oder eine Runde Benommenheit aufheben"
+            "Zauber": "Gift neutralisieren"
           },
           {
             "Spruchliste": "Rituelle Reinigung und Oberflächenheilung",
             "Spruchstufe": "4",
-            "Zauber": "Leiche/Körperteil erhalten oder Regeneration 1 TP pro Runde"
+            "Zauber": "Leiche / Körperteil erhalten"
           },
           {
             "Spruchliste": "Rituelle Reinigung und Oberflächenheilung",
             "Spruchstufe": "5",
-            "Zauber": "Sucht erleichtern 1 oder Hitze-/Kältewunden 2. Grades heilen"
+            "Zauber": "Sucht erleichtern 1"
           },
           {
             "Spruchliste": "Trankwissen",
             "Spruchstufe": "1",
-            "Zauber": "Nichtmagische Flüssigkeiten einen Tag sicher handhaben"
+            "Zauber": "Flüssigkeiten handhaben"
           },
           {
             "Spruchliste": "Trankwissen",
             "Spruchstufe": "2",
-            "Zauber": "Droge identifizieren"
+            "Zauber": "Droge Identifizieren"
           },
           {
             "Spruchliste": "Trankwissen",
             "Spruchstufe": "3",
-            "Zauber": "Alkohol brauen; erneute Anwendung ermöglicht Destillation"
+            "Zauber": "Alkohol brauen"
           },
           {
             "Spruchliste": "Trankwissen",
@@ -748,7 +748,7 @@
           {
             "Spruchliste": "Trankwissen",
             "Spruchstufe": "5",
-            "Zauber": "Stimulierende Substanzen aus Rohstoffen extrahieren"
+            "Zauber": "Stimulierende Substanzen brauen"
           }
         ]
       }
