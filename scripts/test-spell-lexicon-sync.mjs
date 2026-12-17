@@ -32,7 +32,7 @@ try {
     schemaVersion: 1,
     spells: [
       { id: "schutz-wind", name: "Schutz", effect: "Wirkung A aus dem Lexikon." },
-      { id: "gleicher-zauber", name: "Gleicher Zauber", effect: "Zentrale Wirkung." },
+      { id: "gleicher-zauber", legacyIds: ["gleicher-zauber-alt"], name: "Gleicher Zauber", effect: "Zentrale Wirkung." },
       { id: "anderer-name", name: "Andere Bezeichnung", effect: "Zentrale Wirkung." },
       { id: "gesetz_des_windes_1", name: "Buchbezeichnung statt Profilname", effect: "Bereits gepflegte Wirkung bleibt erhalten." }
     ]
@@ -43,7 +43,7 @@ try {
     magic: { spellGroups: [
       { name: "Gesetz des Windes", spells: [
         { name: "Schutz", level: 1 },
-        { name: "Gleicher Zauber", lexiconId: "gleicher-zauber", level: 2 },
+        { name: "Gleicher Zauber", lexiconId: "gleicher-zauber-alt", level: 2 },
         { name: "Neuer Zauber", level: 3 }
       ] }
     ] }
@@ -81,8 +81,8 @@ try {
 
   assert.equal(spells[0].lexiconId, "schutz-wind",
     "Ein Zauber ohne ID wird anhand eines eindeutigen Namens zugeordnet.");
-  assert.equal(spells[1].lexiconId, "gleicher-zauber",
-    "Eine vorhandene ID bleibt erhalten.");
+  assert.equal(spells[1].lexiconId, "gleicher-zauber-alt",
+    "Eine bestehende Legacy-ID bleibt für ältere Profilreferenzen auflösbar.");
   assert.ok(spells[2].lexiconId, "Ein neuer Zauber erhält eine lexiconId.");
   assert.ok(spells.every(spell => !Object.hasOwn(spell, "effect")),
     "Charakterprofile dürfen keine Wirkungsbeschreibungen enthalten.");
