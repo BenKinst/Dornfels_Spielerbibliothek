@@ -150,7 +150,8 @@ class ProductionCharacterPageTests(unittest.TestCase):
         )
         def spell_id(list_name, level):
             import unicodedata
-            name = list_name.replace("ä", "ae").replace("ö", "oe").replace("ü", "ue").replace("ß", "ss")
+            name = (list_name.replace("ä", "ae").replace("ö", "oe").replace("ü", "ue").replace("ß", "ss")
+                    .replace("æ", "ae").replace("œ", "oe").replace("ø", "o"))
             name = unicodedata.normalize("NFKD", name)
             name = "".join(char for char in name if not unicodedata.combining(char))
             return "_".join(part for part in re.sub(r"[^a-z0-9]+", "_", name.lower()).strip("_").split("_") if part) + "_" + str(int(level))
