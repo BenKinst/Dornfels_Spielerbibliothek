@@ -18,6 +18,9 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.ref || github.ref }}
 
+      - name: Zauberabgleich vor den Profiltests ausführen
+        run: node scripts/sync-spell-lexicon.mjs
+
       - name: Rohdaten-Schema v2 prüfen
         run: |
           python3 -m pip install jsonschema
@@ -91,12 +94,8 @@ jobs:
           print("OK: Charakterprofile referenzieren Zauberwirkungen ausschließlich über das zentrale Lexikon.")
           PY
 
-      - name: Zauberabgleich ausführen und Idempotenz prüfen
-        run: |
-          # Der erste Lauf ergänzt fehlende IDs (v1) und wirkungsfreie Lexikon-Stubs.
-          # Die Änderungen bleiben im CI-Checkout; sie werden nicht automatisch committed.
-          node scripts/sync-spell-lexicon.mjs
-          node scripts/sync-spell-lexicon.mjs --check
+      - name: Idempotenz des Zauberabgleichs prüfen
+        run: node scripts/sync-spell-lexicon.mjs --check
       - name: Zauberabgleich mit Testfällen prüfen
         run: node scripts/test-spell-lexicon-sync.mjs
 
