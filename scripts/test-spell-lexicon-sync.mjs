@@ -34,6 +34,7 @@ try {
       { id: "schutz-wind", effect: "Wirkung A aus dem Lexikon." },
       { id: "gleicher-zauber", effect: "Zentrale Wirkung." },
       { id: "anderer-name", effect: "Zentrale Wirkung." },
+      { id: "neuer-zauber" },
       { id: "gesetz_des_windes_1", effect: "Bereits gepflegte Wirkung bleibt erhalten." }
     ]
   });
