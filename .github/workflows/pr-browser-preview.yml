@@ -81,7 +81,13 @@ jobs:
           lexicon = json.loads(spell_lexicon.read_text(encoding="utf-8"))
           if lexicon.get("schemaVersion") != 1 or not isinstance(lexicon.get("spells"), list):
               raise SystemExit("Das zentrale Zauberlexikon hat nicht die erwartete Struktur.")
-          lexicon_by_id = {entry.get("id"): entry for entry in lexicon["spells"] if isinstance(entry, dict)}
+          lexicon_by_id = {}
+          for entry in lexicon["spells"]:
+              if not isinstance(entry, dict):
+                  continue
+              lexicon_by_id[entry.get("id")] = entry
+              for legacy_id in entry.get("legacyIds", []):
+                  lexicon_by_id[legacy_id] = entry
           for group in data.get("magic", {}).get("spellGroups", []):
               for spell in group.get("spells", []):
                   if not spell.get("lexiconId"):
