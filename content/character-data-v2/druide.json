@@ -6,7 +6,9 @@
     "name": "Der Druide",
     "title": "Der Druide",
     "people": "Landbewohner",
-    "profession": "Druide"
+    "profession": "Druide",
+    "portrait": "../../assets/Druide_Beruf.jpg",
+    "portraitAlt": "Berufsillustration des Druiden"
   },
   "sourceData": {
     "source": "02_Charaktere/07.01_Landbewohner_Druide.md",

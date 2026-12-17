@@ -6,7 +6,9 @@
     "name": "Der Kopfgeldjäger",
     "title": "Der Kopfgeldjäger",
     "people": "Zwerg",
-    "profession": "Kopfgeldjäger"
+    "profession": "Kopfgeldjäger",
+    "portrait": "../../assets/Kopfgeldjäger_Beruf.jpg",
+    "portraitAlt": "Berufsillustration des Kopfgeldjägers"
   },
   "sourceData": {
     "source": "02_Charaktere/03.01_Zwerg_Kopfgeldjäger.md",

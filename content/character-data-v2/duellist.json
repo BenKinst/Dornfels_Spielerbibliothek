@@ -6,7 +6,9 @@
     "name": "Der Duellist",
     "title": "Der Duellist",
     "people": "Landbewohner",
-    "profession": "Duellist"
+    "profession": "Duellist",
+    "portrait": "../../assets/Duellist_Beruf.jpg",
+    "portraitAlt": "Berufsillustration des Duellisten"
   },
   "sourceData": {
     "source": "02_Charaktere/06.01_Landbewohner_Duellist.md",
