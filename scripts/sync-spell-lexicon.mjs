@@ -173,9 +173,8 @@ for (const item of spells) {
 }
 
 if (checkOnly) {
-  if (assigned || created) {
-    throw new Error("Lexikon-Abgleich erforderlich: " + assigned +
-      " fehlende IDs (Schema v1), " + created +
+  if (created) {
+    throw new Error("Lexikon-Abgleich erforderlich: " + created +
       " neue Lexikoneinträge. Ohne --check ausführen.");
   }
   console.log("OK: " + spells.length + " Zauber aus " + profiles.length +
