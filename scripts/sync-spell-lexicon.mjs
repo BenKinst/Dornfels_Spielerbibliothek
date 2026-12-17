@@ -123,7 +123,7 @@ if (!fs.existsSync(contentDir) || !fs.existsSync(lexiconPath)) {
   throw new Error("content/ oder content/zauberlexikon.json wurde nicht gefunden.");
 }
 const profiles = listJsonFiles(contentDir).map(file => ({
-  file, data: readJson(file), changed: false
+  file, data: readJson(file)
 }));
 if (profiles.length === 0) throw new Error("Keine JSON-Charakterprofile unter content/ gefunden.");
 
@@ -180,9 +180,6 @@ if (checkOnly) {
   console.log("OK: " + spells.length + " Zauber aus " + profiles.length +
     " Profildateien geprüft; Schema v2 ist über Spruchliste + Spruchstufe, Schema v1 über lexiconId zugeordnet.");
 } else {
-  for (const profile of profiles) {
-    if (profile.changed) writeJson(profile.file, profile.data);
-  }
   if (created) {
     lexicon.spells.sort((a, b) => a.id.localeCompare(b.id, "de"));
     writeJson(lexiconPath, lexicon);
