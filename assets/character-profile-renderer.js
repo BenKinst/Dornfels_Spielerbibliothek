@@ -877,7 +877,16 @@
       if (!lexiconResponse.ok) throw Error("Zentrales Zauberlexikon konnte nicht geladen werden.");
       const lexicon = await lexiconResponse.json();
       if (!lexicon || lexicon.schemaVersion !== 1 || !Array.isArray(lexicon.spells)) throw Error("Das zentrale Zauberlexikon hat eine ungültige Datenstruktur.");
-      spellLexicon = new Map(lexicon.spells.filter(entry => entry && typeof entry.id === "string").map(entry => [entry.id,entry]));
+      spellLexicon = new Map();
+      lexicon.spells.forEach(entry => {
+        if (!entry || typeof entry.id !== "string") return;
+        spellLexicon.set(entry.id, entry);
+        if (Array.isArray(entry.legacyIds)) {
+          entry.legacyIds.forEach(legacyId => {
+            if (typeof legacyId === "string" && legacyId.trim()) spellLexicon.set(legacyId, entry);
+          });
+        }
+      });
     }
     const target=page.querySelector("[data-profile-content]"); target.replaceChildren();
     if(page.dataset.backgroundSrc) {
