@@ -88,6 +88,7 @@
   const spellListLevelId = (listName, level) => {
     const list = String(listName || "").trim()
       .replace(/ä/gi, "ae").replace(/ö/gi, "oe").replace(/ü/gi, "ue").replace(/ß/g, "ss")
+      .replace(/æ/gi, "ae").replace(/œ/gi, "oe").replace(/ø/gi, "o")
       .normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
       .replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
     const rank = String(level || "").trim();
