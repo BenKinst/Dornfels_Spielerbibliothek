@@ -2,134 +2,188 @@
   "schemaVersion": 1,
   "spells": [
     {
-      "id": "brise",
-      "name": "Brise",
-      "effect": "Konzentration; Wirkungsdurchmesser: 3 m je Stufe."
-    },
-    {
-      "id": "festes-erwaermen",
-      "name": "Festes Erwärmen",
-      "effect": "Erwärmt unbelebte, nichtmetallische feste Materie auf bis zu 40 °C; Wirkungsdauer: 24 Stunden; Wirkungsvolumen: 0,028 m³; Reichweite: 3 m."
-    },
-    {
-      "id": "feuerwand",
-      "name": "Feuerwand",
-      "effect": "Wirkungsdauer: 1 Minute je Stufe; Reichweite: 30 m; Wirkungsfeld: 3 × 3 × 1,8 m; verursacht A-Heat."
-    },
-    {
-      "id": "fluessigkeit-kochen",
+      "id": "gesetz_des_feuers_1",
       "name": "Flüssigkeit kochen",
-      "effect": "Erfasst 2 Liter je Stufe; wirkt nur auf unbelebte Flüssigkeit."
+      "effect": "Erfasst 2 Liter je Stufe; wirkt nur auf unbelebte Flüssigkeit.",
+      "legacyIds": [
+        "fluessigkeit-kochen"
+      ]
     },
     {
-      "id": "heiler-rituelle-reinigung-stufe-1",
+      "id": "gesetz_des_feuers_2",
+      "name": "Festes Erwärmen",
+      "effect": "Erwärmt unbelebte, nichtmetallische feste Materie auf bis zu 40 °C; Wirkungsdauer: 24 Stunden; Wirkungsvolumen: 0,028 m³; Reichweite: 3 m.",
+      "legacyIds": [
+        "festes-erwaermen"
+      ]
+    },
+    {
+      "id": "gesetz_des_feuers_3",
+      "name": "Holzfeuer",
+      "effect": "Entzündet berührtes trockenes Holz.",
+      "legacyIds": [
+        "holzfeuer"
+      ]
+    },
+    {
+      "id": "gesetz_des_feuers_4",
+      "name": "Feuerwand",
+      "effect": "Wirkungsdauer: 1 Minute je Stufe; Reichweite: 30 m; Wirkungsfeld: 3 × 3 × 1,8 m; verursacht A-Heat.",
+      "legacyIds": [
+        "feuerwand"
+      ]
+    },
+    {
+      "id": "gesetz_des_windes_1",
+      "name": "Brise",
+      "effect": "Konzentration; Wirkungsdurchmesser: 3 m je Stufe.",
+      "legacyIds": [
+        "brise"
+      ]
+    },
+    {
+      "id": "gesetz_des_windes_2",
+      "name": "Luftwall",
+      "effect": "Konzentration; Reichweite: 30 m; Wirkungsfeld: 3 × 3 × 0,9 m; −50 % auf alles.",
+      "legacyIds": [
+        "luftwall"
+      ]
+    },
+    {
+      "id": "gesetz_des_windes_4",
+      "name": "Wolke der Benommenheit",
+      "effect": "Wirkungsdauer: 6 Runden; Wirkungsdurchmesser: 3 m; Reichweite: 6 m. Runden 1–2: C-Stun; Runden 3–4: B-Stun; Runden 5–6: A-Stun.",
+      "legacyIds": [
+        "wolke-der-benommenheit"
+      ]
+    },
+    {
+      "id": "gesetz_des_windes_5",
+      "name": "Luftstop",
+      "effect": "Konzentration; Reichweite: 30 m; Wirkungsdurchmesser: 3 m; senkt die Windgeschwindigkeit um 48 km/h.",
+      "legacyIds": [
+        "luftstop"
+      ]
+    },
+    {
+      "id": "rituelle_reinigung_und_oberflaechenheilung_1",
       "name": "Wunden / Krankheit / Sucht übertragen oder W10 TP heilen",
       "effect": "Überträgt Wunden, Krankheit oder Sucht auf den Heiler. Übertragene Wunden können sofort geheilt werden; Heilsprüche können mit dem Transfer gesprochen werden. Alternative Wirkung: W10 Trefferpunkte heilen.",
       "source": {
         "document": "RuneQuest – Buch der Magie",
         "location": "S. 57 – Heiler-Zauberliste"
-      }
+      },
+      "legacyIds": [
+        "heiler-rituelle-reinigung-stufe-1"
+      ]
     },
     {
-      "id": "heiler-rituelle-reinigung-stufe-2",
+      "id": "rituelle_reinigung_und_oberflaechenheilung_2",
       "name": "Krankheit / Infektion stoppen oder Hitze-/Kältewunden 1. Grades heilen",
       "effect": "Stoppt die Ausbreitung einer Krankheit oder Infektion dauerhaft. Alternative Wirkung: Hitze- oder Kältewunden 1. Grades mit Trefferpunkten heilen.",
       "source": {
         "document": "RuneQuest – Buch der Magie",
         "location": "S. 57 – Heiler-Zauberliste"
-      }
+      },
+      "legacyIds": [
+        "heiler-rituelle-reinigung-stufe-2"
+      ]
     },
     {
-      "id": "heiler-rituelle-reinigung-stufe-3",
+      "id": "rituelle_reinigung_und_oberflaechenheilung_3",
       "name": "Gift neutralisieren oder Benommenheit aufheben",
       "effect": "Neutralisiert Gift. Alternative Wirkung: Eine Runde Benommenheit aufheben.",
       "source": {
         "document": "RuneQuest – Buch der Magie",
         "location": "S. 57 – Heiler-Zauberliste"
-      }
+      },
+      "legacyIds": [
+        "heiler-rituelle-reinigung-stufe-3"
+      ]
     },
     {
-      "id": "heiler-rituelle-reinigung-stufe-4",
+      "id": "rituelle_reinigung_und_oberflaechenheilung_4",
       "name": "Leiche / Körperteil erhalten oder Regeneration 1 TP/Runde",
       "effect": "Erhält eine Leiche oder ein Körperteil vor Verwesung (auch den eigenen Körper); Wiederbelebung ist laut Regelwerk nur sehr wenigen mächtigen Heilern möglich. Alternative Wirkung: Regeneration von 1 Trefferpunkt pro Runde, auch bei Bewusstlosigkeit.",
       "source": {
         "document": "RuneQuest – Buch der Magie",
         "location": "S. 57 – Heiler-Zauberliste"
-      }
+      },
+      "legacyIds": [
+        "heiler-rituelle-reinigung-stufe-4"
+      ]
     },
     {
-      "id": "heiler-rituelle-reinigung-stufe-5",
+      "id": "rituelle_reinigung_und_oberflaechenheilung_5",
       "name": "Sucht erleichtern 1 oder Hitze-/Kältewunden 2. Grades heilen",
       "effect": "Erleichtert Sucht 1: Eine Ausdauerprobe ist einmal in zwei Wochen statt einmal pro Woche erforderlich. Alternative Wirkung: Hitze- oder Kältewunden 2. Grades mit Trefferpunkten heilen.",
       "source": {
         "document": "RuneQuest – Buch der Magie",
         "location": "S. 57 – Heiler-Zauberliste"
-      }
+      },
+      "legacyIds": [
+        "heiler-rituelle-reinigung-stufe-5"
+      ]
     },
     {
-      "id": "heiler-trankwissen-stufe-1",
+      "id": "trankwissen_1",
       "name": "Flüssigkeiten handhaben",
       "effect": "Nichtmagische Flüssigkeiten wie Alkohol, Säuren oder Gifte können einen Tag lang sicher gehandhabt werden.",
       "source": {
         "document": "RuneQuest – Buch der Magie",
         "location": "S. 58 – Heiler-Zauberliste"
-      }
+      },
+      "legacyIds": [
+        "heiler-trankwissen-stufe-1"
+      ]
     },
     {
-      "id": "heiler-trankwissen-stufe-2",
+      "id": "trankwissen_2",
       "name": "Droge identifizieren",
       "effect": "Identifiziert Ursprung (alchemisch, magisch oder göttlich), Reinheit, Stufe und Wirkung einer Droge.",
       "source": {
         "document": "RuneQuest – Buch der Magie",
         "location": "S. 58 – Heiler-Zauberliste"
-      }
+      },
+      "legacyIds": [
+        "heiler-trankwissen-stufe-2"
+      ]
     },
     {
-      "id": "heiler-trankwissen-stufe-3",
+      "id": "trankwissen_3",
       "name": "Alkohol brauen",
       "effect": "Bewirkt eine schnelle Fermentation, etwa von Früchten zu Wein oder Bier, innerhalb einer Woche (0,1 l je Stufe). Durch erneutes Anwenden kann der Alkohol innerhalb einer Stunde destilliert werden. Durch Desinfektion gibt er bei Erste Hilfe +5.",
       "source": {
         "document": "RuneQuest – Buch der Magie",
         "location": "S. 58 – Heiler-Zauberliste"
-      }
+      },
+      "legacyIds": [
+        "heiler-trankwissen-stufe-3"
+      ]
     },
     {
-      "id": "heiler-trankwissen-stufe-4",
+      "id": "trankwissen_4",
       "name": "Gift identifizieren",
       "effect": "Wie „Droge identifizieren“, jedoch auf ein Gift angewendet.",
       "source": {
         "document": "RuneQuest – Buch der Magie",
         "location": "S. 58 – Heiler-Zauberliste"
-      }
+      },
+      "legacyIds": [
+        "heiler-trankwissen-stufe-4"
+      ]
     },
     {
-      "id": "heiler-trankwissen-stufe-5",
+      "id": "trankwissen_5",
       "name": "Stimulierende Substanzen brauen",
       "effect": "Extrahiert stimulierende Substanzen aus geeigneten Rohstoffen (beispielsweise Koffein aus Kaffeebohnen); Dauer: eine Stunde.",
       "source": {
         "document": "RuneQuest – Buch der Magie",
         "location": "S. 58 – Heiler-Zauberliste"
-      }
-    },
-    {
-      "id": "holzfeuer",
-      "name": "Holzfeuer",
-      "effect": "Entzündet berührtes trockenes Holz."
-    },
-    {
-      "id": "luftstop",
-      "name": "Luftstop",
-      "effect": "Konzentration; Reichweite: 30 m; Wirkungsdurchmesser: 3 m; senkt die Windgeschwindigkeit um 48 km/h."
-    },
-    {
-      "id": "luftwall",
-      "name": "Luftwall",
-      "effect": "Konzentration; Reichweite: 30 m; Wirkungsfeld: 3 × 3 × 0,9 m; −50 % auf alles."
-    },
-    {
-      "id": "wolke-der-benommenheit",
-      "name": "Wolke der Benommenheit",
-      "effect": "Wirkungsdauer: 6 Runden; Wirkungsdurchmesser: 3 m; Reichweite: 6 m. Runden 1–2: C-Stun; Runden 3–4: B-Stun; Runden 5–6: A-Stun."
+      },
+      "legacyIds": [
+        "heiler-trankwissen-stufe-5"
+      ]
     }
   ]
 }
