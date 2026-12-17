@@ -880,13 +880,12 @@
       if (!lexicon || lexicon.schemaVersion !== 1 || !Array.isArray(lexicon.spells)) throw Error("Das zentrale Zauberlexikon hat eine ungültige Datenstruktur.");
       spellLexicon = new Map();
       lexicon.spells.forEach(entry => {
-        if (!entry || typeof entry.id !== "string") return;
-        spellLexicon.set(entry.id, entry);
-        if (Array.isArray(entry.legacyIds)) {
-          entry.legacyIds.forEach(legacyId => {
-            if (typeof legacyId === "string" && legacyId.trim()) spellLexicon.set(legacyId, entry);
-          });
+        if (!entry || typeof entry.id !== "string" ||
+            Object.keys(entry).some(key => !["id", "effect"].includes(key)) ||
+            (Object.hasOwn(entry, "effect") && typeof entry.effect !== "string")) {
+          throw Error("Eintrag im Zauberlexikon enthält ungültige oder nicht unterstützte Felder.");
         }
+        spellLexicon.set(entry.id, entry);
       });
     }
     const target=page.querySelector("[data-profile-content]"); target.replaceChildren();
