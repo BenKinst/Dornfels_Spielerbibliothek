@@ -2,49 +2,64 @@
   "schemaVersion": 1,
   "spells": [
     {
-      "id": "bewegung_verzaubern_1"
+      "id": "bewegung_verzaubern_1",
+      "effect": "Rennen I: 10 Minuten je Stufe; doppelte Bewegungsreichweite ohne Ausdauerproben."
     },
     {
-      "id": "bewegung_verzaubern_2"
+      "id": "bewegung_verzaubern_2",
+      "effect": "Weitsprung I: 15 m weit und 6 m hoch, einschließlich Landung."
     },
     {
-      "id": "bewegung_verzaubern_3"
+      "id": "bewegung_verzaubern_3",
+      "effect": "Landen: 3 m je Stufe."
     },
     {
-      "id": "bewegung_verzaubern_4"
+      "id": "bewegung_verzaubern_4",
+      "effect": "Leise bewegen: 10 Minuten je Stufe."
     },
     {
-      "id": "bewegung_verzaubern_5"
+      "id": "bewegung_verzaubern_5",
+      "effect": "Sprint I: 10 Minuten je Stufe; dreifache Bewegungsreichweite."
     },
     {
-      "id": "bewegung_verzaubern_6"
+      "id": "bewegung_verzaubern_6",
+      "effect": "Balance I: 1 Minute je Stufe; +5 GE für Balanceakte (z. B. auf einem Hochseil)."
     },
     {
-      "id": "druidenstab_1"
+      "id": "druidenstab_1",
+      "effect": "Erzeugt einen Druidenstab mit +1 Zauberwert und A/P +5; der Stab verursacht zusätzlich zum Schaden einen A-Krush-Critical."
     },
     {
-      "id": "druidenstab_2"
+      "id": "druidenstab_2",
+      "effect": "Erzeugt Waffen aus organischem Material: 1 Kurzbogen, 1/2 Langbogen, 1/3 Kompositbogen/Armbrust, 1 Speer/Wurfspeer, 2 Pfeile/Bolzen, 1/3 Schild oder 1 Waffengriff für nichtorganische Waffen. Dauer: 1 Stunde."
     },
     {
-      "id": "druidenstab_3"
+      "id": "druidenstab_3",
+      "effect": "Zerstört die Stärke und Struktur von 0,5 kg Holz je Stufe."
     },
     {
-      "id": "druidenstab_4"
+      "id": "druidenstab_4",
+      "effect": "Wie Kleiner Druidenstab, aber mit +2 Zauberwert und A/P +10; verursacht zusätzlich zum Schaden einen A-Krush-Critical und kann wie ein Speer geworfen werden."
     },
     {
-      "id": "formen_der_natur_1"
+      "id": "formen_der_natur_1",
+      "effect": "Der Zaubernde nimmt die Farbe eines organischen Gegenstandes an und erhält dadurch +5 bis +50 auf Verstecken; Dauer: 1 Minute je Stufe."
     },
     {
-      "id": "formen_der_natur_2"
+      "id": "formen_der_natur_2",
+      "effect": "Der Zaubernde ist immun gegen natürliche Wärme oder Kälte bis zu einem Grad; −10 auf entsprechende Criticals (wird durch 66 erzielt); Dauer: 1 Minute je Stufe."
     },
     {
-      "id": "formen_der_natur_3"
+      "id": "formen_der_natur_3",
+      "effect": "Der Zaubernde erscheint wie eine Pflanze (rein optische Illusion); die Größe bleibt erhalten; Dauer: 10 Minuten je Stufe."
     },
     {
-      "id": "formen_der_natur_4"
+      "id": "formen_der_natur_4",
+      "effect": "Der Zaubernde kann sich völlig geräuschlos bewegen, solange er kein Geräusch in mehr als 30 cm um seinen Körper erzeugt; Dauer: 1 Minute je Stufe."
     },
     {
-      "id": "formen_der_natur_5"
+      "id": "formen_der_natur_5",
+      "effect": "Der Zaubernde kann unter Wasser atmen; Dauer: 1 Minute je Stufe."
     },
     {
       "id": "gesetz_des_feuers_1",
@@ -79,58 +94,76 @@
       "effect": "Konzentration; Reichweite: 30 m; Wirkungsdurchmesser: 3 m; senkt die Windgeschwindigkeit um 48 km/h."
     },
     {
-      "id": "illusionen_1"
+      "id": "illusionen_1",
+      "effect": "Geräusche machen."
     },
     {
-      "id": "illusionen_2"
+      "id": "illusionen_2",
+      "effect": "Unhörbar werden; Dauer: 24 Stunden."
     },
     {
-      "id": "illusionen_3"
+      "id": "illusionen_3",
+      "effect": "Licht in einem Umkreis von 3 m erzeugen."
     },
     {
-      "id": "illusionen_4"
+      "id": "illusionen_4",
+      "effect": "Unsichtbar werden in einem Umkreis von bis zu 1 m."
     },
     {
-      "id": "illusionen_5"
+      "id": "illusionen_5",
+      "effect": "Geruch und Geschmack verändern."
     },
     {
-      "id": "illusionen_6"
+      "id": "illusionen_6",
+      "effect": "Eine unbewegliche Illusion erzeugen."
     },
     {
-      "id": "illusionen_7"
+      "id": "illusionen_7",
+      "effect": "Eine bewegliche Illusion erzeugen."
     },
     {
-      "id": "kampfwissen_1"
+      "id": "kampfwissen_1",
+      "effect": "Ausweichen: +2 auf Ausweichen für 1 Runde."
     },
     {
-      "id": "kampfwissen_2"
+      "id": "kampfwissen_2",
+      "effect": "Angriff: +10 Attacke für 1 Runde."
     },
     {
-      "id": "kampfwissen_3"
+      "id": "kampfwissen_3",
+      "effect": "Bewegung: +10 Beweglichkeit für 1 Runde."
     },
     {
-      "id": "kampfwissen_4"
+      "id": "kampfwissen_4",
+      "effect": "Wahrnehmung: +10 Wahrnehmung für 1 Runde."
     },
     {
-      "id": "kampfwissen_5"
+      "id": "kampfwissen_5",
+      "effect": "Hast: +10 Initiative für die nächste Runde."
     },
     {
-      "id": "kampfwissen_6"
+      "id": "kampfwissen_6",
+      "effect": "Ausweichen: +2 auf Ausweichen für 2 Runden."
     },
     {
-      "id": "naturgestalt_1"
+      "id": "naturgestalt_1",
+      "effect": "Tarnung: Der Zaubernde nimmt die Farbe eines berührten Objekts an und erhält +10 bis +50 auf Verstecken; Dauer: 1 Minute je Stufe."
     },
     {
-      "id": "naturgestalt_2"
+      "id": "naturgestalt_2",
+      "effect": "Schatten: Vertieft Schatten und gewährt +25 auf Verstecken; Wirkungsdurchmesser: 30 m; Dauer: 10 Minuten je Stufe."
     },
     {
-      "id": "naturgestalt_3"
+      "id": "naturgestalt_3",
+      "effect": "Gefrieren: Wirkungsbereich: 3 m; 0,27 m³ je Runde; Konzentration erforderlich."
     },
     {
-      "id": "naturgestalt_4"
+      "id": "naturgestalt_4",
+      "effect": "Leise bewegen: +10 bis +50 auf Schleichen; Dauer: 1 Minute je Stufe."
     },
     {
-      "id": "naturgestalt_5"
+      "id": "naturgestalt_5",
+      "effect": "Selbsttarnung: +75 auf Verstecken, solange der Zaubernde unbewegt bleibt; Konzentration erforderlich."
     },
     {
       "id": "rituelle_reinigung_und_oberflaechenheilung_1",
@@ -173,40 +206,52 @@
       "effect": "Extrahiert stimulierende Substanzen aus geeigneten Rohstoffen (beispielsweise Koffein aus Kaffeebohnen); Dauer: eine Stunde."
     },
     {
-      "id": "verteidigung_1"
+      "id": "verteidigung_1",
+      "effect": "Schildspruch: −5 Trefferpunkte; Dauer: 1 Runde je Stufe."
     },
     {
-      "id": "verteidigung_2"
+      "id": "verteidigung_2",
+      "effect": "Schildspruch: −5 Trefferpunkte in einem Umkreis von 3 m; Dauer: 1 Runde je Stufe."
     },
     {
-      "id": "verteidigung_3"
+      "id": "verteidigung_3",
+      "effect": "Fluch aufheben; Dauer: 1 Runde je Stufe."
     },
     {
-      "id": "verteidigung_4"
+      "id": "verteidigung_4",
+      "effect": "Schildspruch: −10 Trefferpunkte; Dauer: 1 Runde je Stufe."
     },
     {
-      "id": "verteidigung_5"
+      "id": "verteidigung_5",
+      "effect": "Schildspruch: −10 Trefferpunkte in einem Umkreis von 3 m; Dauer: 1 Runde je Stufe."
     },
     {
-      "id": "verteidigung_6"
+      "id": "verteidigung_6",
+      "effect": "Fluch aufheben; Dauer: 1 Minute je Stufe."
     },
     {
-      "id": "waffenpflege_1"
+      "id": "waffenpflege_1",
+      "effect": "Waffe trocknen."
     },
     {
-      "id": "waffenpflege_2"
+      "id": "waffenpflege_2",
+      "effect": "Bogensehne wachsen und dadurch imprägnieren."
     },
     {
-      "id": "waffenpflege_3"
+      "id": "waffenpflege_3",
+      "effect": "Waffe ölen."
     },
     {
-      "id": "waffenpflege_4"
+      "id": "waffenpflege_4",
+      "effect": "Rost von einer Waffe entfernen."
     },
     {
-      "id": "waffenpflege_5"
+      "id": "waffenpflege_5",
+      "effect": "Waffe schärfen (im Buch ohne weitere Wirkungsangabe)."
     },
     {
-      "id": "waffenpflege_6"
+      "id": "waffenpflege_6",
+      "effect": "Waffe gegen Blut und Schmutz abweisend machen; Dauer: 1 Runde je Stufe."
     }
   ]
 }
