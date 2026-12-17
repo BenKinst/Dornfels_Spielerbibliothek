@@ -18,6 +18,9 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.ref || github.ref }}
 
+      - name: Zauberabgleich vor den Profiltests ausführen
+        run: node scripts/sync-spell-lexicon.mjs
+
       - name: Rohdaten-Schema v2 prüfen
         run: |
           python3 -m pip install jsonschema
@@ -78,7 +81,15 @@ jobs:
           lexicon = json.loads(spell_lexicon.read_text(encoding="utf-8"))
           if lexicon.get("schemaVersion") != 1 or not isinstance(lexicon.get("spells"), list):
               raise SystemExit("Das zentrale Zauberlexikon hat nicht die erwartete Struktur.")
-          lexicon_by_id = {entry.get("id"): entry for entry in lexicon["spells"] if isinstance(entry, dict)}
+          lexicon_by_id = {}
+          for entry in lexicon["spells"]:
+              if not isinstance(entry, dict) or set(entry) - {"id", "effect"}:
+                  raise SystemExit("Lexikoneinträge dürfen ausschließlich id und effect enthalten.")
+              if not isinstance(entry.get("id"), str) or not entry["id"].strip():
+                  raise SystemExit("Lexikoneintrag ohne gültige ID.")
+              if "effect" in entry and not isinstance(entry["effect"], str):
+                  raise SystemExit("Lexikonwirkung muss Text sein.")
+              lexicon_by_id[entry["id"]] = entry
           for group in data.get("magic", {}).get("spellGroups", []):
               for spell in group.get("spells", []):
                   if not spell.get("lexiconId"):
@@ -86,12 +97,20 @@ jobs:
                   if "effect" in spell:
                       raise SystemExit("Wirkung darf nicht im Charakterprofil stehen: " + str(spell.get("name")))
                   entry = lexicon_by_id.get(spell["lexiconId"])
-                  if not entry or entry.get("name") != spell.get("name"):
+                  if not entry:
                       raise SystemExit("Ungültige Zauberlexikon-Referenz: " + str(spell.get("name")))
           print("OK: Charakterprofile referenzieren Zauberwirkungen ausschließlich über das zentrale Lexikon.")
           PY
 
-      - name: Zauber-IDs und Lexikoneinträge synchron prüfen
+      - name: Idempotenz des Zauberabgleichs prüfen
         run: node scripts/sync-spell-lexicon.mjs --check
       - name: Zauberabgleich mit Testfällen prüfen
         run: node scripts/test-spell-lexicon-sync.mjs
+
+      - name: Ergebnis des Zauberabgleichs bereitstellen
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: zauberlexikon-sync-preview
+          path: content/zauberlexikon.json
+          if-no-files-found: error

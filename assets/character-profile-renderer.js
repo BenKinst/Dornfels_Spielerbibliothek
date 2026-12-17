@@ -84,7 +84,16 @@
     if (value !== undefined && value !== null) n.textContent = String(value);
     return n;
   };
-  const normalizeSpellName = value => String(value || "").normalize("NFC").trim().replace(/\\s+/g, " ").toLocaleLowerCase("de");
+  const normalizeSpellName = value => String(value || "").normalize("NFC").trim().replace(/\s+/g, " ").toLocaleLowerCase("de");
+  const spellListLevelId = (listName, level) => {
+    const list = String(listName || "").trim()
+      .replace(/ä/gi, "ae").replace(/ö/gi, "oe").replace(/ü/gi, "ue").replace(/ß/g, "ss")
+      .replace(/æ/gi, "ae").replace(/œ/gi, "oe").replace(/ø/gi, "o")
+      .normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+      .replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
+    const rank = String(level || "").trim();
+    return list && /^\d+$/.test(rank) ? list + "_" + rank : "";
+  };
   const validate = (d) => {
     if (!d || typeof d !== "object" || Array.isArray(d)) throw Error("Profildaten sind kein JSON-Objekt.");
     if (!d.profile || typeof d.profile !== "object") throw Error("Profilkopf fehlt.");
@@ -571,7 +580,7 @@
     return "Aufschlüsselung der übernommenen Quelldaten: " + parts.join("; ") +
       ". Die Angaben werden unverändert gezeigt; der Renderer berechnet daraus keinen Endwert.";
   }
-  function rawDataContent(sourceData, tooltipData = {}, spellLexiconByName = new Map()) {
+  function rawDataContent(sourceData, tooltipData = {}, spellLexicon = new Map()) {
     const content = el("div", "profile-section-content");
     const sections = new Map([["A", []], ["B", []], ["C", []], ["D", []], ["E", []], ["F", []]]);
     sourceData.tables.forEach(sourceTable => {
@@ -788,7 +797,10 @@
         const groupedTable = {
           section: spellTable.section,
           headers,
-          rows: rows.map(row => Object.fromEntries(headers.map(header => [header, row[header]])))
+          rows: rows.map(row => ({
+            ...Object.fromEntries(headers.map(header => [header, row[header]])),
+            Spruchliste: row["Spruchliste"]
+          }))
         };
         addSub(magicNested, listName,
           rawTableCard(groupedTable, "", {
@@ -796,7 +808,8 @@
             columnOrder: ["Zauber", "Spruchstufe"],
             cellTooltip: (header, row) => {
               if (header === "Zauber") {
-                const entry = spellLexiconByName.get(normalizeSpellName(row["Zauber"] || ""));
+                const lexiconId = spellListLevelId(row["Spruchliste"], row["Spruchstufe"]);
+                const entry = lexiconId ? spellLexicon.get(lexiconId) : null;
                 if (entry && typeof entry.effect === "string" && entry.effect.trim()) return entry.effect;
               }
               return tooltipFor(spellTable, row, header);
@@ -859,24 +872,21 @@
     }
     window.__profileData = d; header(d.profile);
     let spellLexicon = new Map();
-    let spellLexiconByName = new Map();
     if ((d.schemaVersion === 1 && page.dataset.spellLexiconSrc) || d.schemaVersion === 2) {
       const lexiconUrl = page.dataset.spellLexiconSrc || "../content/zauberlexikon.json";
       const lexiconResponse = await fetch(lexiconUrl,{cache:"no-store"});
       if (!lexiconResponse.ok) throw Error("Zentrales Zauberlexikon konnte nicht geladen werden.");
       const lexicon = await lexiconResponse.json();
       if (!lexicon || lexicon.schemaVersion !== 1 || !Array.isArray(lexicon.spells)) throw Error("Das zentrale Zauberlexikon hat eine ungültige Datenstruktur.");
-      spellLexicon = new Map(lexicon.spells.filter(entry => entry && typeof entry.id === "string").map(entry => [entry.id,entry]));
-      const spellsByName = new Map();
+      spellLexicon = new Map();
       lexicon.spells.forEach(entry => {
-        if (!entry || typeof entry.name !== "string" || !entry.name.trim()) return;
-        const key = normalizeSpellName(entry.name);
-        const matches = spellsByName.get(key) || [];
-        matches.push(entry);
-        spellsByName.set(key, matches);
+        if (!entry || typeof entry.id !== "string" ||
+            Object.keys(entry).some(key => !["id", "effect"].includes(key)) ||
+            (Object.hasOwn(entry, "effect") && typeof entry.effect !== "string")) {
+          throw Error("Eintrag im Zauberlexikon enthält ungültige oder nicht unterstützte Felder.");
+        }
+        spellLexicon.set(entry.id, entry);
       });
-      // Nur eindeutige Namen verknüpfen; mehrdeutige Zuordnungen bleiben ohne Tooltip.
-      spellLexiconByName = new Map([...spellsByName].filter(([,entries]) => entries.length === 1).map(([name,entries]) => [name,entries[0]]));
     }
     const target=page.querySelector("[data-profile-content]"); target.replaceChildren();
     if(page.dataset.backgroundSrc) {
@@ -890,7 +900,7 @@
       const a=accordion("Hintergrundgeschichte",story,"profile-background",true); if(a) target.append(a);
     }
     if (d.schemaVersion === 2) {
-      target.append(rawDataContent(d.sourceData, d.tooltips || {}, spellLexiconByName));
+      target.append(rawDataContent(d.sourceData, d.tooltips || {}, spellLexicon));
     } else {
       [
         ["Eigenschaften",d.attributes && attributes(d.attributes),"profile-attributes"],

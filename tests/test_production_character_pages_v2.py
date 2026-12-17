@@ -1,4 +1,5 @@
 import json
+import re
 import unittest
 from pathlib import Path
 
@@ -98,7 +99,7 @@ class ProductionCharacterPageTests(unittest.TestCase):
 
     def test_v2_renderer_uses_semantic_sections_without_changing_source_values(self):
         renderer = (ROOT / "assets" / "character-profile-renderer.js").read_text(encoding="utf-8")
-        self.assertIn("function rawDataContent(sourceData, tooltipData = {}, spellLexiconByName = new Map())", renderer)
+        self.assertIn("function rawDataContent(sourceData, tooltipData = {}, spellLexicon = new Map())", renderer)
         self.assertIn('addMain("Eigenschaften"', renderer)
         self.assertIn('addMain("Fertigkeiten"', renderer)
         self.assertIn('addMain("Magie"', renderer)
@@ -112,7 +113,7 @@ class ProductionCharacterPageTests(unittest.TestCase):
         self.assertIn('label === "Erlernte Zauber"', renderer)
         self.assertIn('label === "Waffen"', renderer)
         self.assertIn("sourceTable.section.slice(1)", renderer)
-        self.assertIn("target.append(rawDataContent(d.sourceData, d.tooltips || {}, spellLexiconByName))", renderer)
+        self.assertIn("target.append(rawDataContent(d.sourceData, d.tooltips || {}, spellLexicon))", renderer)
         self.assertNotIn("Quelldokument:", renderer)
 
         for slug in PROFILE_SLUGS:
@@ -135,14 +136,33 @@ class ProductionCharacterPageTests(unittest.TestCase):
         lexicon = json.loads((ROOT / "content" / "zauberlexikon.json").read_text(encoding="utf-8"))
         self.assertIn('d.schemaVersion === 2', renderer)
         self.assertIn('"../content/zauberlexikon.json"', renderer)
-        self.assertIn('spellLexiconByName = new Map([...spellsByName].filter(([,entries]) => entries.length === 1)', renderer)
-        self.assertIn('spellLexiconByName.get(normalizeSpellName(row["Zauber"] || ""))', renderer)
+        self.assertIn('const spellListLevelId = (listName, level) =>', renderer)
+        self.assertIn('spellListLevelId(row["Spruchliste"], row["Spruchstufe"])', renderer)
+        self.assertIn('spellLexicon.get(lexiconId)', renderer)
         self.assertIn('if (entry && typeof entry.effect === "string" && entry.effect.trim()) return entry.effect', renderer)
-        self.assertIn('target.append(rawDataContent(d.sourceData, d.tooltips || {}, spellLexiconByName))', renderer)
+        self.assertIn('target.append(rawDataContent(d.sourceData, d.tooltips || {}, spellLexicon))', renderer)
 
-        names = [entry["name"].strip().casefold() for entry in lexicon["spells"]]
-        self.assertEqual(len(names), len(set(names)), "Lexikon-Namen müssen für die v2-Namenszuordnung eindeutig sein.")
-        self.assertTrue(all(entry.get("effect", "").strip() for entry in lexicon["spells"]), "Alle aktuellen Lexikoneinträge benötigen eine Wirkung.")
+        ids = [entry["id"] for entry in lexicon["spells"]]
+        self.assertEqual(len(ids), len(set(ids)), "Lexikon-IDs müssen eindeutig sein.")
+        self.assertTrue(
+            all(not entry.get("effect") or entry["effect"].strip() for entry in lexicon["spells"]),
+            "Gepflegte Wirkungen dürfen nicht leer sein; wirkungsfreie Stubs bleiben zulässig.",
+        )
+        def spell_id(list_name, level):
+            import unicodedata
+            name = (list_name.replace("ä", "ae").replace("ö", "oe").replace("ü", "ue").replace("ß", "ss")
+                    .replace("æ", "ae").replace("œ", "oe").replace("ø", "o"))
+            name = unicodedata.normalize("NFKD", name)
+            name = "".join(char for char in name if not unicodedata.combining(char))
+            return "_".join(part for part in re.sub(r"[^a-z0-9]+", "_", name.lower()).strip("_").split("_") if part) + "_" + str(int(level))
+        lexicon_ids = set(ids)
+        for slug in PROFILE_SLUGS:
+            profile = json.loads((ROOT / "content" / "character-data-v2" / f"{slug}.json").read_text(encoding="utf-8"))
+            spell_table = next(table for table in profile["sourceData"]["tables"] if table["section"] == ["F. Magie", "Erlernte Zauber"])
+            for row in spell_table["rows"]:
+                if row["Zauber"].strip().casefold() == "nicht vorhanden":
+                    continue
+                self.assertIn(spell_id(row["Spruchliste"], row["Spruchstufe"]), lexicon_ids, f"{slug}: {row}")
 
     def test_unoccupied_spell_levels_use_the_agreed_italic_label(self):
         renderer = (ROOT / "assets" / "character-profile-renderer.js").read_text(encoding="utf-8")
@@ -435,9 +455,9 @@ class ProductionCharacterPageTests(unittest.TestCase):
                 entry,
             )
         renderer = (ROOT / "assets" / "character-profile-renderer.js").read_text(encoding="utf-8")
-        self.assertIn("function rawDataContent(sourceData, tooltipData = {}, spellLexiconByName = new Map())", renderer)
+        self.assertIn("function rawDataContent(sourceData, tooltipData = {}, spellLexicon = new Map())", renderer)
         self.assertIn("const tooltipFor = (table, row, field) =>", renderer)
-        self.assertIn("rawDataContent(d.sourceData, d.tooltips || {}, spellLexiconByName)", renderer)
+        self.assertIn("rawDataContent(d.sourceData, d.tooltips || {}, spellLexicon)", renderer)
 
     def test_existing_profile_illustrations_are_valid_and_have_alt_text(self):
         for slug in PROFILE_SLUGS:

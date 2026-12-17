@@ -831,7 +831,7 @@
               "location": "Abschnitt 7 – Ausgewählte Zauberspruchlisten, Gesetz des Windes"
             },
             "tooltip": "Spruchstufe 1: Der Zauber kostet 1 Astralpunkte je Anwendung.",
-            "lexiconId": "brise"
+            "lexiconId": "gesetz_des_windes_1"
           },
           {
             "name": "Luftwall",
@@ -842,7 +842,7 @@
               "location": "Abschnitt 7 – Ausgewählte Zauberspruchlisten, Gesetz des Windes"
             },
             "tooltip": "Spruchstufe 2: Der Zauber kostet 2 Astralpunkte je Anwendung.",
-            "lexiconId": "luftwall"
+            "lexiconId": "gesetz_des_windes_2"
           },
           {
             "name": "Wolke der Benommenheit",
@@ -853,7 +853,7 @@
               "location": "Abschnitt 7 – Ausgewählte Zauberspruchlisten, Gesetz des Windes"
             },
             "tooltip": "Spruchstufe 4: Der Zauber kostet 4 Astralpunkte je Anwendung.",
-            "lexiconId": "wolke-der-benommenheit"
+            "lexiconId": "gesetz_des_windes_4"
           },
           {
             "name": "Luftstop",
@@ -864,7 +864,7 @@
               "location": "Abschnitt 7 – Ausgewählte Zauberspruchlisten, Gesetz des Windes"
             },
             "tooltip": "Spruchstufe 5: Der Zauber kostet 5 Astralpunkte je Anwendung.",
-            "lexiconId": "luftstop"
+            "lexiconId": "gesetz_des_windes_5"
           }
         ]
       },
@@ -880,7 +880,7 @@
               "location": "Abschnitt 7 – Ausgewählte Zauberspruchlisten, Gesetz des Feuers"
             },
             "tooltip": "Spruchstufe 1: Der Zauber kostet 1 Astralpunkte je Anwendung.",
-            "lexiconId": "fluessigkeit-kochen"
+            "lexiconId": "gesetz_des_feuers_1"
           },
           {
             "name": "Festes Erwärmen",
@@ -891,7 +891,7 @@
               "location": "Abschnitt 7 – Ausgewählte Zauberspruchlisten, Gesetz des Feuers"
             },
             "tooltip": "Spruchstufe 2: Der Zauber kostet 2 Astralpunkte je Anwendung.",
-            "lexiconId": "festes-erwaermen"
+            "lexiconId": "gesetz_des_feuers_2"
           },
           {
             "name": "Holzfeuer",
@@ -902,7 +902,7 @@
               "location": "Abschnitt 7 – Ausgewählte Zauberspruchlisten, Gesetz des Feuers"
             },
             "tooltip": "Spruchstufe 3: Der Zauber kostet 3 Astralpunkte je Anwendung.",
-            "lexiconId": "holzfeuer"
+            "lexiconId": "gesetz_des_feuers_3"
           },
           {
             "name": "Feuerwand",
@@ -913,7 +913,7 @@
               "location": "Abschnitt 7 – Ausgewählte Zauberspruchlisten, Gesetz des Feuers"
             },
             "tooltip": "Spruchstufe 4: Der Zauber kostet 4 Astralpunkte je Anwendung.",
-            "lexiconId": "feuerwand"
+            "lexiconId": "gesetz_des_feuers_4"
           }
         ]
       }
