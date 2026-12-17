@@ -480,7 +480,7 @@ class ProductionCharacterPageTests(unittest.TestCase):
         renderer = (ROOT / "assets" / "character-profile-renderer.js").read_text(encoding="utf-8")
         self.assertIn('hiddenColumns: ["Besonderheiten"]', renderer)
         self.assertEqual(2, renderer.count('hiddenColumns: ["Besonderheiten"]'))
-        self.assertIn('const visibleHeaders = sourceTable.headers.filter(header => !(options.hiddenColumns || []).includes(header));')
+        self.assertIn('const visibleHeaders = sourceTable.headers.filter(header => !(options.hiddenColumns || []).includes(header));', renderer)
 
 if __name__ == "__main__":
     unittest.main()
