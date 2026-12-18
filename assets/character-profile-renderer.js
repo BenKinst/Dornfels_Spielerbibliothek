@@ -1027,7 +1027,9 @@
         sourceLine(sourceLabels[1], values.profession),
         sourceLine("Zusätzliche A/P-Modifikatoren", values.additional),
         "Gesamtbonus: " + fmt(values.value),
-        "Belasteter Gesamtbonus: " + fmt(values.loaded)
+        "Belasteter Gesamtbonus: " + fmt(values.loaded),
+        "Quelltexte der zusätzlichen Modifikatoren:",
+        ...[...new Set(rows.map(row => row["Zusätzliche A/P-Modifikatoren"]).filter(value => value && !/^(nicht vorhanden|—)$/i.test(value)))].map(value => "• " + value)
       ].join("\\n");
       const renderCell = (key, row) => {
         if (key === "Attacke" || key === "Parade") {
