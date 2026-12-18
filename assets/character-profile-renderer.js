@@ -861,7 +861,13 @@
         diceColumns: {
           "Grund-A": "w10",
           "Grund-P": "w10",
-          "Grundschaden": "w6"
+          "Grundschaden": "w6",
+          // Alte Spaltennamen bleiben für die Schema-v1-Testseiten unterstützt.
+          "Angriff": "w10",
+          "Angriff (belastet)": "w10",
+          "Parade": "w10",
+          "Parade (belastet)": "w10",
+          "Schaden": "w6"
         },
         w10Tooltip: SHARED_TOOLTIPS.dice.attackParry,
         cellTooltip: (header, row) => tooltipFor(weapons, row, header),
