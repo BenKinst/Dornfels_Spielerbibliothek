@@ -42,14 +42,14 @@
     dice: Object.freeze({
       percent: "Für einen Prozentwurf verwendest du zwei W10: Der Zehnerwürfel bestimmt die Zehnerstelle, der Einerwürfel die Einerstelle. Zusammen ergeben sie deinen Prozentwurf. Er ist erfolgreich, wenn das Ergebnis höchstens deinem Fertigkeits- bzw. Angriffs-/Paradewert entspricht.",
       skill: "Für eine Fertigkeitsprobe bildest du mit zwei W10 einen Prozentwurf: Der Zehnerwürfel bestimmt die Zehnerstelle, der Einerwürfel die Einerstelle. Der zusammengesetzte Wert ist dein Wurf. Die Probe gelingt, wenn der Prozentwurf höchstens deinem Fertigkeitswert entspricht.",
-      magic: "Magische Fertigkeitsprobe: Der Prozentwurf wird mit zwei W10 gebildet. Der angezeigte Wert stammt unverändert aus den Quelldaten.",
-      attackParry: "Angriffs- und Paradewurf: Der Prozentwurf wird mit zwei W10 gebildet. Der angezeigte Prozentwert wird unverändert aus den Quelldaten übernommen.",
+      magic: "Magische Fertigkeitsprobe: Der Prozentwurf wird mit zwei W10 gebildet.",
+      attackParry: "Angriffs- und Paradewurf: Der Prozentwurf wird mit zwei W10 gebildet.",
       property: "Für eine Eigenschaftsprobe würfelst du mit einem W20. Das Ergebnis muss kleiner oder gleich deinem Eigenschaftswert sein, damit die Probe gelingt.",
       damage: "Würfle mit einem W6 und addiere anschließend den angegebenen Schadenszuschlag.",
       rawDamage: "Schadenswurf: Wirf einen W6. Ein angegebener Schadensbonus wird anschließend addiert.",
       initiative: "Initiative: Wirf die angegebene Anzahl W6 und addiere anschließend die dokumentierten festen Modifikatoren.",
       rawProperty: "Eigenschaftsprobe: Wirf einen W20. Der Wurf gelingt, wenn das Ergebnis höchstens deinem Eigenschaftswert entspricht.",
-      skillSource: "Fertigkeitsprobe: Der Prozentwurf wird mit zwei W10 gebildet. Der angezeigte Grundwert und die dokumentierten Boni bleiben getrennt; der Renderer berechnet keinen Fertigkeitsendwert."
+      skillSource: "Fertigkeitsprobe: Der Prozentwurf wird mit zwei W10 gebildet."
     }),
     fields: Object.freeze({
       "F|Magische Fertigkeiten|Wert": row => row["Fertigkeit"] === "Zaubern"
@@ -591,8 +591,7 @@
       .filter(field => row[field] !== undefined && row[field] !== "")
       .map(field => field + ": " + row[field]);
     if (!parts.length) return "";
-    return "Aufschlüsselung der übernommenen Quelldaten: " + parts.join("; ") +
-      ". Die Angaben werden unverändert gezeigt; der Renderer berechnet daraus keinen Endwert.";
+    return "Aufschlüsselung: " + parts.join("; ");
   }
   function rawDataContent(sourceData, tooltipData = {}, spellLexicon = new Map()) {
     const content = el("div", "profile-section-content");
