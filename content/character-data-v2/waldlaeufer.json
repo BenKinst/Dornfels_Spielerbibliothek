@@ -506,10 +506,10 @@
             "Grund-P": "45",
             "Grundschaden": "1W+4",
             "Attributsbonus A/P": "+3/+3",
-            "Berufs-/Spezialbonus A/P": "–",
+            "Berufs-/Spezialbonus A/P": "nicht vorhanden",
             "Schadensbonus Attribut": "+1",
-            "Schadensbonus Beruf/Spezial": "–",
-            "Zusätzliche A/P-Modifikatoren": "–",
+            "Schadensbonus Beruf/Spezial": "nicht vorhanden",
+            "Zusätzliche A/P-Modifikatoren": "nicht vorhanden",
             "Belastung": "1"
           },
           {
@@ -518,10 +518,10 @@
             "Grund-P": "60",
             "Grundschaden": "1W",
             "Attributsbonus A/P": "+3/+3",
-            "Berufs-/Spezialbonus A/P": "–",
+            "Berufs-/Spezialbonus A/P": "nicht vorhanden",
             "Schadensbonus Attribut": "+1",
-            "Schadensbonus Beruf/Spezial": "–",
-            "Zusätzliche A/P-Modifikatoren": "–",
+            "Schadensbonus Beruf/Spezial": "nicht vorhanden",
+            "Zusätzliche A/P-Modifikatoren": "nicht vorhanden",
             "Belastung": "2"
           },
           {
@@ -533,7 +533,7 @@
             "Berufs-/Spezialbonus A/P": "+3/+3",
             "Schadensbonus Attribut": "+1",
             "Schadensbonus Beruf/Spezial": "+1",
-            "Zusätzliche A/P-Modifikatoren": "–",
+            "Zusätzliche A/P-Modifikatoren": "nicht vorhanden",
             "Belastung": "2"
           },
           {
@@ -542,10 +542,10 @@
             "Grund-P": "5",
             "Grundschaden": "1W",
             "Attributsbonus A/P": "+3/+3",
-            "Berufs-/Spezialbonus A/P": "–",
+            "Berufs-/Spezialbonus A/P": "nicht vorhanden",
             "Schadensbonus Attribut": "+1",
-            "Schadensbonus Beruf/Spezial": "–",
-            "Zusätzliche A/P-Modifikatoren": "–",
+            "Schadensbonus Beruf/Spezial": "nicht vorhanden",
+            "Zusätzliche A/P-Modifikatoren": "nicht vorhanden",
             "Belastung": "0"
           }
         ]
@@ -671,26 +671,6 @@
             "Geldart": "Bronzemünzen",
             "Anzahl": "0",
             "Belastung": "0"
-          }
-        ]
-      },
-      {
-        "section": [
-          "E. Kampf und Ausrüstung",
-          "Belastungsauswertung"
-        ],
-        "headers": [
-          "Belastungsstufe",
-          "Gesamtmalus GE",
-          "Gesamtmalus BEW",
-          "Gesamtmalus A/P"
-        ],
-        "rows": [
-          {
-            "Belastungsstufe": "Keine (Stufe 0)",
-            "Gesamtmalus GE": "0",
-            "Gesamtmalus BEW": "0",
-            "Gesamtmalus A/P": "0"
           }
         ]
       },

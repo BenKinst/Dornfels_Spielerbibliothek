@@ -54,7 +54,7 @@ class ProductionCharacterPageTests(unittest.TestCase):
                 self.assertEqual(2, profile.get("schemaVersion"))
                 self.assertEqual("dornfels-profile: freigegeben", profile.get("publicationMarker"))
                 self.assertEqual(slug, profile.get("profile", {}).get("id"))
-                self.assertEqual(16, len(profile.get("sourceData", {}).get("tables", [])))
+                self.assertEqual(15, len(profile.get("sourceData", {}).get("tables", [])))
                 self.assertIn(f'href="charaktere/{slug}.html"', index)
                 self.assertIn(f'profil.html?id={slug}', (ROOT / "charaktere" / f"{slug}.html").read_text(encoding="utf-8"))
                 self.assertIn('dornfels-story: automatisch-generiert output-sha256=', story)
@@ -119,7 +119,7 @@ class ProductionCharacterPageTests(unittest.TestCase):
         for slug in PROFILE_SLUGS:
             profile = json.loads((ROOT / "content" / "character-data-v2" / f"{slug}.json").read_text(encoding="utf-8"))
             tables = profile["sourceData"]["tables"]
-            self.assertEqual(16, len(tables), slug)
+            self.assertEqual(15, len(tables), slug)
             self.assertTrue(all(isinstance(row, dict) for table in tables for row in table["rows"]), slug)
             self.assertTrue(
                 all(
@@ -456,8 +456,8 @@ class ProductionCharacterPageTests(unittest.TestCase):
         for slug in PROFILE_SLUGS:
             profile = json.loads((ROOT / "content" / "character-data-v2" / f"{slug}.json").read_text(encoding="utf-8"))
             tables = profile["sourceData"]["tables"]
-            # Die Belastungsauswertung bleibt als Quelldatentabelle erhalten, wird aber nicht gerendert.
-            self.assertTrue(any(
+            # Die entfernte Belastungsauswertung darf nicht mehr in den Quelldaten vorkommen.
+            self.assertFalse(any(
                 len(table["section"]) > 1 and table["section"][1] == "Belastungsauswertung"
                 for table in tables
             ))

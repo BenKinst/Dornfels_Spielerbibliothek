@@ -498,9 +498,9 @@
             "Grund-P": "45",
             "Grundschaden": "1W6+4",
             "Attributsbonus A/P": "+2/+2",
-            "Berufs-/Spezialbonus A/P": "–",
-            "Schadensbonus Attribut": "–",
-            "Schadensbonus Beruf/Spezial": "–",
+            "Berufs-/Spezialbonus A/P": "nicht vorhanden",
+            "Schadensbonus Attribut": "nicht vorhanden",
+            "Schadensbonus Beruf/Spezial": "nicht vorhanden",
             "Zusätzliche A/P-Modifikatoren": "Belastungsstufe 1: GE-Bonus −1/−1; A/P −5/−5",
             "Belastung": "1"
           },
@@ -510,9 +510,9 @@
             "Grund-P": "5",
             "Grundschaden": "1W",
             "Attributsbonus A/P": "+2/+2",
-            "Berufs-/Spezialbonus A/P": "–",
-            "Schadensbonus Attribut": "–",
-            "Schadensbonus Beruf/Spezial": "–",
+            "Berufs-/Spezialbonus A/P": "nicht vorhanden",
+            "Schadensbonus Attribut": "nicht vorhanden",
+            "Schadensbonus Beruf/Spezial": "nicht vorhanden",
             "Zusätzliche A/P-Modifikatoren": "Belastungsstufe 1: GE-Bonus −1/−1; A/P −5/−5",
             "Belastung": "0"
           }
@@ -633,26 +633,6 @@
             "Geldart": "Bronzemünzen",
             "Anzahl": "0",
             "Belastung": "0,00"
-          }
-        ]
-      },
-      {
-        "section": [
-          "E. Kampf und Ausrüstung",
-          "Belastungsauswertung"
-        ],
-        "headers": [
-          "Belastungsstufe",
-          "Gesamtmalus GE",
-          "Gesamtmalus BEW",
-          "Gesamtmalus A/P"
-        ],
-        "rows": [
-          {
-            "Belastungsstufe": "Stufe 1",
-            "Gesamtmalus GE": "−1",
-            "Gesamtmalus BEW": "−10",
-            "Gesamtmalus A/P": "−5"
           }
         ]
       },
