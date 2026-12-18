@@ -501,7 +501,7 @@ class ProductionCharacterPageTests(unittest.TestCase):
 
     def test_v2_equipment_renderer_uses_current_weapon_and_armor_columns_without_rendering_burden_assessment(self):
         renderer = (ROOT / "assets" / "character-profile-renderer.js").read_text(encoding="utf-8")
-        self.assertIn('const weaponPair = value =>', renderer)
+        self.assertIn('const pair = value =>', renderer)
         self.assertIn('const extra = value =>', renderer)
         self.assertIn('const attackCommon = common("attack", "loadedAttack")', renderer)
         self.assertIn('const parryCommon = common("parry", "loadedParry")', renderer)
