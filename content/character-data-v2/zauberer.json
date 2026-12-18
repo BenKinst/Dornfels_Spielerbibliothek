@@ -1338,7 +1338,7 @@
         "match": {
           "Waffe": "Zauberstab"
         },
-        "field": "Angriff (belastet)",
+        "field": "Grund-A",
         "text": "Grundwert 48; unbelastet 50; belastet 44"
       },
       {
@@ -1349,7 +1349,7 @@
         "match": {
           "Waffe": "Zauberstab"
         },
-        "field": "Parade (belastet)",
+        "field": "Grund-P",
         "text": "Grundwert 23; unbelastet 25; belastet 19"
       },
       {
@@ -1360,19 +1360,8 @@
         "match": {
           "Waffe": "Zauberstab"
         },
-        "field": "Schaden",
+        "field": "Grundschaden",
         "text": "Schadenswurf: 1W6+2 (W6 plus den angegebenen Schadenszuschlag)."
-      },
-      {
-        "section": [
-          "E. Kampf und Ausrüstung",
-          "Waffen"
-        ],
-        "match": {
-          "Waffe": "Zauberstab"
-        },
-        "field": "Bruchfaktor",
-        "text": "Bruchfaktor: Steigt er, muss bei einer Erhöhung mit W20 über den neuen BF gewürfelt werden; andernfalls zerbricht die Waffe."
       },
       {
         "section": [
@@ -1393,7 +1382,7 @@
         "match": {
           "Waffe": "Schwert"
         },
-        "field": "Angriff (belastet)",
+        "field": "Grund-A",
         "text": "Grundwert 55; unbelastet 57; belastet 51"
       },
       {
@@ -1404,7 +1393,7 @@
         "match": {
           "Waffe": "Schwert"
         },
-        "field": "Parade (belastet)",
+        "field": "Grund-P",
         "text": "Grundwert 45; unbelastet 47; belastet 41"
       },
       {
@@ -1415,19 +1404,8 @@
         "match": {
           "Waffe": "Schwert"
         },
-        "field": "Schaden",
+        "field": "Grundschaden",
         "text": "Schadenswurf: 1W6+4 (W6 plus den angegebenen Schadenszuschlag)."
-      },
-      {
-        "section": [
-          "E. Kampf und Ausrüstung",
-          "Waffen"
-        ],
-        "match": {
-          "Waffe": "Schwert"
-        },
-        "field": "Bruchfaktor",
-        "text": "Bruchfaktor: Steigt er, muss bei einer Erhöhung mit W20 über den neuen BF gewürfelt werden; andernfalls zerbricht die Waffe."
       },
       {
         "section": [
@@ -1470,7 +1448,7 @@
         "match": {
           "Rüstungsteil": "Kutte, grobe Wolle"
         },
-        "field": "Behinderung",
+        "field": "Behinderung Beweglichkeit",
         "text": "Die durch die Rüstung verursachten Abzüge auf Beweglichkeit und/oder Gewandtheit."
       },
       {
@@ -1479,7 +1457,7 @@
           "Rüstungen"
         ],
         "match": {
-          "Rüstungsteil": "Einfache Grundkleidung (Schuhe, Hose, Hemd)"
+          "Rüstungsteil": "Kleidung (einfach)"
         },
         "field": "Rüstungsschutz",
         "text": "Rüstungsschutz (RS) des jeweiligen Körperteils."
@@ -1490,7 +1468,7 @@
           "Rüstungen"
         ],
         "match": {
-          "Rüstungsteil": "Einfache Grundkleidung (Schuhe, Hose, Hemd)"
+          "Rüstungsteil": "Kleidung (einfach)"
         },
         "field": "Belastung",
         "text": "Belastung: 0 Punkte; zählt zur Gesamtbelastung, wenn das Rüstungsteil mitgeführt wird."
@@ -1501,9 +1479,9 @@
           "Rüstungen"
         ],
         "match": {
-          "Rüstungsteil": "Einfache Grundkleidung (Schuhe, Hose, Hemd)"
+          "Rüstungsteil": "Kleidung (einfach)"
         },
-        "field": "Behinderung",
+        "field": "Behinderung Beweglichkeit",
         "text": "Die durch die Rüstung verursachten Abzüge auf Beweglichkeit und/oder Gewandtheit."
       },
       {
@@ -1523,7 +1501,7 @@
           "Sonstige Ausrüstung"
         ],
         "match": {
-          "Gegenstand": "Hanfseil"
+          "Gegenstand": "Seil, 15 Schritt"
         },
         "field": "Gesamtbelastung",
         "text": "Dieser Gegenstand trägt 1.5 Belastungspunkte zur Gesamtbelastung bei."
@@ -1534,7 +1512,7 @@
           "Sonstige Ausrüstung"
         ],
         "match": {
-          "Gegenstand": "Proviant"
+          "Gegenstand": "Proviant, 1 Person, 1 Tag"
         },
         "field": "Gesamtbelastung",
         "text": "Dieser Gegenstand trägt 7 Belastungspunkte zur Gesamtbelastung bei."
@@ -1545,7 +1523,7 @@
           "Sonstige Ausrüstung"
         ],
         "match": {
-          "Gegenstand": "Wasserschlauch"
+          "Gegenstand": "Wasserschlauch, leer"
         },
         "field": "Gesamtbelastung",
         "text": "Dieser Gegenstand trägt 0.1 Belastungspunkte zur Gesamtbelastung bei."
@@ -1556,7 +1534,7 @@
           "Sonstige Ausrüstung"
         ],
         "match": {
-          "Gegenstand": "Wasser"
+          "Gegenstand": "Wasser (2 Tagesrationen)"
         },
         "field": "Gesamtbelastung",
         "text": "Dieser Gegenstand trägt 1 Belastungspunkte zur Gesamtbelastung bei."
@@ -1567,7 +1545,7 @@
           "Sonstige Ausrüstung"
         ],
         "match": {
-          "Gegenstand": "Lederrucksack"
+          "Gegenstand": "Rucksack, Leder-, 15 Stein"
         },
         "field": "Gesamtbelastung",
         "text": "Dieser Gegenstand trägt 1 Belastungspunkte zur Gesamtbelastung bei."
@@ -1649,6 +1627,22 @@
         "value": "Die Initiative wird um 1W6 erhöht.",
         "text": "Talentwurf W100: 17",
         "reason": "Der aktuelle v2-Datensatz enthält keinen Bereich für besondere Eigenschaften; keine Anzeige ohne passende freigegebene Quelldaten."
+      },
+      {
+        "section": "Waffen",
+        "label": "Zauberstab",
+        "value": "0",
+        "field": "Bruchfaktor",
+        "text": "Bruchfaktor: Steigt er, muss bei einer Erhöhung mit W20 über den neuen BF gewürfelt werden; andernfalls zerbricht die Waffe.",
+        "reason": "Die aktuelle v2-Quelltabelle für Waffen enthält keine Bruchfaktor-Spalte."
+      },
+      {
+        "section": "Waffen",
+        "label": "Schwert",
+        "value": "0",
+        "field": "Bruchfaktor",
+        "text": "Bruchfaktor: Steigt er, muss bei einer Erhöhung mit W20 über den neuen BF gewürfelt werden; andernfalls zerbricht die Waffe.",
+        "reason": "Die aktuelle v2-Quelltabelle für Waffen enthält keine Bruchfaktor-Spalte."
       }
     ]
   }
