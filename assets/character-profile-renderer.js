@@ -747,9 +747,32 @@
         });
         const modifier = groupModifiers.get(groupName);
         const bonus = modifier && modifier["Gruppenbonus"];
-        const groupTooltip = modifier
+        const groupFormulas = {
+          "Beweglichkeit": [
+            ["AU", "Ausdauer"], ["GE", "Geschick/ Gewandtheit"], ["ST", "Stärke"]
+          ],
+          "Wissen": [
+            ["IQ", "Intelligenz"], ["IQ", "Intelligenz"], ["IT", "Intuition"]
+          ],
+          "Beeinflussung": [
+            ["IQ", "Intelligenz"], ["GE", "Geschick/ Gewandtheit"], ["ER", "Erscheinung"]
+          ],
+          "Wahrnehmung": [
+            ["AU", "Ausdauer"], ["IT", "Intuition"]
+          ]
+        };
+        const formulaParts = (groupFormulas[groupName] || []).map(([abbreviation, property]) => {
+          const row = propertyTable?.rows.find(item => item["Eigenschaft"] === property);
+          const value = row?.["Grundwert"];
+          return abbreviation + " (" + (value === undefined ? "?" : value) + ")";
+        });
+        const formula = formulaParts.length
+          ? "(" + formulaParts.join(" + ") + ") / " + formulaParts.length + " - 10"
+          : "";
+        const modifierBreakdown = modifier
           ? sourceBreakdown(modifier, ["Weitere Boni", "Weitere Mali", "Belastungsmalus", "Behinderungsmalus"])
           : "";
+        const groupTooltip = [formula, modifierBreakdown].filter(Boolean).join("\\n\\n");
         const title = el("span", "skill-group-title");
         title.append(document.createTextNode(groupName));
         if (bonus) {
