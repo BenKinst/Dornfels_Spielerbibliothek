@@ -914,87 +914,134 @@
       const pair = value => {
         const text = String(value ?? "").replace(/[−–]/g, "-");
         const match = text.match(/([+-]?\s*\d+(?:[.,]\d+)?)\s*\/\s*([+-]?\s*\d+(?:[.,]\d+)?)/);
-        if (!match) return { attack: 0, parry: 0, loadedAttack: null, loadedParry: null };
+        if (!match) return { attack: 0, parry: 0, loadedAttack: 0, loadedParry: 0, present: false };
         const loaded = text.match(/belastet\s*([+-]?\s*\d+(?:[.,]\d+)?)\s*\/\s*([+-]?\s*\d+(?:[.,]\d+)?)/i);
-        return { attack: number(match[1]), parry: number(match[2]),
-          loadedAttack: loaded ? number(loaded[1]) : null, loadedParry: loaded ? number(loaded[2]) : null };
+        return {
+          attack: number(match[1]), parry: number(match[2]),
+          loadedAttack: loaded ? number(loaded[1]) : number(match[1]),
+          loadedParry: loaded ? number(loaded[2]) : number(match[2]), present: true
+        };
       };
       const extra = value => {
-        const result = { attack: 0, parry: 0, loadedAttack: 0, loadedParry: 0, details: [] };
+        const result = { attack: 0, parry: 0, details: [] };
         const text = String(value || "").trim();
         if (!text || /^(nicht vorhanden|—)$/i.test(text)) return result;
         text.split(/;\s*/).forEach(part => {
-          const match = part.match(/([+-]?\s*\d+(?:[.,]\d+)?)\s*\/\s*([+-]?\s*\d+(?:[.,]\d+)?)/);
-          if (match) {
-            const a = number(match[1]), p = number(match[2]);
-            result.attack += a; result.parry += p;
-            result.loadedAttack += a; result.loadedParry += p;
+          const matches = [...part.matchAll(/([+-]?\s*\d+(?:[.,]\d+)?)\s*\/\s*([+-]?\s*\d+(?:[.,]\d+)?)/g)];
+          if (matches.length) {
+            matches.forEach(match => {
+              result.attack += number(match[1]);
+              result.parry += number(match[2]);
+            });
             result.details.push(part.trim());
-          } else {
-            const a = part.match(/(?:attacke|angriff)\s*([+-]\s*\d+)/i);
-            const p = part.match(/parade\s*([+-]\s*\d+)/i);
-            if (a || p) {
-              if (a) { result.attack += number(a[1]); result.loadedAttack += number(a[1]); }
-              if (p) { result.parry += number(p[1]); result.loadedParry += number(p[1]); }
-              result.details.push(part.trim());
-            } else result.details.push("Nicht ausgewertet: " + part.trim());
+            return;
           }
+          const attack = part.match(/(?:attacke|angriff|\bA\b)\s*([+-]\s*\d+)/i);
+          const parry = part.match(/(?:parade|\bP\b)\s*([+-]\s*\d+)/i);
+          if (attack || parry) {
+            if (attack) result.attack += number(attack[1]);
+            if (parry) result.parry += number(parry[1]);
+            result.details.push(part.trim());
+          } else result.details.push(part.trim());
         });
         return result;
       };
       const rows = weapons.rows;
       const attrs = rows.map(row => pair(row["Attributsbonus A/P"]));
       const professions = rows.map(row => pair(row["Berufs-/Spezialbonus A/P"]));
+      const extras = rows.map(row => extra(row["Zusätzliche A/P-Modifikatoren"]));
       const common = (key, loadedKey) => {
         const attr = attrs[0]?.[key] || 0;
-        const profs = professions.map(item => item[key]);
-        const prof = profs.length && profs.every(value => value === profs[0]) ? profs[0] : 0;
+        const profValues = professions.map(item => item[key]);
+        const prof = profValues.length && profValues.every(value => value === profValues[0]) ? profValues[0] : 0;
         const loadedAttr = attrs[0]?.[loadedKey] ?? attr;
-        const loadedProfs = professions.map(item => item[loadedKey] ?? item[key]);
-        const loadedProf = loadedProfs.length && loadedProfs.every(value => value === loadedProfs[0]) ? loadedProfs[0] : 0;
-        return { value: attr + prof, loaded: loadedAttr + loadedProf };
+        const loadedProfValues = professions.map(item => item[loadedKey] ?? item[key]);
+        const loadedProf = loadedProfValues.length && loadedProfValues.every(value => value === loadedProfValues[0]) ? loadedProfValues[0] : 0;
+        const extraValues = extras.map(item => item[key]);
+        const extra = extraValues.length && extraValues.every(value => value === extraValues[0]) ? extraValues[0] : 0;
+        return { attribute: attr, profession: prof, additional: extra,
+          value: attr + prof + extra, loaded: loadedAttr + loadedProf + extra };
       };
       const attackCommon = common("attack", "loadedAttack");
       const parryCommon = common("parry", "loadedParry");
-      const damage = row => number(row["Schadensbonus Attribut"]) + number(row["Schadensbonus Beruf/Spezial"]);
-      const damageValues = rows.map(damage);
-      const damageCommon = damageValues.length && damageValues.every(value => value === damageValues[0]) ? damageValues[0] : 0;
+      const damageParts = row => ({
+        attribute: number(row["Schadensbonus Attribut"]),
+        profession: number(row["Schadensbonus Beruf/Spezial"])
+      });
+      const damageValues = rows.map(row => damageParts(row));
+      const commonDamage = (key) => {
+        const values = damageValues.map(item => item[key]);
+        return values.length && values.every(value => value === values[0]) ? values[0] : 0;
+      };
+      const damageCommon = commonDamage("attribute") + commonDamage("profession");
       const fmt = value => (value > 0 ? "+" : "") + value;
+      const sourceLine = (label, value) => label + ": " + fmt(value);
       const header = (label, values, tooltip) => {
-        const node = el("span", "weapon-header-label", label + " ");
-        const bonus = el("span", "weapon-total-bonus", fmt(values.value) +
-          (values.loaded !== values.value ? " (" + fmt(values.loaded) + ")" : ""));
-        bonus.dataset.tip = tooltip; bonus.tabIndex = 0; node.append(bonus);
+        const node = el("span", "weapon-header-label", label);
+        if (values.value !== 0 || values.loaded !== 0) {
+          node.append(document.createTextNode(" "));
+          const bonus = el("span", "weapon-total-bonus", fmt(values.value) +
+            (values.loaded !== values.value ? " (" + fmt(values.loaded) + ")" : ""));
+          bonus.dataset.tip = tooltip;
+          bonus.tabIndex = 0;
+          node.append(bonus);
+        }
         return node;
       };
-      const view = { headers: ["Waffe", "Attacke", "Parade", "Schaden", "Belastung"], rows: rows.map((row, i) => {
-        const extraValues = extra(row["Zusätzliche A/P-Modifikatoren"]);
-        const a = attrs[i], p = professions[i];
-        const attackLoaded = number(row["Grund-A"]) + (a.loadedAttack ?? a.attack) +
-          (p.loadedAttack ?? p.attack) + extraValues.loadedAttack;
-        const parryLoaded = number(row["Grund-P"]) + (a.loadedParry ?? a.parry) +
-          (p.loadedParry ?? p.parry) + extraValues.loadedParry;
-        const attackSpecific = p.attack + extraValues.attack - (attackCommon.value - a.attack);
-        const parrySpecific = p.parry + extraValues.parry - (parryCommon.value - a.parry);
-        const attackTip = ["Attribut: " + fmt(a.attack), "Beruf/Spezial: " + fmt(p.attack), ...extraValues.details].join("; ");
-        const parryTip = ["Attribut: " + fmt(a.parry), "Beruf/Spezial: " + fmt(p.parry), ...extraValues.details].join("; ");
-        return { ...row,
-          __attack: { base: row["Grund-A"], loaded: attackLoaded, specific: attackSpecific, tip: attackTip },
-          __parry: { base: row["Grund-P"], loaded: parryLoaded, specific: parrySpecific, tip: parryTip },
-          __damage: { base: row["Grundschaden"], bonus: damage(row),
-            tip: "Attribut: " + (row["Schadensbonus Attribut"] || "0") + "; Beruf/Spezial: " + (row["Schadensbonus Beruf/Spezial"] || "0") }
-        };
-      }) };
+      const view = {
+        headers: ["Waffe", "Attacke", "Parade", "Schaden", "Belastung"],
+        rows: rows.map((row, index) => {
+          const attribute = attrs[index], profession = professions[index], additional = extras[index];
+          const attackSpecific = attribute.attack + profession.attack + additional.attack - attackCommon.value;
+          const parrySpecific = attribute.parry + profession.parry + additional.parry - parryCommon.value;
+          const damage = damageParts(row);
+          const damageSpecific = damage.attribute + damage.profession - damageCommon;
+          const attackTooltip = [
+            sourceLine("Grund-A", number(row["Grund-A"])),
+            sourceLine("Attributsbonus A/P (Attacke)", attribute.attack),
+            sourceLine("Berufs-/Spezialbonus A/P (Attacke)", profession.attack),
+            "Zusätzliche A/P-Modifikatoren: " + (row["Zusätzliche A/P-Modifikatoren"] || "nicht vorhanden")
+          ].join("\n");
+          const parryTooltip = [
+            sourceLine("Grund-P", number(row["Grund-P"])),
+            sourceLine("Attributsbonus A/P (Parade)", attribute.parry),
+            sourceLine("Berufs-/Spezialbonus A/P (Parade)", profession.parry),
+            "Zusätzliche A/P-Modifikatoren: " + (row["Zusätzliche A/P-Modifikatoren"] || "nicht vorhanden")
+          ].join("\n");
+          const damageTooltip = [
+            "Grundschaden: " + row["Grundschaden"],
+            "Schadensbonus Attribut: " + (row["Schadensbonus Attribut"] || "nicht vorhanden"),
+            "Schadensbonus Beruf/Spezial: " + (row["Schadensbonus Beruf/Spezial"] || "nicht vorhanden")
+          ].join("\n");
+          return {
+            ...row,
+            __attack: { base: row["Grund-A"], specific: attackSpecific, tooltip: attackTooltip },
+            __parry: { base: row["Grund-P"], specific: parrySpecific, tooltip: parryTooltip },
+            __damage: { base: row["Grundschaden"], bonus: damageSpecific, tooltip: damageTooltip }
+          };
+        })
+      };
+      const headerTooltip = (label, values, sourceLabels) => [
+        "Gemeinsame Aufschlüsselung für " + label + ":",
+        sourceLine(sourceLabels[0], values.attribute),
+        sourceLine(sourceLabels[1], values.profession),
+        sourceLine("Zusätzliche A/P-Modifikatoren", values.additional),
+        "Gesamtbonus: " + fmt(values.value),
+        "Belasteter Gesamtbonus: " + fmt(values.loaded),
+        "Quelltexte der zusätzlichen Modifikatoren:",
+        ...[...new Set(rows.map(row => row["Zusätzliche A/P-Modifikatoren"]).filter(value => value && !/^(nicht vorhanden|—)$/i.test(value)))].map(value => "• " + value)
+      ].join("\n");
       const renderCell = (key, row) => {
         if (key === "Attacke" || key === "Parade") {
           const data = key === "Attacke" ? row.__attack : row.__parry;
           const cell = el("span", "weapon-final-value");
           cell.append(el("span", "", data.base));
-          if (data.specific) {
+          if (data.specific !== 0) {
             const bonus = el("span", "weapon-row-bonus", " " + fmt(data.specific));
-            bonus.dataset.tip = data.tip; bonus.tabIndex = 0; cell.append(bonus);
+            bonus.dataset.tip = data.tooltip;
+            bonus.tabIndex = 0;
+            cell.append(bonus);
           }
-          cell.append(document.createTextNode(" (" + data.loaded + ")"));
           appendW10Pair(cell, SHARED_TOOLTIPS.dice.attackParry);
           return cell;
         }
@@ -1006,22 +1053,34 @@
             appendDiceImage(cell, "w6", "W6");
             if (match[2]) cell.append(document.createTextNode(" " + match[2].replace(/\s+/g, " ")));
           } else cell.append(document.createTextNode(String(data.base)));
-          if (data.bonus) {
+          if (data.bonus !== 0) {
             const bonus = el("span", "weapon-row-bonus", " " + fmt(data.bonus));
-            bonus.dataset.tip = data.tip; bonus.tabIndex = 0; cell.append(bonus);
+            bonus.dataset.tip = data.tooltip;
+            bonus.tabIndex = 0;
+            cell.append(bonus);
           }
           return cell;
         }
         return null;
       };
       addSub(equipmentNested, "Waffen", rawTableCard(view, "", {
-        renderHeader: label => label === "Attacke" ? header(label, attackCommon,
-          "Gemeinsamer Attributs- und Berufs-/Spezialbonus für Attacke.")
-          : label === "Parade" ? header(label, parryCommon,
-            "Gemeinsamer Attributs- und Berufs-/Spezialbonus für Parade.")
-          : label === "Schaden" ? header(label, { value: damageCommon, loaded: damageCommon },
-            "Gemeinsamer Schadensbonus aus Attribut und Beruf/Spezial.") : null,
-        renderCell, wideFirst: true
+        renderHeader: label => label === "Attacke"
+          ? header(label, attackCommon, headerTooltip(label, attackCommon,
+            ["Attributsbonus A/P (Attacke)", "Berufs-/Spezialbonus A/P (Attacke)"]))
+          : label === "Parade"
+            ? header(label, parryCommon, headerTooltip(label, parryCommon,
+              ["Attributsbonus A/P (Parade)", "Berufs-/Spezialbonus A/P (Parade)"]))
+            : label === "Schaden"
+              ? header(label, { value: damageCommon, loaded: damageCommon },
+                [
+                  "Gemeinsame Aufschlüsselung für Schaden:",
+                  sourceLine("Schadensbonus Attribut", commonDamage("attribute")),
+                  sourceLine("Schadensbonus Beruf/Spezial", commonDamage("profession")),
+                  "Gesamtbonus: " + fmt(damageCommon)
+                ].join("\n"))
+              : null,
+        renderCell,
+        wideFirst: true
       }), "profile-v2-weapons");
     }
     const armor = findTable("E", label => label === "Rüstungen");
