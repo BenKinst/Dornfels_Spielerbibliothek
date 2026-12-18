@@ -242,7 +242,10 @@ class ProductionCharacterPageTests(unittest.TestCase):
         self.assertIn('["IQ", "Intelligenz"], ["GE", "Geschick/ Gewandtheit"], ["ER", "Erscheinung"]', renderer)
         self.assertIn('"Wahrnehmung": [', renderer)
         self.assertIn('["AU", "Ausdauer"], ["IT", "Intuition"]', renderer)
-        self.assertIn('const formula = formulaParts.length', renderer)
+        self.assertIn('const formulaResult = formulaEntries.length && formulaEntries.every(entry => Number.isFinite(entry.numericValue))', renderer)
+        self.assertIn('Number((formulaEntries.reduce((sum, entry) => sum + entry.numericValue, 0) / formulaEntries.length - 10).toFixed(2))', renderer)
+        self.assertIn('"((" + formulaParts.join(" + ") + ") / " + formulaParts.length + " - 10) = "', renderer)
+        self.assertIn('(formulaResult === null ? "?" : formulaResult)', renderer)
         self.assertIn('const modifierBreakdown = modifier', renderer)
 
         for slug in PROFILE_SLUGS:
