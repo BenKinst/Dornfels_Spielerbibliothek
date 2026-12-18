@@ -271,7 +271,7 @@ class ProductionCharacterPageTests(unittest.TestCase):
                     return float(match.group(1).replace("−", "-").replace("–", "-").replace(",", ".").replace(" ", ""))
                 for row in modifiers["rows"]:
                     with self.subTest(character=slug, group=row["Fertigkeitsgruppe"]):
-                        property_map = {item["Eigenschaft"]: numeric(item["Grundwert"]) for item in properties["rows"]}
+                        property_map = {item["Eigenschaft"]: numeric(item["Grundwert"]) for item in properties["rows"] if item["Eigenschaft"] in {"Ausdauer", "Geschick/ Gewandtheit", "Stärke", "Intelligenz", "Intuition", "Erscheinung"}}
                         formulas = {
                             "Beweglichkeit": [property_map["Ausdauer"], property_map["Geschick/ Gewandtheit"], property_map["Stärke"]],
                             "Wissen": [property_map["Intelligenz"], property_map["Intelligenz"], property_map["Intuition"]],
