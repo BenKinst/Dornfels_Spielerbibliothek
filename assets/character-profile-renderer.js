@@ -929,7 +929,7 @@
             const a = number(match[1]), p = number(match[2]);
             const burden = /belastung|rüstung|ruestung|kettenhemd/i.test(part) || (a <= 0 && p <= 0);
             result.attack += a; result.parry += p;
-            if (burden) { result.loadedAttack += a; result.loadedParry += p; }
+            result.loadedAttack += a; result.loadedParry += p;
             result.details.push(part.trim());
           } else {
             const a = part.match(/(?:attacke|angriff)\s*([+-]\s*\d+)/i);
