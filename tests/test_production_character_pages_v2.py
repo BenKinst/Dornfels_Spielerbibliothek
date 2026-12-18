@@ -266,7 +266,7 @@ class ProductionCharacterPageTests(unittest.TestCase):
                                  {row["Fertigkeitsgruppe"] for row in modifiers["rows"]})
                 import re
                 def numeric(value):
-                    match = re.match(r"^([+\\-−–]?\\s*\\d+(?:[.,]\\d+)?)", str(value).strip())
+                    match = re.match(r"^([+\-−–]?\s*\d+(?:[.,]\d+)?)", str(value).strip())
                     self.assertIsNotNone(match, f"Nichtnumerischer Gruppenmodifikator: {value!r}")
                     return float(match.group(1).replace("−", "-").replace("–", "-").replace(",", ".").replace(" ", ""))
                 for row in modifiers["rows"]:
