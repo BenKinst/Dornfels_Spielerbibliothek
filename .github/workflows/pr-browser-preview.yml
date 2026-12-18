@@ -70,10 +70,10 @@ jobs:
           if raw_data.get("schemaVersion") != 2 or raw_data.get("profile", {}).get("name") != "Der Zauberer":
               raise SystemExit("Die v2-Rohdatenquelle hat nicht die erwartete Grundstruktur.")
           source_data = raw_data.get("sourceData", {})
-          if source_data.get("source") != "02_Charaktere/02.01_Stadtbewohner_Zauberer.md" or len(source_data.get("tables", [])) != 16:
+          if source_data.get("source") != "02_Charaktere/02.01_Stadtbewohner_Zauberer.md" or len(source_data.get("tables", [])) != 15:
               raise SystemExit("Die v2-Rohdatenquelle enthält nicht den vollständigen Zauberer-Quellblock.")
-          if not any(table.get("section") == ["E. Kampf und Ausrüstung", "Belastungsauswertung"] for table in source_data["tables"]):
-              raise SystemExit("Die v2-Rohdatenquelle enthält keine Belastungsauswertung.")
+          if any(table.get("section") == ["E. Kampf und Ausrüstung", "Belastungsauswertung"] for table in source_data["tables"]):
+              raise SystemExit("Die entfernte Belastungsauswertung darf nicht mehr in den v2-Rohdaten vorkommen.")
           for table_data in source_data["tables"]:
               headers = table_data["headers"]
               for row in table_data["rows"]:
