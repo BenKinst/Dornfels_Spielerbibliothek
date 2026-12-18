@@ -908,14 +908,14 @@
     const weapons = findTable("E", label => label === "Waffen");
     if (weapons) {
       const number = value => {
-        const match = String(value ?? "").replace(/[−–]/g, "-").match(/[+-]?\\s*\\d+(?:[.,]\\d+)?/);
-        return match ? Number(match[0].replace(/\\s+/g, "").replace(",", ".")) : 0;
+        const match = String(value ?? "").replace(/[−–]/g, "-").match(/[+-]?\s*\d+(?:[.,]\d+)?/);
+        return match ? Number(match[0].replace(/\s+/g, "").replace(",", ".")) : 0;
       };
       const pair = value => {
         const text = String(value ?? "").replace(/[−–]/g, "-");
-        const match = text.match(/([+-]?\\s*\\d+(?:[.,]\\d+)?)\\s*\\/\\s*([+-]?\\s*\\d+(?:[.,]\\d+)?)/);
+        const match = text.match(/([+-]?\s*\d+(?:[.,]\d+)?)\s*\/\s*([+-]?\s*\d+(?:[.,]\d+)?)/);
         if (!match) return { attack: 0, parry: 0, loadedAttack: 0, loadedParry: 0, present: false };
-        const loaded = text.match(/belastet\\s*([+-]?\\s*\\d+(?:[.,]\\d+)?)\\s*\\/\\s*([+-]?\\s*\\d+(?:[.,]\\d+)?)/i);
+        const loaded = text.match(/belastet\s*([+-]?\s*\d+(?:[.,]\d+)?)\s*\/\s*([+-]?\s*\d+(?:[.,]\d+)?)/i);
         return {
           attack: number(match[1]), parry: number(match[2]),
           loadedAttack: loaded ? number(loaded[1]) : number(match[1]),
@@ -926,8 +926,8 @@
         const result = { attack: 0, parry: 0, details: [] };
         const text = String(value || "").trim();
         if (!text || /^(nicht vorhanden|—)$/i.test(text)) return result;
-        text.split(/;\\s*/).forEach(part => {
-          const matches = [...part.matchAll(/([+-]?\\s*\\d+(?:[.,]\\d+)?)\\s*\\/\\s*([+-]?\\s*\\d+(?:[.,]\\d+)?)/g)];
+        text.split(/;\s*/).forEach(part => {
+          const matches = [...part.matchAll(/([+-]?\s*\d+(?:[.,]\d+)?)\s*\/\s*([+-]?\s*\d+(?:[.,]\d+)?)/g)];
           if (matches.length) {
             matches.forEach(match => {
               result.attack += number(match[1]);
@@ -936,8 +936,8 @@
             result.details.push(part.trim());
             return;
           }
-          const attack = part.match(/(?:attacke|angriff|\\bA\\b)\\s*([+-]\\s*\\d+)/i);
-          const parry = part.match(/(?:parade|\\bP\\b)\\s*([+-]\\s*\\d+)/i);
+          const attack = part.match(/(?:attacke|angriff|\bA\b)\s*([+-]\s*\d+)/i);
+          const parry = part.match(/(?:parade|\bP\b)\s*([+-]\s*\d+)/i);
           if (attack || parry) {
             if (attack) result.attack += number(attack[1]);
             if (parry) result.parry += number(parry[1]);
@@ -1001,18 +1001,18 @@
             sourceLine("Attributsbonus A/P (Attacke)", attribute.attack),
             sourceLine("Berufs-/Spezialbonus A/P (Attacke)", profession.attack),
             "Zusätzliche A/P-Modifikatoren: " + (row["Zusätzliche A/P-Modifikatoren"] || "nicht vorhanden")
-          ].join("\\n");
+          ].join("\n");
           const parryTooltip = [
             sourceLine("Grund-P", number(row["Grund-P"])),
             sourceLine("Attributsbonus A/P (Parade)", attribute.parry),
             sourceLine("Berufs-/Spezialbonus A/P (Parade)", profession.parry),
             "Zusätzliche A/P-Modifikatoren: " + (row["Zusätzliche A/P-Modifikatoren"] || "nicht vorhanden")
-          ].join("\\n");
+          ].join("\n");
           const damageTooltip = [
             "Grundschaden: " + row["Grundschaden"],
             "Schadensbonus Attribut: " + (row["Schadensbonus Attribut"] || "nicht vorhanden"),
             "Schadensbonus Beruf/Spezial: " + (row["Schadensbonus Beruf/Spezial"] || "nicht vorhanden")
-          ].join("\\n");
+          ].join("\n");
           return {
             ...row,
             __attack: { base: row["Grund-A"], specific: attackSpecific, tooltip: attackTooltip },
@@ -1030,7 +1030,7 @@
         "Belasteter Gesamtbonus: " + fmt(values.loaded),
         "Quelltexte der zusätzlichen Modifikatoren:",
         ...[...new Set(rows.map(row => row["Zusätzliche A/P-Modifikatoren"]).filter(value => value && !/^(nicht vorhanden|—)$/i.test(value)))].map(value => "• " + value)
-      ].join("\\n");
+      ].join("\n");
       const renderCell = (key, row) => {
         if (key === "Attacke" || key === "Parade") {
           const data = key === "Attacke" ? row.__attack : row.__parry;
@@ -1047,11 +1047,11 @@
         }
         if (key === "Schaden") {
           const data = row.__damage, cell = el("span", "weapon-final-value");
-          const match = /^(\\d+)W(?:6)?([+-]\\s*\\d+)?$/i.exec(String(data.base).trim());
+          const match = /^(\d+)W(?:6)?([+-]\s*\d+)?$/i.exec(String(data.base).trim());
           if (match) {
             cell.append(document.createTextNode(match[1]));
             appendDiceImage(cell, "w6", "W6");
-            if (match[2]) cell.append(document.createTextNode(" " + match[2].replace(/\\s+/g, " ")));
+            if (match[2]) cell.append(document.createTextNode(" " + match[2].replace(/\s+/g, " ")));
           } else cell.append(document.createTextNode(String(data.base)));
           if (data.bonus !== 0) {
             const bonus = el("span", "weapon-row-bonus", " " + fmt(data.bonus));
@@ -1077,7 +1077,7 @@
                   sourceLine("Schadensbonus Attribut", commonDamage("attribute")),
                   sourceLine("Schadensbonus Beruf/Spezial", commonDamage("profession")),
                   "Gesamtbonus: " + fmt(damageCommon)
-                ].join("\\n"))
+                ].join("\n"))
               : null,
         renderCell,
         wideFirst: true
