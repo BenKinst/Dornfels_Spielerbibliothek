@@ -283,6 +283,8 @@ class ProductionCharacterPageTests(unittest.TestCase):
                         self.assertEqual(int(base), int(numeric(row["Gruppenbonus"])))
                         end_value = int(base) + sum(numeric(row[field]) for field in ("Weitere Boni", "Weitere Mali", "Belastungsmalus", "Behinderungsmalus"))
                         self.assertIsInstance(end_value, int)
+                        if slug == "druide" and row["Fertigkeitsgruppe"] == "Beweglichkeit":
+                            self.assertEqual(-9, end_value)
 
     def test_body_data_is_rendered_as_value_fields_between_size_and_reaction(self):
         renderer = (ROOT / "assets" / "character-profile-renderer.js").read_text(encoding="utf-8")
