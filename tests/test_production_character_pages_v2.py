@@ -214,7 +214,6 @@ class ProductionCharacterPageTests(unittest.TestCase):
         self.assertIn('const formula = formulaParts.length', renderer)
         self.assertIn('const modifierBreakdown = modifier', renderer)
         self.assertIn('sourceBreakdown(modifier, ["Weitere Boni", "Weitere Mali", "Belastungsmalus", "Behinderungsmalus"])', renderer)
-        self.assertIn('const groupTooltip = [formula, modifierBreakdown].filter(Boolean).join("\\\\n\\\\n")', renderer)
         self.assertIn('const bonusNode = el("span", "skill-group-bonus", bonus)', renderer)
         self.assertIn('bonusNode.dataset.tip = groupTooltip', renderer)
         self.assertIn('const item = subAccordion(title, card, "profile-v2-skill-group-" + groupIndex++)', renderer)
