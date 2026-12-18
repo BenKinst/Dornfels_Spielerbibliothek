@@ -780,8 +780,8 @@
           : "";
         const modifierFields = ["Weitere Boni", "Weitere Mali", "Belastungsmalus", "Behinderungsmalus"];
         const numericModifier = value => {
-          const match = String(value ?? "").trim().replace(/[−–]/g, "-").match(/^([+-]?\\s*\\d+(?:[.,]\\d+)?)/);
-          return match ? Number(match[1].replace(/\\s+/g, "").replace(",", ".")) : NaN;
+          const match = String(value ?? "").trim().replace(/[−–]/g, "-").match(/^([+-]?\s*\d+(?:[.,]\d+)?)/);
+          return match ? Number(match[1].replace(/\s+/g, "").replace(",", ".")) : NaN;
         };
         const modifierValues = modifierFields.map(field => numericModifier(modifier?.[field]));
         const groupEndValue = formulaResult !== null && modifierValues.every(Number.isFinite)
@@ -791,7 +791,7 @@
         const modifierBreakdown = modifier
           ? sourceBreakdown(modifier, modifierFields)
           : "";
-        const groupTooltip = [formula, modifierBreakdown].filter(Boolean).join("\\n\\n");
+        const groupTooltip = [formula, modifierBreakdown].filter(Boolean).join("\n\n");
         const title = el("span", "skill-group-title");
         title.append(document.createTextNode(groupName));
         if (bonus) {
