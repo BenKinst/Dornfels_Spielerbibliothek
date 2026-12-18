@@ -927,7 +927,6 @@
           const match = part.match(/([+-]?\s*\d+(?:[.,]\d+)?)\s*\/\s*([+-]?\s*\d+(?:[.,]\d+)?)/);
           if (match) {
             const a = number(match[1]), p = number(match[2]);
-            const burden = /belastung|rüstung|ruestung|kettenhemd/i.test(part) || (a <= 0 && p <= 0);
             result.attack += a; result.parry += p;
             result.loadedAttack += a; result.loadedParry += p;
             result.details.push(part.trim());
@@ -935,8 +934,8 @@
             const a = part.match(/(?:attacke|angriff)\s*([+-]\s*\d+)/i);
             const p = part.match(/parade\s*([+-]\s*\d+)/i);
             if (a || p) {
-              if (a) result.attack += number(a[1]);
-              if (p) result.parry += number(p[1]);
+              if (a) { result.attack += number(a[1]); result.loadedAttack += number(a[1]); }
+              if (p) { result.parry += number(p[1]); result.loadedParry += number(p[1]); }
               result.details.push(part.trim());
             } else result.details.push("Nicht ausgewertet: " + part.trim());
           }
