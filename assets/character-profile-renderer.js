@@ -772,7 +772,7 @@
         });
         const formulaParts = formulaEntries.map(entry => entry.part);
         const formulaResult = formulaEntries.length && formulaEntries.every(entry => Number.isFinite(entry.numericValue))
-          ? Number((formulaEntries.reduce((sum, entry) => sum + entry.numericValue, 0) / formulaEntries.length - 10).toFixed(2))
+          ? Math.floor(formulaEntries.reduce((sum, entry) => sum + entry.numericValue, 0) / formulaEntries.length - 10)
           : null;
         const formula = formulaParts.length
           ? "((" + formulaParts.join(" + ") + ") / " + formulaParts.length + " - 10) = " +
