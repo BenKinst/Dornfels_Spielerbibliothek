@@ -54,7 +54,7 @@ class ProductionCharacterPageTests(unittest.TestCase):
                 self.assertEqual(2, profile.get("schemaVersion"))
                 self.assertEqual("dornfels-profile: freigegeben", profile.get("publicationMarker"))
                 self.assertEqual(slug, profile.get("profile", {}).get("id"))
-                self.assertEqual(15, len(profile.get("sourceData", {}).get("tables", [])))
+                self.assertEqual(16, len(profile.get("sourceData", {}).get("tables", [])))
                 self.assertIn(f'href="charaktere/{slug}.html"', index)
                 self.assertIn(f'profil.html?id={slug}', (ROOT / "charaktere" / f"{slug}.html").read_text(encoding="utf-8"))
                 self.assertIn('dornfels-story: automatisch-generiert output-sha256=', story)
