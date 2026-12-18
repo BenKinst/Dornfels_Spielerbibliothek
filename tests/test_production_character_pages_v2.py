@@ -222,6 +222,32 @@ class ProductionCharacterPageTests(unittest.TestCase):
             self.assertTrue({"Weitere Boni", "Weitere Mali", "Belastungsmalus", "Behinderungsmalus"}.issubset(modifier["headers"]), slug)
             self.assertTrue({"Grundwert", "Berufs-/Rassenbonus", "Individuelle Steigerungen"}.issubset(skills["headers"]), slug)
 
+    def test_skill_group_tooltips_show_rule_formula_with_current_attribute_values(self):
+        renderer = (ROOT / "assets" / "character-profile-renderer.js").read_text(encoding="utf-8")
+        self.assertIn('"Beweglichkeit": [', renderer)
+        self.assertIn('["AU", "Ausdauer"], ["GE", "Geschick/ Gewandtheit"], ["ST", "Stärke"]', renderer)
+        self.assertIn('"Wissen": [', renderer)
+        self.assertIn('["IQ", "Intelligenz"], ["IQ", "Intelligenz"], ["IT", "Intuition"]', renderer)
+        self.assertIn('"Beeinflussung": [', renderer)
+        self.assertIn('["IQ", "Intelligenz"], ["GE", "Geschick/ Gewandtheit"], ["ER", "Erscheinung"]', renderer)
+        self.assertIn('"Wahrnehmung": [', renderer)
+        self.assertIn('["AU", "Ausdauer"], ["IT", "Intuition"]', renderer)
+        self.assertIn('const formula = formulaParts.length', renderer)
+        self.assertIn('const modifierBreakdown = modifier', renderer)
+        self.assertIn('const groupTooltip = [formula, modifierBreakdown].filter(Boolean).join("\\n\\n")', renderer)
+        self.assertIn('bonusNode.dataset.tip = groupTooltip', renderer)
+
+        for slug in PROFILE_SLUGS:
+            profile = json.loads((ROOT / "content" / "character-data-v2" / f"{slug}.json").read_text(encoding="utf-8"))
+            tables = profile["sourceData"]["tables"]
+            properties = next(table for table in tables if table["section"] == ["B. Eigenschaften und Grundwerte"])
+            labels = {row["Eigenschaft"] for row in properties["rows"]}
+            with self.subTest(character=slug):
+                self.assertTrue({"Ausdauer", "Geschick/ Gewandtheit", "Stärke", "Intelligenz", "Intuition", "Erscheinung"}.issubset(labels))
+                modifiers = next(table for table in tables if table["section"] == ["C. Fertigkeiten", "Modifikatoren der Fertigkeitsgruppen"])
+                self.assertEqual({"Beweglichkeit", "Wissen", "Beeinflussung", "Wahrnehmung"},
+                                 {row["Fertigkeitsgruppe"] for row in modifiers["rows"]})
+
     def test_body_data_is_rendered_as_value_fields_between_size_and_reaction(self):
         renderer = (ROOT / "assets" / "character-profile-renderer.js").read_text(encoding="utf-8")
         self.assertIn('const bodyTable = findTable("A", label => label === "Körperdaten")', renderer)
