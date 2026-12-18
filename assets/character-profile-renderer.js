@@ -340,7 +340,9 @@
   function subAccordion(title, content, id, tooltip = "") {
     if (!content || !content.childNodes.length) return null;
     const section=el("section","subaccordion-item profile-subaccordion-item");
-    const button=el("button","subaccordion-trigger",title);
+    const button=el("button","subaccordion-trigger");
+    if (title instanceof Node) button.append(title);
+    else button.textContent = String(title);
     if (tooltip) { button.dataset.tip=tooltip; button.tabIndex=0; } 
     button.type="button"; button.setAttribute("aria-expanded","false"); button.setAttribute("aria-controls",id);
     const panel=el("div","subaccordion-panel"); panel.id=id; panel.hidden=true; panel.append(content);
@@ -746,11 +748,19 @@
         });
         const modifier = groupModifiers.get(groupName);
         const bonus = modifier && modifier["Gruppenbonus"];
-        const title = groupName + (bonus ? " · " + bonus : "");
         const groupTooltip = modifier
           ? sourceBreakdown(modifier, ["Weitere Boni", "Weitere Mali", "Belastungsmalus", "Behinderungsmalus"])
           : "";
-        addSub(skillNested, title, card, "profile-v2-skill-group-" + groupIndex++, groupTooltip);
+        const title = el("span", "skill-group-title");
+        title.append(document.createTextNode(groupName));
+        if (bonus) {
+          title.append(document.createTextNode(" · "));
+          const bonusNode = el("span", "skill-group-bonus", bonus);
+          if (groupTooltip) { bonusNode.dataset.tip = groupTooltip; bonusNode.tabIndex = 0; }
+          title.append(bonusNode);
+        }
+        const item = subAccordion(title, card, "profile-v2-skill-group-" + groupIndex++);
+        if (item) skillNested.append(item);
       });
     }
     const specializationTable = findTable("C", label => label === "Handwerksspezialisierungen");
