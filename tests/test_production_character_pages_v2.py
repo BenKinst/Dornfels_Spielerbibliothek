@@ -295,7 +295,7 @@ class ProductionCharacterPageTests(unittest.TestCase):
         self.assertIn('diceForCell: header => header === "Grundwert" ? "w10" : null', renderer)
         self.assertIn('columnOrder', renderer)
         self.assertIn('["Zauber", "Spruchstufe"]', renderer)
-        self.assertIn('dice === "w6" && header === "Schaden"', renderer)
+        self.assertIn('dice === "w6" && (header === "Schaden" || header === "Grundschaden")', renderer)
         self.assertIn('rawValueGrid(wealth, "Geldart", "Anzahl"', renderer)
         self.assertNotIn("profileDetails(", renderer)
 
