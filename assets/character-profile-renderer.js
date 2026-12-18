@@ -761,13 +761,22 @@
             ["AU", "Ausdauer"], ["IT", "Intuition"]
           ]
         };
-        const formulaParts = (groupFormulas[groupName] || []).map(([abbreviation, property]) => {
+        const formulaEntries = (groupFormulas[groupName] || []).map(([abbreviation, property]) => {
           const row = propertyTable?.rows.find(item => item["Eigenschaft"] === property);
           const value = row?.["Grundwert"];
-          return abbreviation + " (" + (value === undefined ? "?" : value) + ")";
+          const numericValue = value === undefined ? NaN : Number(String(value).replace(",", "."));
+          return {
+            part: abbreviation + " (" + (value === undefined ? "?" : value) + ")",
+            numericValue
+          };
         });
+        const formulaParts = formulaEntries.map(entry => entry.part);
+        const formulaResult = formulaEntries.length && formulaEntries.every(entry => Number.isFinite(entry.numericValue))
+          ? Math.floor(formulaEntries.reduce((sum, entry) => sum + entry.numericValue, 0) / formulaEntries.length - 10)
+          : null;
         const formula = formulaParts.length
-          ? "(" + formulaParts.join(" + ") + ") / " + formulaParts.length + " - 10"
+          ? "((" + formulaParts.join(" + ") + ") / " + formulaParts.length + " - 10) = " +
+            (formulaResult === null ? "?" : formulaResult)
           : "";
         const modifierBreakdown = modifier
           ? sourceBreakdown(modifier, ["Weitere Boni", "Weitere Mali", "Belastungsmalus", "Behinderungsmalus"])
