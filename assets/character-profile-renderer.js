@@ -85,10 +85,7 @@
       "E|Waffen|Zusätzliche A/P-Modifikatoren": "Weitere dokumentierte Modifikatoren auf Angriff (A) und Parade (P).",
       "E|Rüstungen|Behinderung Beweglichkeit": "Der dokumentierte Behinderungswert der Rüstung für Beweglichkeit.",
       "E|Rüstungen|Behinderung Gewandtheit": "Der dokumentierte Behinderungswert der Rüstung für Gewandtheit.",
-      "E|Sonstige Ausrüstung|Belastung je Stück": "Belastungspunkte je Stück; die Gesamtbelastung wird in der eigenen Spalte ausgewiesen.",
-      "E|Belastungsauswertung|Gesamtmalus GE": "Der in der Belastungsauswertung ausgewiesene Gesamtmalus GE.",
-      "E|Belastungsauswertung|Gesamtmalus BEW": "Der in der Belastungsauswertung ausgewiesene Gesamtmalus BEW.",
-      "E|Belastungsauswertung|Gesamtmalus A/P": "Der in der Belastungsauswertung ausgewiesene Gesamtmalus A/P."
+      "E|Sonstige Ausrüstung|Belastung je Stück": "Belastungspunkte je Stück; die Gesamtbelastung wird in der eigenen Spalte ausgewiesen."
     })
   });
   const STORY_RELEASE_PATTERN = /^\uFEFF?\s*<!--\s*dornfels-story:\s*freigegeben\s*-->\s*([\s\S]*\S)\s*$/i;
@@ -876,10 +873,6 @@
     }
     const armor = findTable("E", label => label === "Rüstungen");
     if (armor) addSub(equipmentNested, "Rüstung und Schutz", rawTableCard(armor, "", { hiddenColumns: ["Besonderheiten"], cellTooltip: (header, row) => tooltipFor(armor, row, header) }), "profile-v2-armor");
-    const burden = findTable("E", label => label === "Belastungsauswertung");
-    if (burden) addSub(equipmentNested, "Belastungsauswertung",
-      rawTableCard(burden, "", { cellTooltip: (header, row) => tooltipFor(burden, row, header) }),
-      "profile-v2-burden-assessment");
     const possessions = findTable("E", label => label === "Sonstige Ausrüstung");
     if (possessions) addSub(equipmentNested, "Besitz", rawTableCard(possessions, "", { cellTooltip: (header, row) => tooltipFor(possessions, row, header) }), "profile-v2-possessions");
     const wealth = findTable("E", label => label === "Vermögen");
