@@ -772,7 +772,7 @@
         const modifierBreakdown = modifier
           ? sourceBreakdown(modifier, ["Weitere Boni", "Weitere Mali", "Belastungsmalus", "Behinderungsmalus"])
           : "";
-        const groupTooltip = [formula, modifierBreakdown].filter(Boolean).join("\\n\\n");
+        const groupTooltip = [formula, modifierBreakdown].filter(Boolean).join("\n\n");
         const title = el("span", "skill-group-title");
         title.append(document.createTextNode(groupName));
         if (bonus) {
