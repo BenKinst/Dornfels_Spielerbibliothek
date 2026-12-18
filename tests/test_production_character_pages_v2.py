@@ -205,7 +205,7 @@ class ProductionCharacterPageTests(unittest.TestCase):
         renderer = (ROOT / "assets" / "character-profile-renderer.js").read_text(encoding="utf-8")
         self.assertIn('function subAccordion(title, content, id, tooltip = "")', renderer)
         self.assertIn('button.dataset.tip=tooltip', renderer)
-        self.assertIn('const groupTooltip = modifier', renderer)
+        self.assertIn('const groupTooltip = [formula, modifierBreakdown].filter(Boolean).join("\\n\\n")', renderer)
         self.assertIn('const groupFormulas = {', renderer)
         self.assertIn('"Beweglichkeit": [', renderer)
         self.assertIn('"Wissen": [', renderer)
