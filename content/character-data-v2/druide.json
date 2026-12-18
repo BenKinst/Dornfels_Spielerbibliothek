@@ -481,37 +481,40 @@
         ],
         "headers": [
           "Waffe",
-          "Angriff",
-          "Angriff (belastet)",
-          "Parade",
-          "Parade (belastet)",
-          "Schaden",
-          "Bruchfaktor",
-          "Belastung",
-          "Besonderheiten"
+          "Grund-A",
+          "Grund-P",
+          "Grundschaden",
+          "Attributsbonus A/P",
+          "Berufs-/Spezialbonus A/P",
+          "Schadensbonus Attribut",
+          "Schadensbonus Beruf/Spezial",
+          "Zusätzliche A/P-Modifikatoren",
+          "Belastung"
         ],
         "rows": [
           {
             "Waffe": "Einfaches Schwert",
-            "Angriff": "57 %",
-            "Angriff (belastet)": "51 %",
-            "Parade": "47 %",
-            "Parade (belastet)": "41 %",
-            "Schaden": "1W6+4",
-            "Bruchfaktor": "0",
-            "Belastung": "1",
-            "Besonderheiten": "Nicht vorhanden"
+            "Grund-A": "55",
+            "Grund-P": "45",
+            "Grundschaden": "1W6+4",
+            "Attributsbonus A/P": "+2/+2",
+            "Berufs-/Spezialbonus A/P": "–",
+            "Schadensbonus Attribut": "–",
+            "Schadensbonus Beruf/Spezial": "–",
+            "Zusätzliche A/P-Modifikatoren": "Belastungsstufe 1: GE-Bonus −1/−1; A/P −5/−5",
+            "Belastung": "1"
           },
           {
             "Waffe": "Faustkampf",
-            "Angriff": "57 %",
-            "Angriff (belastet)": "51 %",
-            "Parade": "7 %",
-            "Parade (belastet)": "1 %",
-            "Schaden": "1W6",
-            "Bruchfaktor": "Nicht vorhanden",
-            "Belastung": "0",
-            "Besonderheiten": "Nicht vorhanden"
+            "Grund-A": "55",
+            "Grund-P": "5",
+            "Grundschaden": "1W",
+            "Attributsbonus A/P": "+2/+2",
+            "Berufs-/Spezialbonus A/P": "–",
+            "Schadensbonus Attribut": "–",
+            "Schadensbonus Beruf/Spezial": "–",
+            "Zusätzliche A/P-Modifikatoren": "Belastungsstufe 1: GE-Bonus −1/−1; A/P −5/−5",
+            "Belastung": "0"
           }
         ]
       },
@@ -524,23 +527,23 @@
           "Rüstungsteil",
           "Rüstungsschutz",
           "Belastung",
-          "Behinderung",
-          "Besonderheiten"
+          "Behinderung Beweglichkeit",
+          "Behinderung Gewandtheit"
         ],
         "rows": [
           {
             "Rüstungsteil": "Kutte, grobe Wolle",
             "Rüstungsschutz": "1",
             "Belastung": "2",
-            "Behinderung": "Keine",
-            "Besonderheiten": "Nicht vorhanden"
+            "Behinderung Beweglichkeit": "0",
+            "Behinderung Gewandtheit": "0"
           },
           {
-            "Rüstungsteil": "Einfache Grundkleidung (Schuhe, Hose, Hemd)",
+            "Rüstungsteil": "Kleidung (einfach)",
             "Rüstungsschutz": "1",
             "Belastung": "0",
-            "Behinderung": "Keine",
-            "Besonderheiten": "Rüstungswert unabhängig vom Tragestatus"
+            "Behinderung Beweglichkeit": "0",
+            "Behinderung Gewandtheit": "0"
           }
         ]
       },
@@ -563,19 +566,19 @@
             "Gesamtbelastung": "1"
           },
           {
-            "Gegenstand": "Fackeln",
+            "Gegenstand": "Fackel",
             "Anzahl": "3",
             "Belastung je Stück": "0,1",
             "Gesamtbelastung": "0,3"
           },
           {
-            "Gegenstand": "Seil (15 m)",
+            "Gegenstand": "Seil, 15 Schritt",
             "Anzahl": "1",
             "Belastung je Stück": "1,5",
             "Gesamtbelastung": "1,5"
           },
           {
-            "Gegenstand": "Reiseproviant (7 Tagesrationen)",
+            "Gegenstand": "Proviant, 1 Person, 1 Tag",
             "Anzahl": "7",
             "Belastung je Stück": "1",
             "Gesamtbelastung": "7"
@@ -593,7 +596,7 @@
             "Gesamtbelastung": "0,1"
           },
           {
-            "Gegenstand": "Rucksack",
+            "Gegenstand": "Rucksack, Leder-, 15 Stein",
             "Anzahl": "1",
             "Belastung je Stück": "1",
             "Gesamtbelastung": "1"
@@ -630,6 +633,26 @@
             "Geldart": "Bronzemünzen",
             "Anzahl": "0",
             "Belastung": "0,00"
+          }
+        ]
+      },
+      {
+        "section": [
+          "E. Kampf und Ausrüstung",
+          "Belastungsauswertung"
+        ],
+        "headers": [
+          "Belastungsstufe",
+          "Gesamtmalus GE",
+          "Gesamtmalus BEW",
+          "Gesamtmalus A/P"
+        ],
+        "rows": [
+          {
+            "Belastungsstufe": "Stufe 1",
+            "Gesamtmalus GE": "−1",
+            "Gesamtmalus BEW": "−10",
+            "Gesamtmalus A/P": "−5"
           }
         ]
       },

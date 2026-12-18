@@ -489,59 +489,64 @@
         ],
         "headers": [
           "Waffe",
-          "Angriff",
-          "Angriff (belastet)",
-          "Parade",
-          "Parade (belastet)",
-          "Schaden",
-          "Bruchfaktor",
-          "Belastung",
-          "Besonderheiten"
+          "Grund-A",
+          "Grund-P",
+          "Grundschaden",
+          "Attributsbonus A/P",
+          "Berufs-/Spezialbonus A/P",
+          "Schadensbonus Attribut",
+          "Schadensbonus Beruf/Spezial",
+          "Zusätzliche A/P-Modifikatoren",
+          "Belastung"
         ],
         "rows": [
           {
             "Waffe": "Schwert",
-            "Angriff": "58 %",
-            "Angriff (belastet)": "58 %",
-            "Parade": "48 %",
-            "Parade (belastet)": "48 %",
-            "Schaden": "1W+5",
-            "Bruchfaktor": "0",
-            "Belastung": "1",
-            "Besonderheiten": "Nicht vorhanden"
+            "Grund-A": "55",
+            "Grund-P": "45",
+            "Grundschaden": "1W+4",
+            "Attributsbonus A/P": "+3/+3",
+            "Berufs-/Spezialbonus A/P": "–",
+            "Schadensbonus Attribut": "+1",
+            "Schadensbonus Beruf/Spezial": "–",
+            "Zusätzliche A/P-Modifikatoren": "–",
+            "Belastung": "1"
           },
           {
             "Waffe": "Großer Lederschild",
-            "Angriff": "8 %",
-            "Angriff (belastet)": "8 %",
-            "Parade": "63 %",
-            "Parade (belastet)": "63 %",
-            "Schaden": "1W+1",
-            "Bruchfaktor": "0",
-            "Belastung": "2",
-            "Besonderheiten": "Nicht vorhanden"
+            "Grund-A": "5",
+            "Grund-P": "60",
+            "Grundschaden": "1W",
+            "Attributsbonus A/P": "+3/+3",
+            "Berufs-/Spezialbonus A/P": "–",
+            "Schadensbonus Attribut": "+1",
+            "Schadensbonus Beruf/Spezial": "–",
+            "Zusätzliche A/P-Modifikatoren": "–",
+            "Belastung": "2"
           },
           {
             "Waffe": "Langbogen",
-            "Angriff": "66 %",
-            "Angriff (belastet)": "66 %",
-            "Parade": "16 %",
-            "Parade (belastet)": "16 %",
-            "Schaden": "1W+6",
-            "Bruchfaktor": "0",
-            "Belastung": "2",
-            "Besonderheiten": "Spezialwaffe Bögen"
+            "Grund-A": "60",
+            "Grund-P": "10",
+            "Grundschaden": "1W+4",
+            "Attributsbonus A/P": "+3/+3",
+            "Berufs-/Spezialbonus A/P": "+3/+3",
+            "Schadensbonus Attribut": "+1",
+            "Schadensbonus Beruf/Spezial": "+1",
+            "Zusätzliche A/P-Modifikatoren": "–",
+            "Belastung": "2"
           },
           {
             "Waffe": "Faustkampf",
-            "Angriff": "58 %",
-            "Angriff (belastet)": "58 %",
-            "Parade": "8 %",
-            "Parade (belastet)": "8 %",
-            "Schaden": "1W6",
-            "Bruchfaktor": "Nicht vorhanden",
-            "Belastung": "0",
-            "Besonderheiten": "Stärke +1 S"
+            "Grund-A": "55",
+            "Grund-P": "5",
+            "Grundschaden": "1W",
+            "Attributsbonus A/P": "+3/+3",
+            "Berufs-/Spezialbonus A/P": "–",
+            "Schadensbonus Attribut": "+1",
+            "Schadensbonus Beruf/Spezial": "–",
+            "Zusätzliche A/P-Modifikatoren": "–",
+            "Belastung": "0"
           }
         ]
       },
@@ -554,23 +559,23 @@
           "Rüstungsteil",
           "Rüstungsschutz",
           "Belastung",
-          "Behinderung",
-          "Besonderheiten"
+          "Behinderung Beweglichkeit",
+          "Behinderung Gewandtheit"
         ],
         "rows": [
           {
             "Rüstungsteil": "Kurzes Kettenhemd (Torso)",
             "Rüstungsschutz": "4",
             "Belastung": "4",
-            "Behinderung": "Beweglichkeit −10, Gewandtheit −1",
-            "Besonderheiten": "Einzige getragene Rüstung"
+            "Behinderung Beweglichkeit": "−10",
+            "Behinderung Gewandtheit": "−1"
           },
           {
-            "Rüstungsteil": "Einfache Grundkleidung (Schuhe, Hose, Hemd)",
+            "Rüstungsteil": "Kleidung (einfach)",
             "Rüstungsschutz": "1",
             "Belastung": "0",
-            "Behinderung": "Keine",
-            "Besonderheiten": "Rüstungswert unabhängig vom Tragestatus"
+            "Behinderung Beweglichkeit": "0",
+            "Behinderung Gewandtheit": "0"
           }
         ]
       },
@@ -593,19 +598,19 @@
             "Gesamtbelastung": "0,5"
           },
           {
-            "Gegenstand": "Fackeln",
+            "Gegenstand": "Fackel",
             "Anzahl": "2",
             "Belastung je Stück": "0,1",
             "Gesamtbelastung": "0,2"
           },
           {
-            "Gegenstand": "Hanfseil (15 m)",
+            "Gegenstand": "Seil, 15 Schritt",
             "Anzahl": "1",
             "Belastung je Stück": "1,5",
             "Gesamtbelastung": "1,5"
           },
           {
-            "Gegenstand": "Reiseproviant (7 Tagesrationen)",
+            "Gegenstand": "Proviant, 1 Person, 1 Tag",
             "Anzahl": "7",
             "Belastung je Stück": "1,0",
             "Gesamtbelastung": "7,0"
@@ -623,7 +628,7 @@
             "Gesamtbelastung": "1,0"
           },
           {
-            "Gegenstand": "Lederrucksack",
+            "Gegenstand": "Rucksack, Leder-, 15 Stein",
             "Anzahl": "1",
             "Belastung je Stück": "1,0",
             "Gesamtbelastung": "1,0"
@@ -666,6 +671,26 @@
             "Geldart": "Bronzemünzen",
             "Anzahl": "0",
             "Belastung": "0"
+          }
+        ]
+      },
+      {
+        "section": [
+          "E. Kampf und Ausrüstung",
+          "Belastungsauswertung"
+        ],
+        "headers": [
+          "Belastungsstufe",
+          "Gesamtmalus GE",
+          "Gesamtmalus BEW",
+          "Gesamtmalus A/P"
+        ],
+        "rows": [
+          {
+            "Belastungsstufe": "Keine (Stufe 0)",
+            "Gesamtmalus GE": "0",
+            "Gesamtmalus BEW": "0",
+            "Gesamtmalus A/P": "0"
           }
         ]
       },

@@ -481,48 +481,52 @@
         ],
         "headers": [
           "Waffe",
-          "Angriff",
-          "Angriff (belastet)",
-          "Parade",
-          "Parade (belastet)",
-          "Schaden",
-          "Bruchfaktor",
-          "Belastung",
-          "Besonderheiten"
+          "Grund-A",
+          "Grund-P",
+          "Grundschaden",
+          "Attributsbonus A/P",
+          "Berufs-/Spezialbonus A/P",
+          "Schadensbonus Attribut",
+          "Schadensbonus Beruf/Spezial",
+          "Zusätzliche A/P-Modifikatoren",
+          "Belastung"
         ],
         "rows": [
           {
             "Waffe": "Zauberstab",
-            "Angriff": "50 %",
-            "Angriff (belastet)": "44 %",
-            "Parade": "25 %",
-            "Parade (belastet)": "19 %",
-            "Schaden": "1W+2",
-            "Bruchfaktor": "0",
-            "Belastung": "1",
-            "Besonderheiten": "Fokus des Magiers"
+            "Grund-A": "48",
+            "Grund-P": "23",
+            "Grundschaden": "1W+2",
+            "Attributsbonus A/P": "+2/+2 (belastet +1/+1)",
+            "Berufs-/Spezialbonus A/P": "–",
+            "Schadensbonus Attribut": "–",
+            "Schadensbonus Beruf/Spezial": "–",
+            "Zusätzliche A/P-Modifikatoren": "–",
+            "Belastung": "1"
           },
           {
             "Waffe": "Schwert",
-            "Angriff": "57 %",
-            "Angriff (belastet)": "51 %",
-            "Parade": "47 %",
-            "Parade (belastet)": "41 %",
-            "Schaden": "1W+4",
-            "Bruchfaktor": "0",
-            "Belastung": "1",
-            "Besonderheiten": "Nicht vorhanden"
+            "Grund-A": "55",
+            "Grund-P": "45",
+            "Grundschaden": "1W+4",
+            "Attributsbonus A/P": "+2/+2 (belastet +1/+1)",
+            "Berufs-/Spezialbonus A/P": "–",
+            "Schadensbonus Attribut": "–",
+            "Schadensbonus Beruf/Spezial": "–",
+            "Zusätzliche A/P-Modifikatoren": "–",
+            "Belastung": "1"
           },
           {
             "Waffe": "Faustkampf",
-            "Angriff": "57 %",
-            "Angriff (belastet)": "51 %",
-            "Parade": "7 %",
-            "Parade (belastet)": "1 %",
-            "Schaden": "1W6",
-            "Bruchfaktor": "Nicht vorhanden",
-            "Belastung": "0",
-            "Besonderheiten": "Nicht vorhanden"
+            "Grund-A": "55",
+            "Grund-P": "5",
+            "Grundschaden": "1W",
+            "Attributsbonus A/P": "+2/+2 (belastet +1/+1)",
+            "Berufs-/Spezialbonus A/P": "–",
+            "Schadensbonus Attribut": "–",
+            "Schadensbonus Beruf/Spezial": "–",
+            "Zusätzliche A/P-Modifikatoren": "–",
+            "Belastung": "0"
           }
         ]
       },
@@ -535,23 +539,23 @@
           "Rüstungsteil",
           "Rüstungsschutz",
           "Belastung",
-          "Behinderung",
-          "Besonderheiten"
+          "Behinderung Beweglichkeit",
+          "Behinderung Gewandtheit"
         ],
         "rows": [
           {
             "Rüstungsteil": "Kutte, grobe Wolle",
             "Rüstungsschutz": "1",
             "Belastung": "2",
-            "Behinderung": "Keine",
-            "Besonderheiten": "Getragene Rüstung; Projektsonderregel: keine zusätzliche Behinderung"
+            "Behinderung Beweglichkeit": "0",
+            "Behinderung Gewandtheit": "0"
           },
           {
-            "Rüstungsteil": "Einfache Grundkleidung (Schuhe, Hose, Hemd)",
+            "Rüstungsteil": "Kleidung (einfach)",
             "Rüstungsschutz": "1",
             "Belastung": "0",
-            "Behinderung": "Keine",
-            "Besonderheiten": "Rüstungswert unabhängig vom Tragestatus"
+            "Behinderung Beweglichkeit": "0",
+            "Behinderung Gewandtheit": "0"
           }
         ]
       },
@@ -574,31 +578,31 @@
             "Gesamtbelastung": "0,60"
           },
           {
-            "Gegenstand": "Hanfseil",
+            "Gegenstand": "Seil, 15 Schritt",
             "Anzahl": "15 m",
-            "Belastung je Stück": "0,10 je m",
+            "Belastung je Stück": "0,10 je Schritt",
             "Gesamtbelastung": "1,50"
           },
           {
-            "Gegenstand": "Proviant",
-            "Anzahl": "7 Tagesrationen",
+            "Gegenstand": "Proviant, 1 Person, 1 Tag",
+            "Anzahl": "7",
             "Belastung je Stück": "1,00 je Tagesration",
             "Gesamtbelastung": "7,00"
           },
           {
-            "Gegenstand": "Wasserschlauch",
+            "Gegenstand": "Wasserschlauch, leer",
             "Anzahl": "1",
             "Belastung je Stück": "0,10",
             "Gesamtbelastung": "0,10"
           },
           {
-            "Gegenstand": "Wasser",
+            "Gegenstand": "Wasser (2 Tagesrationen)",
             "Anzahl": "2 Tagesrationen",
             "Belastung je Stück": "0,50 je Tagesration",
             "Gesamtbelastung": "1,00"
           },
           {
-            "Gegenstand": "Lederrucksack",
+            "Gegenstand": "Rucksack, Leder-, 15 Stein",
             "Anzahl": "1",
             "Belastung je Stück": "1,00",
             "Gesamtbelastung": "1,00"
@@ -635,6 +639,26 @@
             "Geldart": "Bronzemünzen",
             "Anzahl": "0",
             "Belastung": "0"
+          }
+        ]
+      },
+      {
+        "section": [
+          "E. Kampf und Ausrüstung",
+          "Belastungsauswertung"
+        ],
+        "headers": [
+          "Belastungsstufe",
+          "Gesamtmalus GE",
+          "Gesamtmalus BEW",
+          "Gesamtmalus A/P"
+        ],
+        "rows": [
+          {
+            "Belastungsstufe": "1",
+            "Gesamtmalus GE": "−1",
+            "Gesamtmalus BEW": "−10",
+            "Gesamtmalus A/P": "−5"
           }
         ]
       },
