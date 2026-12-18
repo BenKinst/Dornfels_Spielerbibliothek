@@ -778,15 +778,25 @@
           ? "((" + formulaParts.join(" + ") + ") / " + formulaParts.length + " - 10) = " +
             (formulaResult === null ? "?" : formulaResult)
           : "";
+        const modifierFields = ["Weitere Boni", "Weitere Mali", "Belastungsmalus", "Behinderungsmalus"];
+        const numericModifier = value => {
+          const match = String(value ?? "").trim().replace(/[−–]/g, "-").match(/^([+-]?\s*\d+(?:[.,]\d+)?)/);
+          return match ? Number(match[1].replace(/\s+/g, "").replace(",", ".")) : NaN;
+        };
+        const modifierValues = modifierFields.map(field => numericModifier(modifier?.[field]));
+        const groupEndValue = formulaResult !== null && modifierValues.every(Number.isFinite)
+          ? formulaResult + modifierValues.reduce((sum, value) => sum + value, 0)
+          : null;
+        const displayedBonus = groupEndValue === null ? "?" : (groupEndValue > 0 ? "+" : "") + groupEndValue;
         const modifierBreakdown = modifier
-          ? sourceBreakdown(modifier, ["Weitere Boni", "Weitere Mali", "Belastungsmalus", "Behinderungsmalus"])
+          ? sourceBreakdown(modifier, modifierFields)
           : "";
         const groupTooltip = [formula, modifierBreakdown].filter(Boolean).join("\n\n");
         const title = el("span", "skill-group-title");
         title.append(document.createTextNode(groupName));
         if (bonus) {
           title.append(document.createTextNode(" · "));
-          const bonusNode = el("span", "skill-group-bonus", bonus);
+          const bonusNode = el("span", "skill-group-bonus", displayedBonus);
           if (groupTooltip) { bonusNode.dataset.tip = groupTooltip; bonusNode.tabIndex = 0; }
           title.append(bonusNode);
         }

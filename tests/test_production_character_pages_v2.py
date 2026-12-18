@@ -217,8 +217,12 @@ class ProductionCharacterPageTests(unittest.TestCase):
         self.assertIn('"((" + formulaParts.join(" + ") + ") / " + formulaParts.length + " - 10) = "', renderer)
         self.assertIn('(formulaResult === null ? "?" : formulaResult)', renderer)
         self.assertIn('const modifierBreakdown = modifier', renderer)
-        self.assertIn('sourceBreakdown(modifier, ["Weitere Boni", "Weitere Mali", "Belastungsmalus", "Behinderungsmalus"])', renderer)
-        self.assertIn('const bonusNode = el("span", "skill-group-bonus", bonus)', renderer)
+        self.assertIn('sourceBreakdown(modifier, modifierFields)', renderer)
+        self.assertIn('const numericModifier = value => {', renderer)
+        self.assertIn('const groupEndValue = formulaResult !== null && modifierValues.every(Number.isFinite)', renderer)
+        self.assertIn('formulaResult + modifierValues.reduce((sum, value) => sum + value, 0)', renderer)
+        self.assertIn('const displayedBonus = groupEndValue === null ? "?" : (groupEndValue > 0 ? "+" : "") + groupEndValue', renderer)
+        self.assertIn('const bonusNode = el("span", "skill-group-bonus", displayedBonus)', renderer)
         self.assertIn('bonusNode.dataset.tip = groupTooltip', renderer)
         self.assertIn('const item = subAccordion(title, card, "profile-v2-skill-group-" + groupIndex++)', renderer)
         self.assertNotIn('groupIndex++, groupTooltip)', renderer)
@@ -260,6 +264,26 @@ class ProductionCharacterPageTests(unittest.TestCase):
                 modifiers = next(table for table in tables if table["section"] == ["C. Fertigkeiten", "Modifikatoren der Fertigkeitsgruppen"])
                 self.assertEqual({"Beweglichkeit", "Wissen", "Beeinflussung", "Wahrnehmung"},
                                  {row["Fertigkeitsgruppe"] for row in modifiers["rows"]})
+                import re
+                def numeric(value):
+                    match = re.match(r"^([+\-−–]?\s*\d+(?:[.,]\d+)?)", str(value).strip())
+                    self.assertIsNotNone(match, f"Nichtnumerischer Gruppenmodifikator: {value!r}")
+                    return float(match.group(1).replace("−", "-").replace("–", "-").replace(",", ".").replace(" ", ""))
+                for row in modifiers["rows"]:
+                    with self.subTest(character=slug, group=row["Fertigkeitsgruppe"]):
+                        property_map = {item["Eigenschaft"]: numeric(item["Grundwert"]) for item in properties["rows"] if item["Eigenschaft"] in {"Ausdauer", "Geschick/ Gewandtheit", "Stärke", "Intelligenz", "Intuition", "Erscheinung"}}
+                        formulas = {
+                            "Beweglichkeit": [property_map["Ausdauer"], property_map["Geschick/ Gewandtheit"], property_map["Stärke"]],
+                            "Wissen": [property_map["Intelligenz"], property_map["Intelligenz"], property_map["Intuition"]],
+                            "Beeinflussung": [property_map["Intelligenz"], property_map["Geschick/ Gewandtheit"], property_map["Erscheinung"]],
+                            "Wahrnehmung": [property_map["Ausdauer"], property_map["Intuition"]],
+                        }
+                        base = (sum(formulas[row["Fertigkeitsgruppe"]]) / len(formulas[row["Fertigkeitsgruppe"]])) - 10
+                        base = base // 1
+                        end_value = int(base) + sum(int(numeric(row[field])) for field in ("Weitere Boni", "Weitere Mali", "Belastungsmalus", "Behinderungsmalus"))
+                        self.assertIsInstance(end_value, int)
+                        if slug == "druide" and row["Fertigkeitsgruppe"] == "Beweglichkeit":
+                            self.assertEqual(-9, end_value)
 
     def test_body_data_is_rendered_as_value_fields_between_size_and_reaction(self):
         renderer = (ROOT / "assets" / "character-profile-renderer.js").read_text(encoding="utf-8")
