@@ -502,10 +502,18 @@ class ProductionCharacterPageTests(unittest.TestCase):
 
     def test_v2_equipment_renderer_uses_current_weapon_and_armor_columns_without_rendering_burden_assessment(self):
         renderer = (ROOT / "assets" / "character-profile-renderer.js").read_text(encoding="utf-8")
-        self.assertIn('"Grund-A": "w10"', renderer)
-        self.assertIn('"Grund-P": "w10"', renderer)
-        self.assertIn('"Grundschaden": "w6"', renderer)
-        self.assertIn('header === "Grundschaden"', renderer)
+        self.assertIn('const weaponPair = value =>', renderer)
+        self.assertIn('const extra = value =>', renderer)
+        self.assertIn('const attackCommon = common("attack", "loadedAttack")', renderer)
+        self.assertIn('const parryCommon = common("parry", "loadedParry")', renderer)
+        self.assertIn('renderHeader: label => label === "Attacke"', renderer)
+        self.assertIn('renderCell, wideFirst: true', renderer)
+        self.assertIn('appendW10Pair(cell, SHARED_TOOLTIPS.dice.attackParry)', renderer)
+        self.assertIn('bonus.dataset.tip = data.tip', renderer)
+        self.assertIn('bonus.dataset.tip = data.tip; bonus.tabIndex = 0', renderer)
+        self.assertIn('const attackLoaded = number(row["Grund-A"])', renderer)
+        self.assertIn('const parryLoaded = number(row["Grund-P"])', renderer)
+        self.assertNotIn('hiddenColumns: ["Besonderheiten"]', renderer[renderer.index('const weapons = findTable("E"'):renderer.index('const armor = findTable("E"')])
         self.assertNotIn('label === "Belastungsauswertung"', renderer)
         self.assertNotIn('"profile-v2-burden-assessment"', renderer)
         self.assertNotIn('"E|Belastungsauswertung|', renderer)
@@ -536,6 +544,29 @@ class ProductionCharacterPageTests(unittest.TestCase):
                 )
                 with self.subTest(character=slug, table=label):
                     self.assertTrue(required_headers.issubset(set(table["headers"])))
+
+    def test_weapon_table_uses_four_summary_columns_and_keeps_source_breakdowns_on_bonuses(self):
+        renderer = (ROOT / "assets" / "character-profile-renderer.js").read_text(encoding="utf-8")
+        start = renderer.index('const weapons = findTable("E"')
+        end = renderer.index('const armor = findTable("E"', start)
+        weapon_renderer = renderer[start:end]
+        for column in ('"Waffe"', '"Attacke"', '"Parade"', '"Schaden"', '"Belastung"'):
+            self.assertIn(column, weapon_renderer)
+        for hidden_source_column in ('"Attributsbonus A/P"', '"Berufs-/Spezialbonus A/P"',
+                                     '"Schadensbonus Attribut"', '"Schadensbonus Beruf/Spezial"',
+                                     '"Zusätzliche A/P-Modifikatoren"'):
+            self.assertNotIn(hidden_source_column + '",', weapon_renderer)
+        self.assertIn('Überlebensinstinkt', json.dumps(json.loads(
+            (ROOT / "content" / "character-data-v2" / "heiler.json").read_text(encoding="utf-8")
+        )["sourceData"]["tables"], ensure_ascii=False))
+        self.assertIn('Lederrüstung', json.dumps(json.loads(
+            (ROOT / "content" / "character-data-v2" / "dieb.json").read_text(encoding="utf-8")
+        )["sourceData"]["tables"], ensure_ascii=False))
+        self.assertIn('Langbogen', json.dumps(json.loads(
+            (ROOT / "content" / "character-data-v2" / "waldlaeufer.json").read_text(encoding="utf-8")
+        )["sourceData"]["tables"], ensure_ascii=False))
+        self.assertIn('data.tip; bonus.tabIndex = 0', weapon_renderer)
+        self.assertIn('Nicht ausgewertet:', weapon_renderer)
 
     def test_archived_zauberer_tooltips_are_preserved_and_mapped_without_changing_source_rows(self):
         archived = json.loads((ROOT / "_Archiv" / "content" / "zauberer.json").read_text(encoding="utf-8"))
