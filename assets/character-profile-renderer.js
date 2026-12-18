@@ -1,4 +1,4 @@
-/* JSON/Markdown-Profilrenderer. Keine Regelwerte berechnen oder ergänzen. */
+/* JSON/Markdown-Profilrenderer. Führt ausschließlich quellenbelegte, deterministische Zusammenführungen aus. */
 (() => {
   "use strict";
   const page = document.querySelector("[data-profile-root], [data-profile-src]");
@@ -446,8 +446,11 @@
     const head = document.createElement("thead");
     const headerRow = document.createElement("tr");
     headers.forEach(label => {
-      const th = el("th", "", label);
+      const th = document.createElement("th");
       th.scope = "col";
+      const customHeader = options.renderHeader ? options.renderHeader(label) : null;
+      if (customHeader) th.append(customHeader);
+      else th.textContent = options.headerLabels && options.headerLabels[label] || label;
       const tip = options.headerTooltips && options.headerTooltips[label];
       if (tip) { th.dataset.tip = tip; th.tabIndex = 0; }
       headerRow.append(th);
@@ -904,22 +907,121 @@
     const equipmentNested = el("div", "nested-accordion");
     const weapons = findTable("E", label => label === "Waffen");
     if (weapons) {
-      addSub(equipmentNested, "Waffen", rawTableCard(weapons, "", {
-        hiddenColumns: ["Besonderheiten"],
-        diceColumns: {
-          "Grund-A": "w10",
-          "Grund-P": "w10",
-          "Grundschaden": "w6",
-          // Alte Spaltennamen bleiben für die Schema-v1-Testseiten unterstützt.
-          "Angriff": "w10",
-          "Angriff (belastet)": "w10",
-          "Parade": "w10",
-          "Parade (belastet)": "w10",
-          "Schaden": "w6"
-        },
-        w10Tooltip: SHARED_TOOLTIPS.dice.attackParry,
-        cellTooltip: (header, row) => tooltipFor(weapons, row, header),
-        wideFirst: true
+      const number = value => {
+        const match = String(value ?? "").replace(/[−–]/g, "-").match(/[+-]?\s*\d+(?:[.,]\d+)?/);
+        return match ? Number(match[0].replace(/\s+/g, "").replace(",", ".")) : 0;
+      };
+      const pair = value => {
+        const text = String(value ?? "").replace(/[−–]/g, "-");
+        const match = text.match(/([+-]?\s*\d+(?:[.,]\d+)?)\s*\/\s*([+-]?\s*\d+(?:[.,]\d+)?)/);
+        if (!match) return { attack: 0, parry: 0, loadedAttack: null, loadedParry: null };
+        const loaded = text.match(/belastet\s*([+-]?\s*\d+(?:[.,]\d+)?)\s*\/\s*([+-]?\s*\d+(?:[.,]\d+)?)/i);
+        return { attack: number(match[1]), parry: number(match[2]),
+          loadedAttack: loaded ? number(loaded[1]) : null, loadedParry: loaded ? number(loaded[2]) : null };
+      };
+      const extra = value => {
+        const result = { attack: 0, parry: 0, loadedAttack: 0, loadedParry: 0, details: [] };
+        const text = String(value || "").trim();
+        if (!text || /^(nicht vorhanden|—)$/i.test(text)) return result;
+        text.split(/;\s*/).forEach(part => {
+          const match = part.match(/([+-]?\s*\d+(?:[.,]\d+)?)\s*\/\s*([+-]?\s*\d+(?:[.,]\d+)?)/);
+          if (match) {
+            const a = number(match[1]), p = number(match[2]);
+            result.attack += a; result.parry += p;
+            result.loadedAttack += a; result.loadedParry += p;
+            result.details.push(part.trim());
+          } else {
+            const a = part.match(/(?:attacke|angriff)\s*([+-]\s*\d+)/i);
+            const p = part.match(/parade\s*([+-]\s*\d+)/i);
+            if (a || p) {
+              if (a) { result.attack += number(a[1]); result.loadedAttack += number(a[1]); }
+              if (p) { result.parry += number(p[1]); result.loadedParry += number(p[1]); }
+              result.details.push(part.trim());
+            } else result.details.push("Nicht ausgewertet: " + part.trim());
+          }
+        });
+        return result;
+      };
+      const rows = weapons.rows;
+      const attrs = rows.map(row => pair(row["Attributsbonus A/P"]));
+      const professions = rows.map(row => pair(row["Berufs-/Spezialbonus A/P"]));
+      const common = (key, loadedKey) => {
+        const attr = attrs[0]?.[key] || 0;
+        const profs = professions.map(item => item[key]);
+        const prof = profs.length && profs.every(value => value === profs[0]) ? profs[0] : 0;
+        const loadedAttr = attrs[0]?.[loadedKey] ?? attr;
+        const loadedProfs = professions.map(item => item[loadedKey] ?? item[key]);
+        const loadedProf = loadedProfs.length && loadedProfs.every(value => value === loadedProfs[0]) ? loadedProfs[0] : 0;
+        return { value: attr + prof, loaded: loadedAttr + loadedProf };
+      };
+      const attackCommon = common("attack", "loadedAttack");
+      const parryCommon = common("parry", "loadedParry");
+      const damage = row => number(row["Schadensbonus Attribut"]) + number(row["Schadensbonus Beruf/Spezial"]);
+      const damageValues = rows.map(damage);
+      const damageCommon = damageValues.length && damageValues.every(value => value === damageValues[0]) ? damageValues[0] : 0;
+      const fmt = value => (value > 0 ? "+" : "") + value;
+      const header = (label, values, tooltip) => {
+        const node = el("span", "weapon-header-label", label + " ");
+        const bonus = el("span", "weapon-total-bonus", fmt(values.value) +
+          (values.loaded !== values.value ? " (" + fmt(values.loaded) + ")" : ""));
+        bonus.dataset.tip = tooltip; bonus.tabIndex = 0; node.append(bonus);
+        return node;
+      };
+      const view = { headers: ["Waffe", "Attacke", "Parade", "Schaden", "Belastung"], rows: rows.map((row, i) => {
+        const extraValues = extra(row["Zusätzliche A/P-Modifikatoren"]);
+        const a = attrs[i], p = professions[i];
+        const attackLoaded = number(row["Grund-A"]) + (a.loadedAttack ?? a.attack) +
+          (p.loadedAttack ?? p.attack) + extraValues.loadedAttack;
+        const parryLoaded = number(row["Grund-P"]) + (a.loadedParry ?? a.parry) +
+          (p.loadedParry ?? p.parry) + extraValues.loadedParry;
+        const attackSpecific = p.attack + extraValues.attack - (attackCommon.value - a.attack);
+        const parrySpecific = p.parry + extraValues.parry - (parryCommon.value - a.parry);
+        const attackTip = ["Attribut: " + fmt(a.attack), "Beruf/Spezial: " + fmt(p.attack), ...extraValues.details].join("; ");
+        const parryTip = ["Attribut: " + fmt(a.parry), "Beruf/Spezial: " + fmt(p.parry), ...extraValues.details].join("; ");
+        return { ...row,
+          __attack: { base: row["Grund-A"], loaded: attackLoaded, specific: attackSpecific, tip: attackTip },
+          __parry: { base: row["Grund-P"], loaded: parryLoaded, specific: parrySpecific, tip: parryTip },
+          __damage: { base: row["Grundschaden"], bonus: damage(row),
+            tip: "Attribut: " + (row["Schadensbonus Attribut"] || "0") + "; Beruf/Spezial: " + (row["Schadensbonus Beruf/Spezial"] || "0") }
+        };
+      }) };
+      const renderCell = (key, row) => {
+        if (key === "Attacke" || key === "Parade") {
+          const data = key === "Attacke" ? row.__attack : row.__parry;
+          const cell = el("span", "weapon-final-value");
+          cell.append(el("span", "", data.base));
+          if (data.specific) {
+            const bonus = el("span", "weapon-row-bonus", " " + fmt(data.specific));
+            bonus.dataset.tip = data.tip; bonus.tabIndex = 0; cell.append(bonus);
+          }
+          cell.append(document.createTextNode(" (" + data.loaded + ")"));
+          appendW10Pair(cell, SHARED_TOOLTIPS.dice.attackParry);
+          return cell;
+        }
+        if (key === "Schaden") {
+          const data = row.__damage, cell = el("span", "weapon-final-value");
+          const match = /^(\d+)W(?:6)?([+-]\s*\d+)?$/i.exec(String(data.base).trim());
+          if (match) {
+            cell.append(document.createTextNode(match[1]));
+            appendDiceImage(cell, "w6", "W6");
+            if (match[2]) cell.append(document.createTextNode(" " + match[2].replace(/\s+/g, " ")));
+          } else cell.append(document.createTextNode(String(data.base)));
+          if (data.bonus) {
+            const bonus = el("span", "weapon-row-bonus", " " + fmt(data.bonus));
+            bonus.dataset.tip = data.tip; bonus.tabIndex = 0; cell.append(bonus);
+          }
+          return cell;
+        }
+        return null;
+      };
+      addSub(equipmentNested, "Waffen", rawTableCard(view, "", {
+        renderHeader: label => label === "Attacke" ? header(label, attackCommon,
+          "Gemeinsamer Attributs- und Berufs-/Spezialbonus für Attacke.")
+          : label === "Parade" ? header(label, parryCommon,
+            "Gemeinsamer Attributs- und Berufs-/Spezialbonus für Parade.")
+          : label === "Schaden" ? header(label, { value: damageCommon, loaded: damageCommon },
+            "Gemeinsamer Schadensbonus aus Attribut und Beruf/Spezial.") : null,
+        renderCell, wideFirst: true
       }), "profile-v2-weapons");
     }
     const armor = findTable("E", label => label === "Rüstungen");
