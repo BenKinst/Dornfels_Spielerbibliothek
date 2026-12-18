@@ -135,7 +135,7 @@
           {
             "Eigenschaft": "Reaktion",
             "Grundwert": "14",
-            "Weitere Boni": "0",
+            "Weitere Boni": "+1 (Innere Stärke)",
             "Weitere Mali": "0",
             "Belastungsmalus": "0",
             "Behinderungsmalus": "0"
@@ -158,11 +158,11 @@
           },
           {
             "Eigenschaft": "Bewegungsreichweite",
-            "Grundwert": "107,80 m/min",
+            "Grundwert": "107,80 m/min; 17,97 m/KR",
             "Weitere Boni": "0",
             "Weitere Mali": "0",
             "Belastungsmalus": "0",
-            "Behinderungsmalus": "0"
+            "Behinderungsmalus": "−9,24 m/min; −1,54 m/KR"
           },
           {
             "Eigenschaft": "Tragkraft",
@@ -211,7 +211,7 @@
           {
             "Fertigkeitsgruppe": "Beweglichkeit",
             "Gruppenbonus": "+5",
-            "Weitere Boni": "+3",
+            "Weitere Boni": "+3 (Kriegerbonus)",
             "Weitere Mali": "0",
             "Belastungsmalus": "0",
             "Behinderungsmalus": "−10"
@@ -235,7 +235,7 @@
           {
             "Fertigkeitsgruppe": "Wahrnehmung",
             "Gruppenbonus": "+2",
-            "Weitere Boni": "+10 in Höhlen/Stollen (Orientierung)",
+            "Weitere Boni": "0",
             "Weitere Mali": "0",
             "Belastungsmalus": "0",
             "Behinderungsmalus": "0"
@@ -452,10 +452,10 @@
         ],
         "rows": [
           {
-            "Spezialisierung": "Nicht vorhanden",
-            "Handwerksgrundwert": "Nicht vorhanden",
-            "Spezialisierungsbonus": "Nicht vorhanden",
-            "Endwert": "Nicht vorhanden"
+            "Spezialisierung": "–",
+            "Handwerksgrundwert": "–",
+            "Spezialisierungsbonus": "–",
+            "Endwert": "–"
           }
         ]
       },
@@ -489,37 +489,40 @@
         ],
         "headers": [
           "Waffe",
-          "Angriff",
-          "Angriff (belastet)",
-          "Parade",
-          "Parade (belastet)",
-          "Schaden",
-          "Bruchfaktor",
-          "Belastung",
-          "Besonderheiten"
+          "Grund-A",
+          "Grund-P",
+          "Grundschaden",
+          "Attributsbonus A/P",
+          "Berufs-/Spezialbonus A/P",
+          "Schadensbonus Attribut",
+          "Schadensbonus Beruf/Spezial",
+          "Zusätzliche A/P-Modifikatoren",
+          "Belastung"
         ],
         "rows": [
           {
             "Waffe": "Zwergenzweihänder",
-            "Angriff": "51 %",
-            "Angriff (belastet)": "51 %",
-            "Parade": "21 %",
-            "Parade (belastet)": "21 %",
-            "Schaden": "2W + 8",
-            "Bruchfaktor": "0",
-            "Belastung": "3",
-            "Besonderheiten": "Spezialwaffe; zusätzlicher nichtmagischer A-Slash"
+            "Grund-A": "45",
+            "Grund-P": "15",
+            "Grundschaden": "2W+5",
+            "Attributsbonus A/P": "+3/+3",
+            "Berufs-/Spezialbonus A/P": "+3/+3 (Zweihandbonus)",
+            "Schadensbonus Attribut": "+1",
+            "Schadensbonus Beruf/Spezial": "+2 (Zweihandbonus)",
+            "Zusätzliche A/P-Modifikatoren": "Kettenhemd: GE-Bonus −1/−1",
+            "Belastung": "3"
           },
           {
             "Waffe": "Faustkampf",
-            "Angriff": "58 %",
-            "Angriff (belastet)": "57 %",
-            "Parade": "8 %",
-            "Parade (belastet)": "7 %",
-            "Schaden": "1W6",
-            "Bruchfaktor": "Nicht vorhanden",
-            "Belastung": "0",
-            "Besonderheiten": "Stärke +1 S; Beruf +1 S; Umwerfend + Mördertraining"
+            "Grund-A": "55",
+            "Grund-P": "5",
+            "Grundschaden": "1W",
+            "Attributsbonus A/P": "+3/+3",
+            "Berufs-/Spezialbonus A/P": "–",
+            "Schadensbonus Attribut": "+1",
+            "Schadensbonus Beruf/Spezial": "+1 (Krieger)",
+            "Zusätzliche A/P-Modifikatoren": "Kettenhemd: GE-Bonus −1/−1",
+            "Belastung": "0"
           }
         ]
       },
@@ -532,23 +535,23 @@
           "Rüstungsteil",
           "Rüstungsschutz",
           "Belastung",
-          "Behinderung",
-          "Besonderheiten"
+          "Behinderung Beweglichkeit",
+          "Behinderung Gewandtheit"
         ],
         "rows": [
           {
             "Rüstungsteil": "Kettenhemd, kurz",
             "Rüstungsschutz": "4",
             "Belastung": "4",
-            "Behinderung": "Beweglichkeit −10; Gewandtheit −1",
-            "Besonderheiten": "Schnelles Sprinten nicht möglich; Ausdauerproben gemäß Kettenrüstungsregel erschwert (Au-Probe/Runde × ½)"
+            "Behinderung Beweglichkeit": "−10",
+            "Behinderung Gewandtheit": "−1"
           },
           {
-            "Rüstungsteil": "Einfache Grundkleidung (Schuhe, Hose, Hemd)",
+            "Rüstungsteil": "Kleidung (einfach)",
             "Rüstungsschutz": "1",
             "Belastung": "0",
-            "Behinderung": "Keine",
-            "Besonderheiten": "Rüstungswert unabhängig vom Tragestatus"
+            "Behinderung Beweglichkeit": "0",
+            "Behinderung Gewandtheit": "0"
           }
         ]
       },
@@ -571,20 +574,20 @@
             "Gesamtbelastung": "0,50"
           },
           {
-            "Gegenstand": "Fackeln",
+            "Gegenstand": "Fackel",
             "Anzahl": "4",
             "Belastung je Stück": "0,10",
             "Gesamtbelastung": "0,40"
           },
           {
-            "Gegenstand": "Hanfseil (15 m)",
+            "Gegenstand": "Seil, 15 Schritt",
             "Anzahl": "15 m",
             "Belastung je Stück": "0,10 je Schritt",
             "Gesamtbelastung": "1,50"
           },
           {
-            "Gegenstand": "Reiseproviant",
-            "Anzahl": "7 Tagesrationen",
+            "Gegenstand": "Proviant, 1 Person, 1 Tag",
+            "Anzahl": "7",
             "Belastung je Stück": "1,00",
             "Gesamtbelastung": "7,00"
           },
@@ -595,13 +598,13 @@
             "Gesamtbelastung": "0,10"
           },
           {
-            "Gegenstand": "Wasser",
+            "Gegenstand": "Wasser (2 Tagesrationen)",
             "Anzahl": "2 Tagesrationen",
             "Belastung je Stück": "0,50",
             "Gesamtbelastung": "1,00"
           },
           {
-            "Gegenstand": "Leder-Rucksack",
+            "Gegenstand": "Rucksack, Leder-, 15 Stein",
             "Anzahl": "1",
             "Belastung je Stück": "1,00",
             "Gesamtbelastung": "1,00"
@@ -643,6 +646,26 @@
       },
       {
         "section": [
+          "E. Kampf und Ausrüstung",
+          "Belastungsauswertung"
+        ],
+        "headers": [
+          "Belastungsstufe",
+          "Gesamtmalus GE",
+          "Gesamtmalus BEW",
+          "Gesamtmalus A/P"
+        ],
+        "rows": [
+          {
+            "Belastungsstufe": "Keine",
+            "Gesamtmalus GE": "0",
+            "Gesamtmalus BEW": "0",
+            "Gesamtmalus A/P": "0"
+          }
+        ]
+      },
+      {
+        "section": [
           "F. Magie",
           "Magische Fertigkeiten"
         ],
@@ -657,7 +680,7 @@
           },
           {
             "Fertigkeit": "Gegenzauber",
-            "Wert": "Nicht vorhanden"
+            "Wert": "–"
           }
         ]
       },
