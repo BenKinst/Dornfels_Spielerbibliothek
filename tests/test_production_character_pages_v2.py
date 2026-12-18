@@ -346,9 +346,8 @@ class ProductionCharacterPageTests(unittest.TestCase):
     def test_renderer_restores_contextual_dice_and_source_breakdown_tooltips(self):
         renderer = (ROOT / "assets" / "character-profile-renderer.js").read_text(encoding="utf-8")
         self.assertIn("function appendDiceImage", renderer)
-        self.assertIn('"Angriff": "w10"', renderer)
-        self.assertIn('"Parade": "w10"', renderer)
-        self.assertIn('"Schaden": "w6"', renderer)
+        self.assertIn('appendW10Pair(cell, SHARED_TOOLTIPS.dice.attackParry)', renderer)
+        self.assertIn('appendDiceImage(cell, "w6", "W6")', renderer)
         self.assertIn('primary.includes(row["Eigenschaft"]) || row["Eigenschaft"] === "Ausweichen"', renderer)
         self.assertIn('row["Eigenschaft"] === "Initiative") return "w6"', renderer)
         self.assertIn("sourceBreakdown(row", renderer)
@@ -626,7 +625,7 @@ class ProductionCharacterPageTests(unittest.TestCase):
     def test_equipment_tables_hide_besonderheiten_column(self):
         renderer = (ROOT / "assets" / "character-profile-renderer.js").read_text(encoding="utf-8")
         self.assertIn('hiddenColumns: ["Besonderheiten"]', renderer)
-        self.assertEqual(2, renderer.count('hiddenColumns: ["Besonderheiten"]'))
+        self.assertEqual(1, renderer.count('hiddenColumns: ["Besonderheiten"]'))
         self.assertIn('const visibleHeaders = sourceTable.headers.filter(header => !(options.hiddenColumns || []).includes(header));', renderer)
 
 if __name__ == "__main__":
