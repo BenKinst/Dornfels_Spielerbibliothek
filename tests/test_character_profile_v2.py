@@ -42,7 +42,7 @@ class CharacterProfileV2SchemaTests(unittest.TestCase):
         for path in self.profiles:
             data = json.loads(path.read_text(encoding="utf-8"))
             with self.subTest(profile=path.name):
-                self.assertEqual(15, len(data["sourceData"]["tables"]))
+                self.assertEqual(16, len(data["sourceData"]["tables"]))
                 for table in data["sourceData"]["tables"]:
                     expected = set(table["headers"])
                     for row in table["rows"]:
