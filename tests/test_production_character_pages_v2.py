@@ -432,14 +432,15 @@ class ProductionCharacterPageTests(unittest.TestCase):
                         f"Spalte {field!r} fehlt für {key}",
                     )
 
-    def test_v2_equipment_renderer_uses_the_current_weapon_armor_and_burden_columns(self):
+    def test_v2_equipment_renderer_uses_current_weapon_and_armor_columns_without_rendering_burden_assessment(self):
         renderer = (ROOT / "assets" / "character-profile-renderer.js").read_text(encoding="utf-8")
         self.assertIn('"Grund-A": "w10"', renderer)
         self.assertIn('"Grund-P": "w10"', renderer)
         self.assertIn('"Grundschaden": "w6"', renderer)
         self.assertIn('header === "Grundschaden"', renderer)
-        self.assertIn('label === "Belastungsauswertung"', renderer)
-        self.assertIn('"profile-v2-burden-assessment"', renderer)
+        self.assertNotIn('label === "Belastungsauswertung"', renderer)
+        self.assertNotIn('"profile-v2-burden-assessment"', renderer)
+        self.assertNotIn('"E|Belastungsauswertung|', renderer)
 
         expected_columns = {
             "Waffen": {
@@ -450,14 +451,16 @@ class ProductionCharacterPageTests(unittest.TestCase):
             "Rüstungen": {
                 "Rüstungsteil", "Rüstungsschutz", "Belastung",
                 "Behinderung Beweglichkeit", "Behinderung Gewandtheit"
-            },
-            "Belastungsauswertung": {
-                "Belastungsstufe", "Gesamtmalus GE", "Gesamtmalus BEW", "Gesamtmalus A/P"
             }
         }
         for slug in PROFILE_SLUGS:
             profile = json.loads((ROOT / "content" / "character-data-v2" / f"{slug}.json").read_text(encoding="utf-8"))
             tables = profile["sourceData"]["tables"]
+            # Die Belastungsauswertung bleibt als Quelldatentabelle erhalten, wird aber nicht gerendert.
+            self.assertTrue(any(
+                len(table["section"]) > 1 and table["section"][1] == "Belastungsauswertung"
+                for table in tables
+            ))
             for label, required_headers in expected_columns.items():
                 table = next(
                     table for table in tables
