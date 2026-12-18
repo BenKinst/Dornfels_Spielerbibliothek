@@ -74,7 +74,21 @@
       "E|Rüstungen|Belastung": "Belastungspunkte des Rüstungsteils; zählen zur Gesamtbelastung, wenn mitgeführt.",
       "E|Rüstungen|Behinderung": "Die durch die Rüstung verursachten Abzüge auf Beweglichkeit und/oder Gewandtheit.",
       "E|Rüstungen|Bruchfaktor": "Bruchfaktor: Steigt er, muss bei einer Erhöhung mit W20 über den neuen BF gewürfelt werden; andernfalls zerbricht das Rüstungsteil.",
-      "E|Sonstige Ausrüstung|Gesamtbelastung": "Die Gesamtbelastung dieses Gegenstands in Belastungspunkten."
+      "E|Sonstige Ausrüstung|Gesamtbelastung": "Die Gesamtbelastung dieses Gegenstands in Belastungspunkten.",
+      "E|Waffen|Grund-A": "Grundwert des Waffenangriffs vor den separat ausgewiesenen Boni und Modifikatoren.",
+      "E|Waffen|Grund-P": "Grundwert der Waffenparade vor den separat ausgewiesenen Boni und Modifikatoren.",
+      "E|Waffen|Grundschaden": "Ausgewiesener Grundschaden der Waffe; zusätzliche Schadensboni werden in eigenen Spalten aufgeführt.",
+      "E|Waffen|Attributsbonus A/P": "Zusätzliche Boni auf Angriff (A) und Parade (P) aus Attributen; die Reihenfolge ist A/P.",
+      "E|Waffen|Berufs-/Spezialbonus A/P": "Zusätzliche Boni auf Angriff (A) und Parade (P) aus Beruf oder Spezialregel; die Reihenfolge ist A/P.",
+      "E|Waffen|Schadensbonus Attribut": "Zusätzlicher Schadensbonus aus Attributen.",
+      "E|Waffen|Schadensbonus Beruf/Spezial": "Zusätzlicher Schadensbonus aus Beruf oder Spezialregel.",
+      "E|Waffen|Zusätzliche A/P-Modifikatoren": "Weitere dokumentierte Modifikatoren auf Angriff (A) und Parade (P).",
+      "E|Rüstungen|Behinderung Beweglichkeit": "Der dokumentierte Behinderungswert der Rüstung für Beweglichkeit.",
+      "E|Rüstungen|Behinderung Gewandtheit": "Der dokumentierte Behinderungswert der Rüstung für Gewandtheit.",
+      "E|Sonstige Ausrüstung|Belastung je Stück": "Belastungspunkte je Stück; die Gesamtbelastung wird in der eigenen Spalte ausgewiesen.",
+      "E|Belastungsauswertung|Gesamtmalus GE": "Der in der Belastungsauswertung ausgewiesene Gesamtmalus GE.",
+      "E|Belastungsauswertung|Gesamtmalus BEW": "Der in der Belastungsauswertung ausgewiesene Gesamtmalus BEW.",
+      "E|Belastungsauswertung|Gesamtmalus A/P": "Der in der Belastungsauswertung ausgewiesene Gesamtmalus A/P."
     })
   });
   const STORY_RELEASE_PATTERN = /^\uFEFF?\s*<!--\s*dornfels-story:\s*freigegeben\s*-->\s*([\s\S]*\S)\s*$/i;
@@ -469,7 +483,7 @@
         if (tooltip) { valueNode.dataset.tip = tooltip; valueNode.tabIndex = 0; }
         const dice = options.diceForCell ? options.diceForCell(header, sourceRow) :
           (options.diceColumns && options.diceColumns[header]);
-        if (dice === "w6" && header === "Schaden") {
+        if (dice === "w6" && (header === "Schaden" || header === "Grundschaden")) {
           const match = /^(\d+)W(?:6)?([+-]\s*\d+)?$/i.exec(value.trim());
           if (match) {
             cell.append(el("span", "", match[1]));
@@ -845,11 +859,9 @@
       addSub(equipmentNested, "Waffen", rawTableCard(weapons, "", {
         hiddenColumns: ["Besonderheiten"],
         diceColumns: {
-          "Angriff": "w10",
-          "Angriff (belastet)": "w10",
-          "Parade": "w10",
-          "Parade (belastet)": "w10",
-          "Schaden": "w6"
+          "Grund-A": "w10",
+          "Grund-P": "w10",
+          "Grundschaden": "w6"
         },
         w10Tooltip: SHARED_TOOLTIPS.dice.attackParry,
         cellTooltip: (header, row) => tooltipFor(weapons, row, header),
@@ -858,6 +870,10 @@
     }
     const armor = findTable("E", label => label === "Rüstungen");
     if (armor) addSub(equipmentNested, "Rüstung und Schutz", rawTableCard(armor, "", { hiddenColumns: ["Besonderheiten"], cellTooltip: (header, row) => tooltipFor(armor, row, header) }), "profile-v2-armor");
+    const burden = findTable("E", label => label === "Belastungsauswertung");
+    if (burden) addSub(equipmentNested, "Belastungsauswertung",
+      rawTableCard(burden, "", { cellTooltip: (header, row) => tooltipFor(burden, row, header) }),
+      "profile-v2-burden-assessment");
     const possessions = findTable("E", label => label === "Sonstige Ausrüstung");
     if (possessions) addSub(equipmentNested, "Besitz", rawTableCard(possessions, "", { cellTooltip: (header, row) => tooltipFor(possessions, row, header) }), "profile-v2-possessions");
     const wealth = findTable("E", label => label === "Vermögen");
