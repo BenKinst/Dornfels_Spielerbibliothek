@@ -54,7 +54,7 @@ class ProductionCharacterPageTests(unittest.TestCase):
                 self.assertEqual(2, profile.get("schemaVersion"))
                 self.assertEqual("dornfels-profile: freigegeben", profile.get("publicationMarker"))
                 self.assertEqual(slug, profile.get("profile", {}).get("id"))
-                self.assertEqual(15, len(profile.get("sourceData", {}).get("tables", [])))
+                self.assertEqual(16, len(profile.get("sourceData", {}).get("tables", [])))
                 self.assertIn(f'href="charaktere/{slug}.html"', index)
                 self.assertIn(f'profil.html?id={slug}', (ROOT / "charaktere" / f"{slug}.html").read_text(encoding="utf-8"))
                 self.assertIn('dornfels-story: automatisch-generiert output-sha256=', story)
@@ -119,7 +119,7 @@ class ProductionCharacterPageTests(unittest.TestCase):
         for slug in PROFILE_SLUGS:
             profile = json.loads((ROOT / "content" / "character-data-v2" / f"{slug}.json").read_text(encoding="utf-8"))
             tables = profile["sourceData"]["tables"]
-            self.assertEqual(15, len(tables), slug)
+            self.assertEqual(16, len(tables), slug)
             self.assertTrue(all(isinstance(row, dict) for table in tables for row in table["rows"]), slug)
             self.assertTrue(
                 all(
@@ -295,7 +295,7 @@ class ProductionCharacterPageTests(unittest.TestCase):
         self.assertIn('diceForCell: header => header === "Grundwert" ? "w10" : null', renderer)
         self.assertIn('columnOrder', renderer)
         self.assertIn('["Zauber", "Spruchstufe"]', renderer)
-        self.assertIn('dice === "w6" && header === "Schaden"', renderer)
+        self.assertIn('dice === "w6" && (header === "Schaden" || header === "Grundschaden")', renderer)
         self.assertIn('rawValueGrid(wealth, "Geldart", "Anzahl"', renderer)
         self.assertNotIn("profileDetails(", renderer)
 
@@ -398,10 +398,21 @@ class ProductionCharacterPageTests(unittest.TestCase):
         registry_source = renderer[registry_start:registry_end]
         keys = re.findall(r'"([EF]\|[^"]+)"\s*:', registry_source)
         self.assertTrue(keys, "Keine zentralen Feld-Tooltip-Schlüssel gefunden.")
-        # Dieses Feld existiert nur im älteren Schema-v1-Ausrüstungsmodell, nicht in den v2-Rohdatentabellen.
-        legacy_only_keys = {"E|Rüstungen|Bruchfaktor"}
+        # Diese Feldnamen gehören zum älteren Schema-v1-Ausrüstungsmodell.
+        # Die v2-Rohdatentabellen verwenden die getrennten Grund- und Modifikatorfelder.
+        legacy_only_keys = {
+            "E|Waffen|Angriff",
+            "E|Waffen|Angriff (belastet)",
+            "E|Waffen|Parade",
+            "E|Waffen|Parade (belastet)",
+            "E|Waffen|Schaden",
+            "E|Waffen|Bruchfaktor",
+            "E|Rüstungen|Behinderung",
+            "E|Rüstungen|Bruchfaktor",
+        }
         self.assertTrue(legacy_only_keys.issubset(set(keys)))
         self.assertIn('SHARED_TOOLTIPS.fields["E|Rüstungen|Bruchfaktor"]', renderer)
+        self.assertIn('SHARED_TOOLTIPS.fields["E|Waffen|Bruchfaktor"]', renderer)
         v2_keys = [key for key in keys if key not in legacy_only_keys]
 
         for slug in PROFILE_SLUGS:
@@ -421,12 +432,46 @@ class ProductionCharacterPageTests(unittest.TestCase):
                         f"Spalte {field!r} fehlt für {key}",
                     )
 
+    def test_v2_equipment_renderer_uses_the_current_weapon_armor_and_burden_columns(self):
+        renderer = (ROOT / "assets" / "character-profile-renderer.js").read_text(encoding="utf-8")
+        self.assertIn('"Grund-A": "w10"', renderer)
+        self.assertIn('"Grund-P": "w10"', renderer)
+        self.assertIn('"Grundschaden": "w6"', renderer)
+        self.assertIn('header === "Grundschaden"', renderer)
+        self.assertIn('label === "Belastungsauswertung"', renderer)
+        self.assertIn('"profile-v2-burden-assessment"', renderer)
+
+        expected_columns = {
+            "Waffen": {
+                "Grund-A", "Grund-P", "Grundschaden", "Attributsbonus A/P",
+                "Berufs-/Spezialbonus A/P", "Schadensbonus Attribut",
+                "Schadensbonus Beruf/Spezial", "Zusätzliche A/P-Modifikatoren", "Belastung"
+            },
+            "Rüstungen": {
+                "Rüstungsteil", "Rüstungsschutz", "Belastung",
+                "Behinderung Beweglichkeit", "Behinderung Gewandtheit"
+            },
+            "Belastungsauswertung": {
+                "Belastungsstufe", "Gesamtmalus GE", "Gesamtmalus BEW", "Gesamtmalus A/P"
+            }
+        }
+        for slug in PROFILE_SLUGS:
+            profile = json.loads((ROOT / "content" / "character-data-v2" / f"{slug}.json").read_text(encoding="utf-8"))
+            tables = profile["sourceData"]["tables"]
+            for label, required_headers in expected_columns.items():
+                table = next(
+                    table for table in tables
+                    if len(table["section"]) > 1 and table["section"][1] == label
+                )
+                with self.subTest(character=slug, table=label):
+                    self.assertTrue(required_headers.issubset(set(table["headers"])))
+
     def test_archived_zauberer_tooltips_are_preserved_and_mapped_without_changing_source_rows(self):
         archived = json.loads((ROOT / "_Archiv" / "content" / "zauberer.json").read_text(encoding="utf-8"))
         profile = json.loads((ROOT / "content" / "character-data-v2" / "zauberer.json").read_text(encoding="utf-8"))
         metadata = profile["tooltips"]
-        self.assertEqual(74, len(metadata["entries"]))
-        self.assertEqual(10, len(metadata["unmapped"]))
+        self.assertEqual(72, len(metadata["entries"]))
+        self.assertEqual(12, len(metadata["unmapped"]))
         self.assertEqual(1, sum("conditional" in entry for entry in metadata["entries"]))
 
         def archived_tooltip_texts(value):
