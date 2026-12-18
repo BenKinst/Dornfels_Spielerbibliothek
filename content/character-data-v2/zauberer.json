@@ -498,10 +498,10 @@
             "Grund-P": "23",
             "Grundschaden": "1W+2",
             "Attributsbonus A/P": "+2/+2 (belastet +1/+1)",
-            "Berufs-/Spezialbonus A/P": "–",
-            "Schadensbonus Attribut": "–",
-            "Schadensbonus Beruf/Spezial": "–",
-            "Zusätzliche A/P-Modifikatoren": "–",
+            "Berufs-/Spezialbonus A/P": "nicht vorhanden",
+            "Schadensbonus Attribut": "nicht vorhanden",
+            "Schadensbonus Beruf/Spezial": "nicht vorhanden",
+            "Zusätzliche A/P-Modifikatoren": "nicht vorhanden",
             "Belastung": "1"
           },
           {
@@ -510,10 +510,10 @@
             "Grund-P": "45",
             "Grundschaden": "1W+4",
             "Attributsbonus A/P": "+2/+2 (belastet +1/+1)",
-            "Berufs-/Spezialbonus A/P": "–",
-            "Schadensbonus Attribut": "–",
-            "Schadensbonus Beruf/Spezial": "–",
-            "Zusätzliche A/P-Modifikatoren": "–",
+            "Berufs-/Spezialbonus A/P": "nicht vorhanden",
+            "Schadensbonus Attribut": "nicht vorhanden",
+            "Schadensbonus Beruf/Spezial": "nicht vorhanden",
+            "Zusätzliche A/P-Modifikatoren": "nicht vorhanden",
             "Belastung": "1"
           },
           {
@@ -522,10 +522,10 @@
             "Grund-P": "5",
             "Grundschaden": "1W",
             "Attributsbonus A/P": "+2/+2 (belastet +1/+1)",
-            "Berufs-/Spezialbonus A/P": "–",
-            "Schadensbonus Attribut": "–",
-            "Schadensbonus Beruf/Spezial": "–",
-            "Zusätzliche A/P-Modifikatoren": "–",
+            "Berufs-/Spezialbonus A/P": "nicht vorhanden",
+            "Schadensbonus Attribut": "nicht vorhanden",
+            "Schadensbonus Beruf/Spezial": "nicht vorhanden",
+            "Zusätzliche A/P-Modifikatoren": "nicht vorhanden",
             "Belastung": "0"
           }
         ]
@@ -639,26 +639,6 @@
             "Geldart": "Bronzemünzen",
             "Anzahl": "0",
             "Belastung": "0"
-          }
-        ]
-      },
-      {
-        "section": [
-          "E. Kampf und Ausrüstung",
-          "Belastungsauswertung"
-        ],
-        "headers": [
-          "Belastungsstufe",
-          "Gesamtmalus GE",
-          "Gesamtmalus BEW",
-          "Gesamtmalus A/P"
-        ],
-        "rows": [
-          {
-            "Belastungsstufe": "1",
-            "Gesamtmalus GE": "−1",
-            "Gesamtmalus BEW": "−10",
-            "Gesamtmalus A/P": "−5"
           }
         ]
       },

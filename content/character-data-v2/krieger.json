@@ -518,7 +518,7 @@
             "Grund-P": "5",
             "Grundschaden": "1W",
             "Attributsbonus A/P": "+3/+3",
-            "Berufs-/Spezialbonus A/P": "–",
+            "Berufs-/Spezialbonus A/P": "nicht vorhanden",
             "Schadensbonus Attribut": "+1",
             "Schadensbonus Beruf/Spezial": "+1 (Krieger)",
             "Zusätzliche A/P-Modifikatoren": "Kettenhemd: GE-Bonus −1/−1",
@@ -641,26 +641,6 @@
             "Geldart": "Bronzemünzen",
             "Anzahl": "0",
             "Belastung": "0"
-          }
-        ]
-      },
-      {
-        "section": [
-          "E. Kampf und Ausrüstung",
-          "Belastungsauswertung"
-        ],
-        "headers": [
-          "Belastungsstufe",
-          "Gesamtmalus GE",
-          "Gesamtmalus BEW",
-          "Gesamtmalus A/P"
-        ],
-        "rows": [
-          {
-            "Belastungsstufe": "Keine",
-            "Gesamtmalus GE": "0",
-            "Gesamtmalus BEW": "0",
-            "Gesamtmalus A/P": "0"
           }
         ]
       },

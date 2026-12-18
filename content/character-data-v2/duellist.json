@@ -510,9 +510,9 @@
             "Grund-P": "30",
             "Grundschaden": "1W+3",
             "Attributsbonus A/P": "+4/+4",
-            "Berufs-/Spezialbonus A/P": "–",
+            "Berufs-/Spezialbonus A/P": "nicht vorhanden",
             "Schadensbonus Attribut": "+2",
-            "Schadensbonus Beruf/Spezial": "–",
+            "Schadensbonus Beruf/Spezial": "nicht vorhanden",
             "Zusätzliche A/P-Modifikatoren": "Belastungsstufe 1: GE-Bonus −1/−1; A/P −5/−5",
             "Belastung": "1"
           },
@@ -521,10 +521,10 @@
             "Grund-A": "10",
             "Grund-P": "55",
             "Grundschaden": "1W",
-            "Attributsbonus A/P": "–",
-            "Berufs-/Spezialbonus A/P": "–",
-            "Schadensbonus Attribut": "–",
-            "Schadensbonus Beruf/Spezial": "–",
+            "Attributsbonus A/P": "nicht vorhanden",
+            "Berufs-/Spezialbonus A/P": "nicht vorhanden",
+            "Schadensbonus Attribut": "nicht vorhanden",
+            "Schadensbonus Beruf/Spezial": "nicht vorhanden",
             "Zusätzliche A/P-Modifikatoren": "Belastungsstufe 1: −5/−5",
             "Belastung": "1"
           },
@@ -534,7 +534,7 @@
             "Grund-P": "5",
             "Grundschaden": "1W",
             "Attributsbonus A/P": "+4/+4",
-            "Berufs-/Spezialbonus A/P": "–",
+            "Berufs-/Spezialbonus A/P": "nicht vorhanden",
             "Schadensbonus Attribut": "+2",
             "Schadensbonus Beruf/Spezial": "+1",
             "Zusätzliche A/P-Modifikatoren": "Belastungsstufe 1: GE-Bonus −1/−1; A/P −5/−5",
@@ -657,26 +657,6 @@
             "Geldart": "Bronzemünzen",
             "Anzahl": "0",
             "Belastung": "0,00"
-          }
-        ]
-      },
-      {
-        "section": [
-          "E. Kampf und Ausrüstung",
-          "Belastungsauswertung"
-        ],
-        "headers": [
-          "Belastungsstufe",
-          "Gesamtmalus GE",
-          "Gesamtmalus BEW",
-          "Gesamtmalus A/P"
-        ],
-        "rows": [
-          {
-            "Belastungsstufe": "Stufe 1",
-            "Gesamtmalus GE": "−1",
-            "Gesamtmalus BEW": "0",
-            "Gesamtmalus A/P": "−5"
           }
         ]
       },
