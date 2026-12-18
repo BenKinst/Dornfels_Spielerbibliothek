@@ -566,8 +566,9 @@ class ProductionCharacterPageTests(unittest.TestCase):
         self.assertIn('Langbogen', json.dumps(json.loads(
             (ROOT / "content" / "character-data-v2" / "waldlaeufer.json").read_text(encoding="utf-8")
         )["sourceData"]["tables"], ensure_ascii=False))
-        self.assertIn('data.tip; bonus.tabIndex = 0', weapon_renderer)
-        self.assertIn('Nicht ausgewertet:', weapon_renderer)
+        self.assertIn('bonus.dataset.tip = data.tooltip', weapon_renderer)
+        self.assertIn('bonus.tabIndex = 0', weapon_renderer)
+        self.assertIn('Gemeinsame Aufschlüsselung für', weapon_renderer)
 
     def test_weapon_loaded_totals_are_in_headers_and_weapon_tooltips_keep_all_source_fields(self):
         renderer = (ROOT / "assets" / "character-profile-renderer.js").read_text(encoding="utf-8")
