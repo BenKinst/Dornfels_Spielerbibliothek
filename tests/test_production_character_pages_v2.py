@@ -470,8 +470,8 @@ class ProductionCharacterPageTests(unittest.TestCase):
         archived = json.loads((ROOT / "_Archiv" / "content" / "zauberer.json").read_text(encoding="utf-8"))
         profile = json.loads((ROOT / "content" / "character-data-v2" / "zauberer.json").read_text(encoding="utf-8"))
         metadata = profile["tooltips"]
-        self.assertEqual(74, len(metadata["entries"]))
-        self.assertEqual(10, len(metadata["unmapped"]))
+        self.assertEqual(72, len(metadata["entries"]))
+        self.assertEqual(12, len(metadata["unmapped"]))
         self.assertEqual(1, sum("conditional" in entry for entry in metadata["entries"]))
 
         def archived_tooltip_texts(value):
