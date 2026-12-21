@@ -1104,7 +1104,25 @@
       }), "profile-v2-weapons");
     }
     const armor = findTable("E", label => label === "Rüstungen");
-    if (armor) addSub(equipmentNested, "Rüstung und Schutz", rawTableCard(armor, "", { hiddenColumns: ["Besonderheiten"], cellTooltip: (header, row) => tooltipFor(armor, row, header) }), "profile-v2-armor");
+    if (armor) {
+      // Die Quelldaten bleiben unverändert. Nur die sichtbare Tabelle führt beide Behinderungswerte zusammen.
+      const armorView = {
+        ...armor,
+        headers: armor.headers
+          .map(header => header === "Behinderung Beweglichkeit" ? "Behinderung" : header)
+          .filter(header => header !== "Behinderung Gewandtheit"),
+        rows: armor.rows.map(row => ({
+          ...row,
+          Behinderung: row["Behinderung Beweglichkeit"] + " / " + row["Behinderung Gewandtheit"]
+        }))
+      };
+      addSub(equipmentNested, "Rüstung und Schutz", rawTableCard(armorView, "", {
+        cellTooltip: (header, row) => header === "Behinderung"
+          ? "Beweglichkeit " + row["Behinderung Beweglichkeit"] + " / Gewandtheit " + row["Behinderung Gewandtheit"] +
+            "\nDie aufgeführten Mali gelten, solange das jeweilige Rüstungsteil getragen wird. Wird es abgelegt, entfallen die entsprechenden Mali."
+          : tooltipFor(armor, row, header)
+      }), "profile-v2-armor");
+    }
     const possessions = findTable("E", label => label === "Sonstige Ausrüstung");
     if (possessions) addSub(equipmentNested, "Besitz", rawTableCard(possessions, "", { cellTooltip: (header, row) => tooltipFor(possessions, row, header) }), "profile-v2-possessions");
     const wealth = findTable("E", label => label === "Vermögen");
