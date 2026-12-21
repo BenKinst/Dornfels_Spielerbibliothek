@@ -1117,6 +1117,7 @@
         }))
       };
       addSub(equipmentNested, "Rüstung und Schutz", rawTableCard(armorView, "", {
+        hiddenColumns: ["Besonderheiten"],
         cellTooltip: (header, row) => header === "Behinderung"
           ? "Beweglichkeit " + row["Behinderung Beweglichkeit"] + " / Gewandtheit " + row["Behinderung Gewandtheit"] +
             "\nDie aufgeführten Mali gelten, solange das jeweilige Rüstungsteil getragen wird. Wird es abgelegt, entfallen die entsprechenden Mali."
