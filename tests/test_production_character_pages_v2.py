@@ -518,6 +518,12 @@ class ProductionCharacterPageTests(unittest.TestCase):
         self.assertNotIn('label === "Belastungsauswertung"', renderer)
         self.assertNotIn('"profile-v2-burden-assessment"', renderer)
         self.assertNotIn('"E|Belastungsauswertung|', renderer)
+        self.assertIn('const armorView = {', renderer)
+        self.assertIn('header === "Behinderung Beweglichkeit" ? "Behinderung" : header', renderer)
+        self.assertIn('header !== "Behinderung Gewandtheit"', renderer)
+        self.assertIn('Behinderung: row["Behinderung Beweglichkeit"] + " / " + row["Behinderung Gewandtheit"]', renderer)
+        self.assertIn('"Beweglichkeit " + row["Behinderung Beweglichkeit"] + " / Gewandtheit " + row["Behinderung Gewandtheit"]', renderer)
+        self.assertIn('Die aufgeführten Mali gelten, solange das jeweilige Rüstungsteil getragen wird.', renderer)
 
         expected_columns = {
             "Waffen": {
