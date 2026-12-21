@@ -291,11 +291,31 @@
     });
     table.append(body); wrap.append(table); card.append(wrap); return card;
   }
+  const MAIN_SECTION_ICONS = {
+    "Hintergrundgeschichte": ["M8 2h8l4 4v16H8z", "M16 2v5h5M12 11h5M12 15h5M12 19h3M4 6v14M2 8v10"],
+    "Eigenschaften": ["m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-2-5.8L4 11l6-2.2L12 3Z", "m19 14 1.2 2.8L23 18l-2.8 1.2L19 22l-1.2-2.8L15 18l2.8-1.2L19 14ZM5 2l.8 2.2L8 5l-2.2.8L5 8l-.8-2.2L2 5l2.2-.8L5 2Z"],
+    "Fertigkeiten": ["m14.5 17.5 3 3L22 16l-3-3M3 7l5 5M14 4l6-2-2 6-8 8-4-4 8-8ZM3 21l6-6M3 3l6 6"],
+    "Magie": ["m15 4 5 5M4 20 16 8M3 6l1 2 2 1-2 1-1 2-1-2-2-1 2-1 1-2ZM19 13l1 2 2 1-2 1-1 2-1-2-2-1 2-1 1-2Z"],
+    "Ausrüstung": ["M5 8h14a2 2 0 0 1 2 2v10H3V10a2 2 0 0 1 2-2Z", "M9 8V5a3 3 0 0 1 6 0v3M3 13h18M8 13v3h8v-3M7 20v2M17 20v2"]
+  };
   function accordion(title, content, id, initiallyOpen = false) {
     if (!content || !content.childNodes.length) return null;
     const section = el("section", "accordion-item profile-accordion-item");
     const heading = el("h2", "accordion-heading");
-    const button = el("button", "accordion-trigger", title);
+    const button = el("button", "accordion-trigger");
+    const iconPaths = MAIN_SECTION_ICONS[title];
+    if (iconPaths) {
+      const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      icon.setAttribute("viewBox", "0 0 24 24");
+      icon.setAttribute("aria-hidden", "true");
+      iconPaths.forEach(d => {
+        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        path.setAttribute("d", d);
+        icon.append(path);
+      });
+      button.append(icon);
+    }
+    button.append(el("span", "", title));
     button.type = "button"; button.setAttribute("aria-expanded", String(initiallyOpen)); button.setAttribute("aria-controls", id);
     const panel = el("div", "accordion-panel"); panel.id = id; panel.hidden = !initiallyOpen; panel.append(content);
     button.addEventListener("click", () => {
