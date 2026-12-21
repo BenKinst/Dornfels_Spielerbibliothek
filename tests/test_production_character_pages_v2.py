@@ -592,6 +592,23 @@ class ProductionCharacterPageTests(unittest.TestCase):
         self.assertNotIn('data.loaded', weapon_renderer)
         self.assertNotIn('data.base + " ("', weapon_renderer)
 
+    def test_main_profile_sections_reuse_the_five_musterseite_svg_icons(self):
+        renderer = (ROOT / "assets" / "character-profile-renderer.js").read_text(encoding="utf-8")
+        self.assertIn("const MAIN_SECTION_ICONS = {", renderer)
+        expected = {
+            "Hintergrundgeschichte": "M8 2h8l4 4v16H8z",
+            "Eigenschaften": "m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-2-5.8L4 11l6-2.2L12 3Z",
+            "Fertigkeiten": "m14.5 17.5 3 3L22 16l-3-3",
+            "Magie": "m15 4 5 5M4 20 16 8",
+            "Ausrüstung": "M5 8h14a2 2 0 0 1 2 2v10H3V10a2 2 0 0 1 2-2Z",
+        }
+        for title, path in expected.items():
+            self.assertIn(f'"{title}": [', renderer)
+            self.assertIn(path, renderer)
+        self.assertIn('icon.setAttribute("aria-hidden", "true")', renderer)
+        self.assertIn('button.append(icon)', renderer)
+        self.assertIn('button.append(el("span", "", title))', renderer)
+
     def test_archived_zauberer_tooltips_are_preserved_and_mapped_without_changing_source_rows(self):
         archived = json.loads((ROOT / "_Archiv" / "content" / "zauberer.json").read_text(encoding="utf-8"))
         profile = json.loads((ROOT / "content" / "character-data-v2" / "zauberer.json").read_text(encoding="utf-8"))
