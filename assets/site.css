@@ -445,14 +445,23 @@ body.dornfels-home {
 
 
 /* Fertigkeitstabellen nutzen die verfügbare Breite; die Wertspalte sitzt am rechten Rand. */
-.sheet-table.skill-values-table { width: max-content; table-layout: auto; }
+.sheet-table.skill-values-table { width: max-content; max-width: none; table-layout: auto; }
 .sheet-table.skill-values-table th:last-child,
-.sheet-table.skill-values-table td:last-child { min-width: 9rem; text-align: right; }
+.sheet-table.skill-values-table td:last-child {
+  width: 9rem;
+  min-width: 9rem;
+  text-align: right;
+}
 .skill-table-measure {
   position: absolute;
   left: -100000px;
   top: 0;
   visibility: hidden;
   width: max-content;
+  max-width: none;
 }
-.skill-table-measure .skill-values-table { width: max-content !important; table-layout: auto; }
+.skill-table-measure .skill-values-table {
+  width: max-content !important;
+  max-width: none !important;
+  table-layout: auto;
+}
