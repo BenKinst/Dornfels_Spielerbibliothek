@@ -214,6 +214,8 @@ class ProductionCharacterPageTests(unittest.TestCase):
         self.assertIn('const skillTables = Array.from(target.querySelectorAll(".skill-values-table"))', renderer)
         self.assertIn('const sharedWidth = Math.max(...measured)', renderer)
         self.assertIn('skillTables.forEach(table => { table.style.width = sharedWidth + "px"; })', renderer)
+        self.assertLess(renderer.index('const skillTables = Array.from(target.querySelectorAll(".skill-values-table"))'), renderer.index('if (typeof window.applyCharacterValueColors'))
+        self.assertIn('.sheet-table.skill-values-table td:last-child { min-width: 9rem; text-align: right; }', stylesheet)
 
     def test_skill_bonus_columns_are_hidden_and_exposed_in_tooltips(self):
         renderer = (ROOT / "assets" / "character-profile-renderer.js").read_text(encoding="utf-8")
