@@ -442,3 +442,9 @@ body.dornfels-home {
 /* Grundwerte in Fertigkeitstabellen rechtsbündig ausrichten. */
 .sheet-table th.table-cell-right,
 .sheet-table td.table-cell-right { text-align: right; }
+
+
+/* Fertigkeitstabellen nutzen die verfügbare Breite; die Wertspalte sitzt am rechten Rand. */
+.sheet-table.skill-values-table { width: 100%; table-layout: fixed; }
+.sheet-table.skill-values-table th:last-child,
+.sheet-table.skill-values-table td:last-child { width: 9rem; text-align: right; }
