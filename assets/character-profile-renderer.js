@@ -1184,7 +1184,15 @@
     }
     if (d.schemaVersion === 2) {
       target.append(rawDataContent(d.sourceData, d.tooltips || {}, spellLexicon));
-    } else {    const skillTables = Array.from(target.querySelectorAll(".skill-values-table"));
+    } else {
+      [
+        ["Eigenschaften",d.attributes && attributes(d.attributes),"profile-attributes"],
+        ["Fertigkeiten",d.skills && skills(d.skills),"profile-skills"],
+        ["Magie",d.magic && magic(d.magic,spellLexicon),"profile-magic"],
+        ["Ausrüstung",d.equipment && equipment(d.equipment),"profile-equipment"]
+      ].forEach(([t,c,id])=>{ const a=accordion(t,c,id); if(a) target.append(a); });
+    }
+    const skillTables = Array.from(target.querySelectorAll(".skill-values-table"));
     if (skillTables.length > 1) {
       const measureBox = el("div", "skill-table-measure");
       document.body.append(measureBox);
@@ -1196,14 +1204,6 @@
       measureBox.remove();
       const sharedWidth = Math.max(...measured);
       skillTables.forEach(table => { table.style.width = sharedWidth + "px"; });
-    }
-
-      [
-        ["Eigenschaften",d.attributes && attributes(d.attributes),"profile-attributes"],
-        ["Fertigkeiten",d.skills && skills(d.skills),"profile-skills"],
-        ["Magie",d.magic && magic(d.magic,spellLexicon),"profile-magic"],
-        ["Ausrüstung",d.equipment && equipment(d.equipment),"profile-equipment"]
-      ].forEach(([t,c,id])=>{ const a=accordion(t,c,id); if(a) target.append(a); });
     }
     if (typeof window.applyCharacterValueColors === "function") {
       window.applyCharacterValueColors(target);
