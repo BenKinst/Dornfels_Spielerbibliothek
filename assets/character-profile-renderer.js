@@ -456,6 +456,7 @@
     const wrap = el("div", "table-scroll");
     const table = el("table", "sheet-table");
     if (options.wideFirst) table.dataset.tableVariant = "wide-first";
+    if ((options.rightAlignColumns || []).length) table.classList.add("skill-values-table");
     const visibleHeaders = sourceTable.headers.filter(header => !(options.hiddenColumns || []).includes(header));
     const headers = Array.isArray(options.columnOrder)
       ? [
