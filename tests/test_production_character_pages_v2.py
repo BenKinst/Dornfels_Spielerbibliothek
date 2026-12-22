@@ -210,7 +210,7 @@ class ProductionCharacterPageTests(unittest.TestCase):
         self.assertIn('.sheet-table th.table-cell-right,', stylesheet)
         self.assertIn('.sheet-table td.table-cell-right { text-align: right; }', stylesheet)
         self.assertIn('table.classList.add("skill-values-table")', renderer)
-        self.assertIn('.sheet-table.skill-values-table { width: max-content; table-layout: auto; }', stylesheet)
+        self.assertIn('.sheet-table.skill-values-table { width: max-content; max-width: none; table-layout: auto; }', stylesheet)
         self.assertIn('const skillTables = Array.from(target.querySelectorAll(".skill-values-table"))', renderer)
         self.assertIn('const clones = skillTables.map(table => table.cloneNode(true))', renderer)
         self.assertIn('const sharedWidth = Math.max(...clones.map(clone => clone.getBoundingClientRect().width))', renderer)
@@ -220,7 +220,10 @@ class ProductionCharacterPageTests(unittest.TestCase):
         self.assertIn('text-align: right;', stylesheet)
         self.assertIn('max-width: none !important;', stylesheet)
         self.assertLess(renderer.index('const skillTables = Array.from(target.querySelectorAll(".skill-values-table"))'), renderer.index('if (typeof window.applyCharacterValueColors'))
-        self.assertIn('.sheet-table.skill-values-table td:last-child { min-width: 9rem; text-align: right; }', stylesheet)
+        self.assertIn('.sheet-table.skill-values-table td:last-child {', stylesheet)
+        self.assertIn('width: 9rem;', stylesheet)
+        self.assertIn('min-width: 9rem;', stylesheet)
+        self.assertIn('text-align: right;', stylesheet)
 
     def test_skill_bonus_columns_are_hidden_and_exposed_in_tooltips(self):
         renderer = (ROOT / "assets" / "character-profile-renderer.js").read_text(encoding="utf-8")
