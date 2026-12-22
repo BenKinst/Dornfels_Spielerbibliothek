@@ -446,6 +446,8 @@ body.dornfels-home {
 
 /* Fertigkeitstabellen nutzen die verfügbare Breite; die Wertspalte sitzt am rechten Rand. */
 .sheet-table.skill-values-table { width: max-content; table-layout: auto; }
+.sheet-table.skill-values-table th:last-child,
+.sheet-table.skill-values-table td:last-child { min-width: 9rem; text-align: right; }
 .skill-table-measure {
   position: absolute;
   left: -100000px;
