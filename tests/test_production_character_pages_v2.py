@@ -210,8 +210,10 @@ class ProductionCharacterPageTests(unittest.TestCase):
         self.assertIn('.sheet-table th.table-cell-right,', stylesheet)
         self.assertIn('.sheet-table td.table-cell-right { text-align: right; }', stylesheet)
         self.assertIn('table.classList.add("skill-values-table")', renderer)
-        self.assertIn('.sheet-table.skill-values-table { width: 100%; table-layout: fixed; }', stylesheet)
-        self.assertIn('.sheet-table.skill-values-table td:last-child { width: 9rem; text-align: right; }', stylesheet)
+        self.assertIn('.sheet-table.skill-values-table { width: max-content; table-layout: auto; }', stylesheet)
+        self.assertIn('const skillTables = Array.from(target.querySelectorAll(".skill-values-table"))', renderer)
+        self.assertIn('const sharedWidth = Math.max(...measured)', renderer)
+        self.assertIn('skillTables.forEach(table => { table.style.width = sharedWidth + "px"; })', renderer)
 
     def test_skill_bonus_columns_are_hidden_and_exposed_in_tooltips(self):
         renderer = (ROOT / "assets" / "character-profile-renderer.js").read_text(encoding="utf-8")
