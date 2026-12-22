@@ -468,6 +468,7 @@
     headers.forEach(label => {
       const th = document.createElement("th");
       th.scope = "col";
+      if ((options.rightAlignColumns || []).includes(label)) th.classList.add("table-cell-right");
       const customHeader = options.renderHeader ? options.renderHeader(label) : null;
       if (customHeader) th.append(customHeader);
       else th.textContent = options.headerLabels && options.headerLabels[label] || label;
@@ -484,6 +485,7 @@
       const row = document.createElement("tr");
       headers.forEach(header => {
         const cell = document.createElement("td");
+        if ((options.rightAlignColumns || []).includes(header)) cell.classList.add("table-cell-right");
         const rawValue = sourceRow[header];
         const value = rawValue == null ? "" : String(rawValue);
         const customCellContent = options.renderCell ? options.renderCell(header, sourceRow, value) : null;
@@ -758,6 +760,7 @@
           rows: rows.map(row => Object.fromEntries(headers.map(header => [header, row[header]])))
         };
         const card = rawTableCard(groupedTable, "", {
+          rightAlignColumns: ["Grundwert"],
           scaleColumns: ["Grundwert"],
           diceForCell: header => header === "Grundwert" ? "w10" : null,
           w10Tooltip: SHARED_TOOLTIPS.dice.skillSource,

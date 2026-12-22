@@ -437,3 +437,8 @@ body.dornfels-home {
   transform: translate3d(0, 0, 0);
   backface-visibility: hidden;
 }
+
+
+/* Grundwerte in Fertigkeitstabellen rechtsbündig ausrichten. */
+.sheet-table th.table-cell-right,
+.sheet-table td.table-cell-right { text-align: right; }

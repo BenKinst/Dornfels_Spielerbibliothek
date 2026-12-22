@@ -201,6 +201,15 @@ class ProductionCharacterPageTests(unittest.TestCase):
         self.assertIn('String(value).trim()', block)
         self.assertNotIn("if (specializationTable)", block)
 
+    def test_skill_base_value_column_is_right_aligned(self):
+        renderer = (ROOT / "assets" / "character-profile-renderer.js").read_text(encoding="utf-8")
+        stylesheet = (ROOT / "assets" / "site.css").read_text(encoding="utf-8")
+        self.assertIn('rightAlignColumns: ["Grundwert"]', renderer)
+        self.assertIn('if ((options.rightAlignColumns || []).includes(label)) th.classList.add("table-cell-right")', renderer)
+        self.assertIn('if ((options.rightAlignColumns || []).includes(header)) cell.classList.add("table-cell-right")', renderer)
+        self.assertIn('.sheet-table th.table-cell-right,', stylesheet)
+        self.assertIn('.sheet-table td.table-cell-right { text-align: right; }', stylesheet)
+
     def test_skill_bonus_columns_are_hidden_and_exposed_in_tooltips(self):
         renderer = (ROOT / "assets" / "character-profile-renderer.js").read_text(encoding="utf-8")
         self.assertIn('function subAccordion(title, content, id, tooltip = "")', renderer)
