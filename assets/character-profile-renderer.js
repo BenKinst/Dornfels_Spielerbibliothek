@@ -1196,14 +1196,14 @@
     if (skillTables.length > 1) {
       const measureBox = el("div", "skill-table-measure");
       document.body.append(measureBox);
-      const measured = skillTables.map(table => {
-        const clone = table.cloneNode(true);
-        measureBox.append(clone);
-        return clone.getBoundingClientRect().width;
-      });
+      const clones = skillTables.map(table => table.cloneNode(true));
+      clones.forEach(clone => measureBox.append(clone));
+      const sharedWidth = Math.max(...clones.map(clone => clone.getBoundingClientRect().width));
       measureBox.remove();
-      const sharedWidth = Math.max(...measured);
-      skillTables.forEach(table => { table.style.width = sharedWidth + "px"; });
+      skillTables.forEach(table => {
+        table.style.width = sharedWidth + "px";
+        table.style.tableLayout = "fixed";
+      });
     }
     if (typeof window.applyCharacterValueColors === "function") {
       window.applyCharacterValueColors(target);
