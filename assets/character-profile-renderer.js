@@ -1184,7 +1184,20 @@
     }
     if (d.schemaVersion === 2) {
       target.append(rawDataContent(d.sourceData, d.tooltips || {}, spellLexicon));
-    } else {
+    } else {    const skillTables = Array.from(target.querySelectorAll(".skill-values-table"));
+    if (skillTables.length > 1) {
+      const measureBox = el("div", "skill-table-measure");
+      document.body.append(measureBox);
+      const measured = skillTables.map(table => {
+        const clone = table.cloneNode(true);
+        measureBox.append(clone);
+        return clone.getBoundingClientRect().width;
+      });
+      measureBox.remove();
+      const sharedWidth = Math.max(...measured);
+      skillTables.forEach(table => { table.style.width = sharedWidth + "px"; });
+    }
+
       [
         ["Eigenschaften",d.attributes && attributes(d.attributes),"profile-attributes"],
         ["Fertigkeiten",d.skills && skills(d.skills),"profile-skills"],
