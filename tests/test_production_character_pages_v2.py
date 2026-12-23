@@ -91,6 +91,16 @@ class ProductionCharacterPageTests(unittest.TestCase):
         self.assertIn("d.profile.id !== page.dataset.characterId", renderer)
         self.assertIn("STORY_RELEASE_PATTERN.test(storyText)", renderer)
 
+    def test_homepage_release_notice_is_subtle_and_hidden_when_all_cards_are_released(self):
+        index = (ROOT / "index.html").read_text(encoding="utf-8")
+        stylesheet = (ROOT / "assets" / "site.css").read_text(encoding="utf-8")
+        self.assertIn('id="hero-release-notice" hidden', index)
+        self.assertIn('const notice = document.getElementById("hero-release-notice")', index)
+        self.assertIn('notice.hidden = cards.every(card => !card.classList.contains("is-unavailable"))', index)
+        self.assertIn('.notice[hidden]{display:none}', stylesheet)
+        self.assertIn('background:rgba(213,189,141,.018)', stylesheet)
+        self.assertIn('color:#89857d', stylesheet)
+
     def test_all_profiles_are_marked_released_after_complete_sync(self):
         schema = json.loads((ROOT / "schemas" / "character-profile-v2.schema.json").read_text(encoding="utf-8"))
         self.assertIn("publicationMarker", schema["required"])
