@@ -23,6 +23,13 @@ ENTRYPOINT_SLUGS = PROFILE_SLUGS + (
 
 
 class ProductionCharacterPageTests(unittest.TestCase):
+    def test_background_story_renderer_formats_asterisk_emphasis_as_italic(self):
+        renderer = (ROOT / "assets" / "character-profile-renderer.js").read_text(encoding="utf-8")
+        self.assertIn("function appendStoryInline(target, text)", renderer)
+        self.assertIn('target.append(el("em", "", match[2]));', renderer)
+        self.assertIn('appendStoryInline(paragraph, p.join(" "))', renderer)
+
+
     def test_all_profile_data_uses_the_shared_profile_page(self):
         index = (ROOT / "index.html").read_text(encoding="utf-8")
         central_page = (ROOT / "charaktere" / "profil.html").read_text(encoding="utf-8")

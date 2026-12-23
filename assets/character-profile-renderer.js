@@ -324,9 +324,25 @@
     });
     heading.append(button); section.append(heading, panel); return section;
   }
+  function appendStoryInline(target, text) {
+    const emphasis = /(\*\*|\*)(.+?)\1/g;
+    let last = 0, match;
+    while ((match = emphasis.exec(text))) {
+      target.append(document.createTextNode(text.slice(last, match.index)));
+      target.append(el("em", "", match[2]));
+      last = emphasis.lastIndex;
+    }
+    target.append(document.createTextNode(text.slice(last)));
+  }
   function markdown(source, target) {
     let p = [];
-    const flush = () => { if (p.length) { target.append(el("p", "", p.join(" "))); p = []; } };
+    const flush = () => {
+      if (!p.length) return;
+      const paragraph = el("p", "");
+      appendStoryInline(paragraph, p.join(" "));
+      target.append(paragraph);
+      p = [];
+    };
     source.replace(/^\uFEFF/, "").split(/\r?\n/).forEach(line => {
       const h = /^(#{1,3})\s+(.+)$/.exec(line);
       if (h) { flush(); target.append(el(h[1].length <= 2 ? "h2" : "h3", "story-heading", h[2])); }
