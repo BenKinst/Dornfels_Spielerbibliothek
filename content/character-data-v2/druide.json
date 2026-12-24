@@ -498,9 +498,9 @@
             "Grund-P": "45",
             "Grundschaden": "1W6+4",
             "Attributsbonus A/P": "+2/+2",
-            "Berufs-/Spezialbonus A/P": "nicht vorhanden",
-            "Schadensbonus Attribut": "nicht vorhanden",
-            "Schadensbonus Beruf/Spezial": "nicht vorhanden",
+            "Berufs-/Spezialbonus A/P": "Nicht vorhanden",
+            "Schadensbonus Attribut": "Nicht vorhanden",
+            "Schadensbonus Beruf/Spezial": "Nicht vorhanden",
             "Zusätzliche A/P-Modifikatoren": "Belastungsstufe 1: GE-Bonus −1/−1; A/P −5/−5",
             "Belastung": "1"
           },
@@ -510,9 +510,9 @@
             "Grund-P": "5",
             "Grundschaden": "1W",
             "Attributsbonus A/P": "+2/+2",
-            "Berufs-/Spezialbonus A/P": "nicht vorhanden",
-            "Schadensbonus Attribut": "nicht vorhanden",
-            "Schadensbonus Beruf/Spezial": "nicht vorhanden",
+            "Berufs-/Spezialbonus A/P": "Nicht vorhanden",
+            "Schadensbonus Attribut": "Nicht vorhanden",
+            "Schadensbonus Beruf/Spezial": "Nicht vorhanden",
             "Zusätzliche A/P-Modifikatoren": "Belastungsstufe 1: GE-Bonus −1/−1; A/P −5/−5",
             "Belastung": "0"
           }
