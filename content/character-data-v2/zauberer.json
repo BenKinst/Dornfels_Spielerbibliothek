@@ -498,10 +498,10 @@
             "Grund-P": "23",
             "Grundschaden": "1W+2",
             "Attributsbonus A/P": "+2/+2 (belastet +1/+1)",
-            "Berufs-/Spezialbonus A/P": "nicht vorhanden",
-            "Schadensbonus Attribut": "nicht vorhanden",
-            "Schadensbonus Beruf/Spezial": "nicht vorhanden",
-            "Zusätzliche A/P-Modifikatoren": "nicht vorhanden",
+            "Berufs-/Spezialbonus A/P": "Nicht vorhanden",
+            "Schadensbonus Attribut": "Nicht vorhanden",
+            "Schadensbonus Beruf/Spezial": "Nicht vorhanden",
+            "Zusätzliche A/P-Modifikatoren": "Nicht vorhanden",
             "Belastung": "1"
           },
           {
@@ -510,10 +510,10 @@
             "Grund-P": "45",
             "Grundschaden": "1W+4",
             "Attributsbonus A/P": "+2/+2 (belastet +1/+1)",
-            "Berufs-/Spezialbonus A/P": "nicht vorhanden",
-            "Schadensbonus Attribut": "nicht vorhanden",
-            "Schadensbonus Beruf/Spezial": "nicht vorhanden",
-            "Zusätzliche A/P-Modifikatoren": "nicht vorhanden",
+            "Berufs-/Spezialbonus A/P": "Nicht vorhanden",
+            "Schadensbonus Attribut": "Nicht vorhanden",
+            "Schadensbonus Beruf/Spezial": "Nicht vorhanden",
+            "Zusätzliche A/P-Modifikatoren": "Nicht vorhanden",
             "Belastung": "1"
           },
           {
@@ -522,10 +522,10 @@
             "Grund-P": "5",
             "Grundschaden": "1W",
             "Attributsbonus A/P": "+2/+2 (belastet +1/+1)",
-            "Berufs-/Spezialbonus A/P": "nicht vorhanden",
-            "Schadensbonus Attribut": "nicht vorhanden",
-            "Schadensbonus Beruf/Spezial": "nicht vorhanden",
-            "Zusätzliche A/P-Modifikatoren": "nicht vorhanden",
+            "Berufs-/Spezialbonus A/P": "Nicht vorhanden",
+            "Schadensbonus Attribut": "Nicht vorhanden",
+            "Schadensbonus Beruf/Spezial": "Nicht vorhanden",
+            "Zusätzliche A/P-Modifikatoren": "Nicht vorhanden",
             "Belastung": "0"
           }
         ]

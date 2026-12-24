@@ -502,9 +502,9 @@
             "Grund-P": "10",
             "Grundschaden": "1W+1",
             "Attributsbonus A/P": "+4/+4",
-            "Berufs-/Spezialbonus A/P": "nicht vorhanden",
+            "Berufs-/Spezialbonus A/P": "Nicht vorhanden",
             "Schadensbonus Attribut": "+1",
-            "Schadensbonus Beruf/Spezial": "nicht vorhanden",
+            "Schadensbonus Beruf/Spezial": "Nicht vorhanden",
             "Zusätzliche A/P-Modifikatoren": "Lederrüstung: −1/−1",
             "Belastung": "0,1"
           },
@@ -514,9 +514,9 @@
             "Grund-P": "10",
             "Grundschaden": "1W+1",
             "Attributsbonus A/P": "+4/+4",
-            "Berufs-/Spezialbonus A/P": "nicht vorhanden",
+            "Berufs-/Spezialbonus A/P": "Nicht vorhanden",
             "Schadensbonus Attribut": "+1",
-            "Schadensbonus Beruf/Spezial": "nicht vorhanden",
+            "Schadensbonus Beruf/Spezial": "Nicht vorhanden",
             "Zusätzliche A/P-Modifikatoren": "Lederrüstung: −1/−1",
             "Belastung": "0,1"
           },
@@ -526,9 +526,9 @@
             "Grund-P": "35",
             "Grundschaden": "1W+2",
             "Attributsbonus A/P": "+4/+4",
-            "Berufs-/Spezialbonus A/P": "nicht vorhanden",
+            "Berufs-/Spezialbonus A/P": "Nicht vorhanden",
             "Schadensbonus Attribut": "+1",
-            "Schadensbonus Beruf/Spezial": "nicht vorhanden",
+            "Schadensbonus Beruf/Spezial": "Nicht vorhanden",
             "Zusätzliche A/P-Modifikatoren": "Lederrüstung: −1/−1",
             "Belastung": "0,2"
           },
@@ -538,9 +538,9 @@
             "Grund-P": "5",
             "Grundschaden": "1W",
             "Attributsbonus A/P": "+4/+4",
-            "Berufs-/Spezialbonus A/P": "nicht vorhanden",
+            "Berufs-/Spezialbonus A/P": "Nicht vorhanden",
             "Schadensbonus Attribut": "+1",
-            "Schadensbonus Beruf/Spezial": "nicht vorhanden",
+            "Schadensbonus Beruf/Spezial": "Nicht vorhanden",
             "Zusätzliche A/P-Modifikatoren": "Lederrüstung: −1/−1",
             "Belastung": "0"
           }

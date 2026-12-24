@@ -506,9 +506,9 @@
             "Grund-P": "45",
             "Grundschaden": "1W+4",
             "Attributsbonus A/P": "+1/+1",
-            "Berufs-/Spezialbonus A/P": "nicht vorhanden",
-            "Schadensbonus Attribut": "nicht vorhanden",
-            "Schadensbonus Beruf/Spezial": "nicht vorhanden",
+            "Berufs-/Spezialbonus A/P": "Nicht vorhanden",
+            "Schadensbonus Attribut": "Nicht vorhanden",
+            "Schadensbonus Beruf/Spezial": "Nicht vorhanden",
             "Zusätzliche A/P-Modifikatoren": "Überlebensinstinkt: Parade +5",
             "Belastung": "1"
           },
@@ -518,9 +518,9 @@
             "Grund-P": "23",
             "Grundschaden": "1W+2",
             "Attributsbonus A/P": "+1/+1",
-            "Berufs-/Spezialbonus A/P": "nicht vorhanden",
-            "Schadensbonus Attribut": "nicht vorhanden",
-            "Schadensbonus Beruf/Spezial": "nicht vorhanden",
+            "Berufs-/Spezialbonus A/P": "Nicht vorhanden",
+            "Schadensbonus Attribut": "Nicht vorhanden",
+            "Schadensbonus Beruf/Spezial": "Nicht vorhanden",
             "Zusätzliche A/P-Modifikatoren": "Überlebensinstinkt: Parade +5",
             "Belastung": "1"
           },
@@ -530,9 +530,9 @@
             "Grund-P": "5",
             "Grundschaden": "1W",
             "Attributsbonus A/P": "+1/+1",
-            "Berufs-/Spezialbonus A/P": "nicht vorhanden",
+            "Berufs-/Spezialbonus A/P": "Nicht vorhanden",
             "Schadensbonus Attribut": "−1",
-            "Schadensbonus Beruf/Spezial": "nicht vorhanden",
+            "Schadensbonus Beruf/Spezial": "Nicht vorhanden",
             "Zusätzliche A/P-Modifikatoren": "Überlebensinstinkt: Parade +5",
             "Belastung": "0"
           }
