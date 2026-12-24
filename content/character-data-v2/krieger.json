@@ -452,10 +452,10 @@
         ],
         "rows": [
           {
-            "Spezialisierung": "–",
-            "Handwerksgrundwert": "–",
-            "Spezialisierungsbonus": "–",
-            "Endwert": "–"
+            "Spezialisierung": "Nicht vorhanden",
+            "Handwerksgrundwert": "Nicht vorhanden",
+            "Spezialisierungsbonus": "Nicht vorhanden",
+            "Endwert": "Nicht vorhanden"
           }
         ]
       },
@@ -660,7 +660,7 @@
           },
           {
             "Fertigkeit": "Gegenzauber",
-            "Wert": "–"
+            "Wert": "Nicht vorhanden"
           }
         ]
       },
