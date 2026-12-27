@@ -8,7 +8,7 @@ PROFILE_DIR = ROOT / "content" / "character-data-v2"
 INDEX_PATH = ROOT / "index.html"
 PROFILE_SLUGS = tuple(path.stem for path in sorted(PROFILE_DIR.glob("*.json")))
 ENTRYPOINT_SLUGS = tuple(dict.fromkeys(
-    re.findall(r'href="charaktere/([^"]+)\\.html"', INDEX_PATH.read_text(encoding="utf-8"))
+    re.findall(r'href="charaktere/([^"]+)\.html"', INDEX_PATH.read_text(encoding="utf-8"))
 ))
 
 
