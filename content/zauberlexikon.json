@@ -47,7 +47,7 @@
     },
     {
       "id": "formen_der_natur_2",
-      "effect": "Der Zaubernde ist immun gegen natürliche Wärme oder Kälte bis zu einem Grad; −10 auf entsprechende Criticals (wird durch 66 erzielt); Dauer: 1 Minute je Stufe."
+      "effect": "Der Zaubernde ist immun gegen natürliche Wärme oder Kälte bis zu einer im Buch nicht näher angegebenen Gradgrenze; −10 auf entsprechende Criticals. Wird dabei eine 66 erzielt, wird sie als 67 gewertet; Dauer: 1 Minute je Stufe."
     },
     {
       "id": "formen_der_natur_3",
@@ -103,11 +103,11 @@
     },
     {
       "id": "illusionen_3",
-      "effect": "Licht in einem Umkreis von 3 m erzeugen."
+      "effect": "Licht mit einem Wirkungsdurchmesser von 3 m erzeugen."
     },
     {
       "id": "illusionen_4",
-      "effect": "Unsichtbar werden in einem Umkreis von bis zu 1 m."
+      "effect": "Unsichtbar werden bis zu einem Wirkungsdurchmesser von 1 m."
     },
     {
       "id": "illusionen_5",
@@ -120,6 +120,26 @@
     {
       "id": "illusionen_7",
       "effect": "Eine bewegliche Illusion erzeugen."
+    },
+    {
+      "id": "kampfverzauberungen_1",
+      "effect": "Kampf I: +5 auf Attacke und Parade; Dauer: 1 Runde je Stufe."
+    },
+    {
+      "id": "kampfverzauberungen_2",
+      "effect": "Verschwimmen: −10 auf die Attacke der Gegner; Dauer: 1 Minute je Stufe."
+    },
+    {
+      "id": "kampfverzauberungen_3",
+      "effect": "Schild I: Parade 50."
+    },
+    {
+      "id": "kampfverzauberungen_4",
+      "effect": "Kampf II: +10 auf Attacke und Parade."
+    },
+    {
+      "id": "kampfverzauberungen_5",
+      "effect": "Abwehr I: −50 auf einen Schussangriff."
     },
     {
       "id": "kampfwissen_1",
@@ -184,6 +204,18 @@
     {
       "id": "rituelle_reinigung_und_oberflaechenheilung_5",
       "effect": "Erleichtert Sucht 1: Eine Ausdauerprobe ist einmal in zwei Wochen statt einmal pro Woche erforderlich. Alternative Wirkung: Hitze- oder Kältewunden 2. Grades mit Trefferpunkten heilen."
+    },
+    {
+      "id": "tiere_binden_3",
+      "effect": "Tier binden I: Ein Tier dauerhaft binden. Stirbt das gebundene Tier, gelten die im Regelwerk genannten Nachteile: −30 für eine Woche, danach −20 und −10."
+    },
+    {
+      "id": "tiere_binden_5",
+      "effect": "Vertrauter: Ein Tier bis zu 20 % der eigenen Masse als Vertrauten binden; in bis zu 30 m Entfernung mit dessen Sinnen wahrnehmen; maximal ein Vertrauter."
+    },
+    {
+      "id": "tiere_binden_6",
+      "effect": "Tier binden II: Ein zweites Tier dauerhaft binden."
     },
     {
       "id": "trankwissen_1",
