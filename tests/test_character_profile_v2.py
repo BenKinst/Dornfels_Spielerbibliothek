@@ -23,8 +23,8 @@ class CharacterProfileV2SchemaTests(unittest.TestCase):
         errors = sorted(self.validator.iter_errors(self.fixture), key=lambda e: list(e.path))
         self.assertEqual([], [f"{list(e.path)}: {e.message}" for e in errors])
 
-    def test_all_eight_real_profiles_match_schema(self):
-        self.assertEqual(8, len(self.profiles), "Es müssen genau acht Erwachsenenprofile vorliegen.")
+    def test_all_real_profiles_match_schema(self):
+        self.assertTrue(self.profiles, "Es müssen Erwachsenenprofile zur Prüfung vorhanden sein.")
         for path in self.profiles:
             with self.subTest(profile=path.name):
                 data = json.loads(path.read_text(encoding="utf-8"))

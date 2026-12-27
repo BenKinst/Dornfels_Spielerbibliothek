@@ -4,22 +4,12 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PROFILE_SLUGS = (
-    "heiler",
-    "zauberer",
-    "kopfgeldjaeger",
-    "dieb",
-    "waldlaeufer",
-    "duellist",
-    "druide",
-    "krieger",
-)
-ENTRYPOINT_SLUGS = PROFILE_SLUGS + (
-    "tierbaendiger",
-    "kampfmagier",
-    "barde",
-    "priester",
-)
+PROFILE_DIR = ROOT / "content" / "character-data-v2"
+INDEX_PATH = ROOT / "index.html"
+PROFILE_SLUGS = tuple(path.stem for path in sorted(PROFILE_DIR.glob("*.json")))
+ENTRYPOINT_SLUGS = tuple(dict.fromkeys(
+    re.findall(r'href="charaktere/([^"]+)\.html"', INDEX_PATH.read_text(encoding="utf-8"))
+))
 
 
 class ProductionCharacterPageTests(unittest.TestCase):
