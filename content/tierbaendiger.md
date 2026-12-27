@@ -1,1 +1,21 @@
+<!-- dornfels-story: freigegeben -->
 
+<!-- dornfels-story: automatisch-generiert output-sha256=4e52477eeac4fcb53673af63ff09c4c53d38c68955d058fae008bdb29076c5bf -->
+
+## Freunde auf vier Pfoten
+
+Schon als Kind fühlte ich mich zwischen Tieren oft wohler als in großen Menschengruppen. In Dornfels hielt ich mich gern auf einem Bauernhof auf, wo es in den Ställen immer etwas zu beobachten gab. Das Schnauben der Pferde, das Scharren der Hufe und die vielen unterschiedlichen Laute waren mir vertraut. Am liebsten verbrachte ich meine Zeit mit den verspielteren Tieren, die mich oft schon erwarteten, wenn ich auf den Hof kam. Ich mochte ihre aufmerksame Art und fand es faszinierend, wie genau sie ihre Umgebung beobachteten und wie schnell sie auf vertraute Menschen reagierten.
+
+Doch nicht nur auf dem Hof fand ich meine Freude an Tieren. Mit den anderen Kindern aus Dornfels zog ich oft hinaus in die Umgebung des Dorfes. Auf unseren Streifzügen durch Felder und Wälder gab es immer etwas zu entdecken. Während die anderen manchmal schon weiterzogen, blieb ich gern zurück, um eine Spur genauer zu betrachten oder ein Tier aus der Entfernung zu beobachten. Ich wollte wissen, woher es kam, wohin es unterwegs war und woran man erkennen konnte, wie es sich gerade fühlte. Mit der Zeit lernte ich, geduldig zu sein und genauer hinzusehen. Oft verrieten schon kleine Bewegungen oder ein Laut mehr, als man auf den ersten Blick vermuten würde.
+
+Allerdings weckten nicht alle Tiere dieselbe Neugier in mir. Bestimmten Raubtieren gegenüber empfand ich schon früh ein tiefes Misstrauen. Ihre lautlose Art, sich anzuschleichen, und die plötzliche Entschlossenheit, mit der sie ihre Beute verfolgen, waren mir unheimlich. Bei ihnen wich meine Neugier schnell einem Gefühl von Unbehagen. Während ich bei den meisten Tieren gern herausfinden wollte, was sie antreibt, hielt ich zu diesen Geschöpfen lieber Abstand. Diese Abneigung ist mir bis heute geblieben.
+
+## Eine besondere Verbindung
+
+Sieben Jahre sind seit meiner Kindheit in Dornfels vergangen. In dieser Zeit hat sich mein Blick auf die Welt und besonders auf die Tiere verändert. Was einst vor allem Neugier und Faszination war, ist mit den Jahren zu einem tieferen Verständnis geworden. Ich habe gelernt, dass man Tiere nicht besitzen oder beherrschen muss, um ihnen nahe zu sein. Jedes Tier hat seinen eigenen Charakter und seine eigene Art, auf die Welt zu reagieren. Wer versucht, ihm seinen Willen aufzuzwingen, wird vielleicht Gehorsam erreichen, aber kein echtes Vertrauen. Mir ist es wichtiger geworden, dass ein Tier von sich aus meine Nähe sucht und sich bei mir sicher fühlt. Dafür braucht es Geduld, Aufmerksamkeit und die Bereitschaft, auch einmal einen Schritt zurückzutreten. Nicht jedes Tier lässt sich auf dieselbe Weise erreichen, und das muss man akzeptieren.
+
+Mit meiner Ausbildung habe ich außerdem einen Weg gefunden, diese Verbindung auf eine ganz besondere Weise zu vertiefen. Die Magie ermöglicht mir, die Sinne eines vertrauten Wesens zu teilen und seine Umgebung aus einer anderen Perspektive wahrzunehmen. Das ist für mich weit mehr als eine nützliche Fähigkeit. Es bedeutet, für einen Augenblick einen Teil der eigenen Sicht auf die Welt zurückzustellen und sich auf die Wahrnehmung eines anderen Lebewesens einzulassen. Gerade dadurch ist mir noch deutlicher geworden, wie wenig man manchmal verstehen kann, wenn man nur von sich selbst ausgeht.
+
+Ich sehe die Tierbändigung deshalb nicht als eine Möglichkeit, Macht über andere Lebewesen zu gewinnen. Vielmehr möchte ich lernen, ihre Eigenheiten zu verstehen und eine Verbindung aufzubauen, die auf gegenseitigem Vertrauen beruht. Natürlich gelingt mir das nicht immer, und auch ich habe meine Grenzen. Doch je mehr ich über Tiere lerne, desto sicherer bin ich mir, dass ein vertrauter Begleiter mehr wert ist als ein Tier, das nur aus Furcht gehorcht.
+
+Manchmal frage ich mich, ob die Tiere längst etwas an mir erkannt haben, das ich selbst noch nicht kenne. Und manchmal habe ich das Gefühl, dass nicht nur ich sie beobachte.
