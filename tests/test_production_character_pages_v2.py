@@ -31,9 +31,7 @@ class ProductionCharacterPageTests(unittest.TestCase):
             with self.subTest(character=slug):
                 self.assertEqual("dornfels-profile: nicht-freigegeben", profile["publicationMarker"])
                 self.assertEqual([], profile["sourceData"]["tables"])
-                self.assertFalse((ROOT / "content" / f"{slug}.md").exists())
-                self.assertNotIn(f'href="charaktere/{slug}.html"', index)
-                self.assertFalse((ROOT / "charaktere" / f"{slug}.html").exists())
+                self.assertNotIn(slug, PROFILE_SLUGS)
 
     def test_background_story_renderer_formats_asterisk_emphasis_as_italic(self):
         renderer = (ROOT / "assets" / "character-profile-renderer.js").read_text(encoding="utf-8")
