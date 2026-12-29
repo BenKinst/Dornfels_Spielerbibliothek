@@ -16,6 +16,14 @@ class CharacterProfileV2SchemaTests(unittest.TestCase):
         cls.schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
         cls.fixture = json.loads(FIXTURE_PATH.read_text(encoding="utf-8"))
         cls.profiles = sorted(PROFILE_DIR.glob("*.json"))
+        cls.released_profiles = [
+            path for path in cls.profiles
+            if json.loads(path.read_text(encoding="utf-8")).get("publicationMarker") == "dornfels-profile: freigegeben"
+        ]
+        cls.seed_profiles = [
+            path for path in cls.profiles
+            if json.loads(path.read_text(encoding="utf-8")).get("publicationMarker") == "dornfels-profile: nicht-freigegeben"
+        ]
         Draft202012Validator.check_schema(cls.schema)
         cls.validator = Draft202012Validator(cls.schema)
 
@@ -24,12 +32,23 @@ class CharacterProfileV2SchemaTests(unittest.TestCase):
         self.assertEqual([], [f"{list(e.path)}: {e.message}" for e in errors])
 
     def test_all_real_profiles_match_schema(self):
-        self.assertTrue(self.profiles, "Es müssen Erwachsenenprofile zur Prüfung vorhanden sein.")
+        self.assertTrue(self.released_profiles, "Es müssen freigegebene Erwachsenenprofile zur Prüfung vorhanden sein.")
+        self.assertTrue(self.profiles, "Es müssen Profildateien zur Schema-Prüfung vorhanden sein.")
         for path in self.profiles:
             with self.subTest(profile=path.name):
                 data = json.loads(path.read_text(encoding="utf-8"))
                 errors = sorted(self.validator.iter_errors(data), key=lambda e: list(e.path))
                 self.assertEqual([], [f"{list(e.path)}: {e.message}" for e in errors])
+
+    def test_unreleased_profile_seeds_are_valid_empty_transfer_targets(self):
+        self.assertTrue(self.seed_profiles, "Das unveröffentlichte Kampfmagier-Gerüst muss als Seed erkannt werden.")
+        for path in self.seed_profiles:
+            data = json.loads(path.read_text(encoding="utf-8"))
+            with self.subTest(profile=path.name):
+                self.assertEqual("dornfels-profile: nicht-freigegeben", data["publicationMarker"])
+                self.assertEqual([], data["sourceData"]["tables"])
+                self.assertEqual(path.stem, data["profile"]["id"])
+                self.assertTrue(data["sourceData"]["source"])
 
     def test_empty_zero_and_text_values_remain_distinct_strings(self):
         rows = self.fixture["sourceData"]["tables"][0]["rows"]
@@ -39,7 +58,7 @@ class CharacterProfileV2SchemaTests(unittest.TestCase):
         self.assertTrue(all(isinstance(row["Wert"], str) for row in rows))
 
     def test_all_profiles_keep_all_columns_and_string_cells(self):
-        for path in self.profiles:
+        for path in self.released_profiles:
             data = json.loads(path.read_text(encoding="utf-8"))
             with self.subTest(profile=path.name):
                 self.assertEqual(15, len(data["sourceData"]["tables"]))
@@ -51,7 +70,7 @@ class CharacterProfileV2SchemaTests(unittest.TestCase):
 
     def test_all_profiles_keep_the_same_table_and_header_order(self):
         layouts = []
-        for path in self.profiles:
+        for path in self.released_profiles:
             data = json.loads(path.read_text(encoding="utf-8"))
             layouts.append([
                 (tuple(table["section"]), tuple(table["headers"]))
