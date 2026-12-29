@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Dornfels-Charakterprofil Version 2 – vollständige Parser-Rohdaten",
+  "title": "Dornfels-Charakterprofil Version 2 – Profilgerüst und vollständige Parser-Rohdaten",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -78,7 +78,7 @@
         },
         "tables": {
           "type": "array",
-          "minItems": 1,
+          "minItems": 0,
           "items": {
             "$ref": "#/$defs/table"
           }
@@ -244,6 +244,39 @@
           "minLength": 1
         }
       }
+    },
+    "sourceDataReleased": {
+      "type": "object",
+      "required": [
+        "tables"
+      ],
+      "properties": {
+        "tables": {
+          "type": "array",
+          "minItems": 15
+        }
+      }
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "publicationMarker": {
+            "const": "dornfels-profile: freigegeben"
+          }
+        },
+        "required": [
+          "publicationMarker"
+        ]
+      },
+      "then": {
+        "properties": {
+          "sourceData": {
+            "$ref": "#/$defs/sourceDataReleased"
+          }
+        }
+      }
+    }
+  ]
 }
