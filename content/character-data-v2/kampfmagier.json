@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 2,
+  "publicationMarker": "dornfels-profile: nicht-freigegeben",
+  "profile": {
+    "id": "kampfmagier",
+    "name": "Der Kampfmagier",
+    "title": "Der Kampfmagier",
+    "people": "Landbewohner",
+    "profession": "Kampfmagier"
+  },
+  "sourceData": {
+    "source": "02_Charaktere/_Spieler.md",
+    "tables": [
+      {
+        "section": [
+          "A. Charakterprofil"
+        ],
+        "headers": [
+          "Feld",
+          "Wert"
+        ],
+        "rows": [
+          {
+            "Feld": "Rasse",
+            "Wert": "Landbewohner"
+          },
+          {
+            "Feld": "Beruf",
+            "Wert": "Kampfmagier"
+          }
+        ]
+      }
+    ]
+  }
+}
