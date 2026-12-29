@@ -6,13 +6,35 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PROFILE_DIR = ROOT / "content" / "character-data-v2"
 INDEX_PATH = ROOT / "index.html"
-PROFILE_SLUGS = tuple(path.stem for path in sorted(PROFILE_DIR.glob("*.json")))
+ALL_PROFILE_PATHS = tuple(sorted(PROFILE_DIR.glob("*.json")))
+PROFILE_PATHS = tuple(
+    path for path in ALL_PROFILE_PATHS
+    if json.loads(path.read_text(encoding="utf-8")).get("publicationMarker") == "dornfels-profile: freigegeben"
+)
+SEED_PATHS = tuple(
+    path for path in ALL_PROFILE_PATHS
+    if json.loads(path.read_text(encoding="utf-8")).get("publicationMarker") == "dornfels-profile: nicht-freigegeben"
+)
+PROFILE_SLUGS = tuple(path.stem for path in PROFILE_PATHS)
+SEED_SLUGS = tuple(path.stem for path in SEED_PATHS)
 ENTRYPOINT_SLUGS = tuple(dict.fromkeys(
     re.findall(r'href="charaktere/([^"]+)\.html"', INDEX_PATH.read_text(encoding="utf-8"))
 ))
 
 
 class ProductionCharacterPageTests(unittest.TestCase):
+    def test_unreleased_profile_seeds_are_not_treated_as_published_characters(self):
+        self.assertTrue(SEED_SLUGS, "Das Kampfmagier-Gerüst muss als unveröffentlichter Seed erkannt werden.")
+        index = INDEX_PATH.read_text(encoding="utf-8")
+        for slug in SEED_SLUGS:
+            profile = json.loads((PROFILE_DIR / f"{slug}.json").read_text(encoding="utf-8"))
+            with self.subTest(character=slug):
+                self.assertEqual("dornfels-profile: nicht-freigegeben", profile["publicationMarker"])
+                self.assertEqual([], profile["sourceData"]["tables"])
+                self.assertFalse((ROOT / "content" / f"{slug}.md").exists())
+                self.assertNotIn(f'href="charaktere/{slug}.html"', index)
+                self.assertFalse((ROOT / "charaktere" / f"{slug}.html").exists())
+
     def test_background_story_renderer_formats_asterisk_emphasis_as_italic(self):
         renderer = (ROOT / "assets" / "character-profile-renderer.js").read_text(encoding="utf-8")
         self.assertIn("function appendStoryInline(target, text)", renderer)
@@ -91,7 +113,7 @@ class ProductionCharacterPageTests(unittest.TestCase):
         self.assertIn('background:rgba(213,189,141,.018)', stylesheet)
         self.assertIn('color:#89857d', stylesheet)
 
-    def test_all_profiles_are_marked_released_after_complete_sync(self):
+    def test_all_published_profiles_are_marked_released_after_complete_sync(self):
         schema = json.loads((ROOT / "schemas" / "character-profile-v2.schema.json").read_text(encoding="utf-8"))
         self.assertIn("publicationMarker", schema["required"])
         self.assertIn("tooltips", schema["properties"])
