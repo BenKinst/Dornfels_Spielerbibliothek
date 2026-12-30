@@ -4,7 +4,8 @@
   "profile": {
     "id": "dieb",
     "name": "Der Dieb",
-    "portrait": "../../assets/Dieb_Beruf.jpg"
+    "portrait": "../../assets/Dieb_Beruf.jpg",
+    "portraitAlt": "Berufsillustration des Diebes"
   },
   "sourceData": {
     "source": "02_Charaktere/04.01_Hobbit_Dieb.md",
