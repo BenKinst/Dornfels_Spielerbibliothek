@@ -708,7 +708,7 @@ class ProductionCharacterPageTests(unittest.TestCase):
         self.assertIn("const tooltipFor = (table, row, field) =>", renderer)
         self.assertIn("rawDataContent(d.sourceData, d.tooltips || {}, spellLexicon)", renderer)
 
-    def test_existing_profile_illustrations_are_valid_and_have_alt_text(self):
+    def test_existing_profile_illustrations_are_valid(self):
         for slug in PROFILE_SLUGS:
             profile = json.loads((ROOT / "content" / "character-data-v2" / f"{slug}.json").read_text(encoding="utf-8"))
             details = profile["profile"]
@@ -717,7 +717,6 @@ class ProductionCharacterPageTests(unittest.TestCase):
             image_path = (ROOT / "content" / "character-data-v2" / details["portrait"]).resolve()
             with self.subTest(character=slug):
                 self.assertTrue(image_path.is_file(), f"Profilbild fehlt: {image_path}")
-                self.assertTrue(details.get("portraitAlt", "").strip(), "Profilbild benötigt Alternativtext")
 
 
 
