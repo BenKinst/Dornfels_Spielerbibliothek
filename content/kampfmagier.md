@@ -1,6 +1,6 @@
 <!-- dornfels-story: freigegeben -->
 
-<!-- dornfels-story: automatisch-generiert output-sha256=7b0f2916b67288799ff8b8cf75ba6d1522ba697a32fa3472259891136f26dde2 -->
+<!-- dornfels-story: automatisch-generiert output-sha256=dd077a1f64afb71ddee2867993e2a8e20e33ac3200685f990632047ff54253e2 -->
 
 ## Zwischen Stahl und Magie
 
@@ -10,7 +10,7 @@ Doch irgendwann musste ich erkennen, dass es einen Unterschied zwischen einer ei
 
 Es gibt eine Begebenheit, über die ich nur ungern spreche. Nicht, weil ich mich nicht mehr daran erinnere. Im Gegenteil. Ich könnte wohl jedes Detail schildern, jeden Augenblick, jedes Geräusch. Doch manche Erinnerungen werden nicht leichter, wenn man sie ausspricht.
 
-Ich verdanke mein Leben jemandem, der sich mit Stahl und Magie einer Gefahr entgegenstellte, der niemand sonst gewachsen gewesen wären. Er rettete mich und was er dafür gab, werde ich nicht vergessen - nein, kann ich nicht vergessen! Es genügt zu sagen, dass ich zum ersten Mal verstand, was es bedeutet, wenn jemand seine eigenen Fähigkeiten einsetzt, um andere zu beschützen.
+Ich verdanke mein Leben jemandem, der sich mit Stahl und Magie einer Gefahr entgegenstellte, der niemand sonst gewachsen gewesen wäre. Er rettete mich und was er dafür gab, werde ich nicht vergessen - nein, kann ich nicht vergessen! Es genügt zu sagen, dass ich zum ersten Mal verstand, was es bedeutet, wenn jemand seine eigenen Fähigkeiten einsetzt, um andere zu beschützen.
 
 Bis dahin hatte ich Magie vor allem als etwas Faszinierendes betrachtet. Doch an jenem Tag sah ich, dass sie nicht nur Wissen und Macht bedeuten musste. In Verbindung mit einer Klinge konnte sie etwas bewirken, das weit über das hinausging, was ich mir bis dahin vorgestellt hatte.
 
