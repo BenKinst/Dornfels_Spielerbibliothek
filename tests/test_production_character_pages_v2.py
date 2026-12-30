@@ -723,7 +723,7 @@ class ProductionCharacterPageTests(unittest.TestCase):
             with self.subTest(character=slug):
                 self.assertTrue(image_path.is_file(), f"Profilbild fehlt: {image_path}")
                 self.assertNotIn("portraitAlt", details)
-                self.assertIn('image.alt = "Berufsillustration: " + characterLabel;', (ROOT / "assets" / "character-profile-renderer.js").read_text(encoding="utf-8"))
+                self.assertIn('("Berufsillustration: " + characterLabel)', (ROOT / "assets" / "character-profile-renderer.js").read_text(encoding="utf-8"))
 
 
 
