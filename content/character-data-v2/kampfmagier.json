@@ -2,8 +2,7 @@
   "schemaVersion": 2,
   "publicationMarker": "dornfels-profile: freigegeben",
   "profile": {
-    "id": "kampfmagier",
-    "name": "Der Kampfmagier"
+    "id": "kampfmagier"
   },
   "sourceData": {
     "source": "02_Charaktere/10.01_Landbewohner_Kampfmagier.md",
