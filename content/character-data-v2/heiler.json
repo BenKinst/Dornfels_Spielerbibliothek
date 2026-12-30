@@ -4,8 +4,7 @@
   "profile": {
     "id": "heiler",
     "name": "Der Heiler",
-    "portrait": "../../assets/Heiler_Beruf.jpg",
-    "portraitAlt": "Berufsillustration des Heilers"
+    "portrait": "../../assets/Heiler_Beruf.jpg"
   },
   "sourceData": {
     "source": "02_Charaktere/01.01_Peredhil_Heiler.md",
