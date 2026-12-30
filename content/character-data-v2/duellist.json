@@ -4,8 +4,7 @@
   "profile": {
     "id": "duellist",
     "name": "Der Duellist",
-    "portrait": "../../assets/Duellist_Beruf.jpg",
-    "portraitAlt": "Berufsillustration des Duellisten"
+    "portrait": "../../assets/Duellist_Beruf.jpg"
   },
   "sourceData": {
     "source": "02_Charaktere/06.01_Landbewohner_Duellist.md",
