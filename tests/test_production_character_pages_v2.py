@@ -47,8 +47,8 @@ class ProductionCharacterPageTests(unittest.TestCase):
 
         self.assertIn('data-profile-root', central_page)
         self.assertIn('data-profile-content', central_page)
-        self.assertIn('<h1>Geschichten am Lagerfeuer</h1>', central_page)
-        self.assertNotIn('data-profile-title', central_page)
+        self.assertIn('<h1 data-profile-title>Charakterprofil</h1>', central_page)
+        self.assertIn('if (title) title.textContent = characterLabel;', renderer)
         self.assertNotIn('data-profile-subtitle', central_page)
         self.assertNotIn('data-profile-subtitle', renderer)
         self.assertNotIn('profile.people', renderer)
@@ -717,7 +717,8 @@ class ProductionCharacterPageTests(unittest.TestCase):
             image_path = (ROOT / "content" / "character-data-v2" / details["portrait"]).resolve()
             with self.subTest(character=slug):
                 self.assertTrue(image_path.is_file(), f"Profilbild fehlt: {image_path}")
-                self.assertTrue(details.get("portraitAlt", "").strip(), "Profilbild benötigt Alternativtext")
+                self.assertNotIn("portraitAlt", details)
+                self.assertIn('image.alt = "Berufsillustration: " + characterLabel;', (ROOT / "assets" / "character-profile-renderer.js").read_text(encoding="utf-8"))
 
 
 
