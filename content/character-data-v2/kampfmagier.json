@@ -3,7 +3,8 @@
   "publicationMarker": "dornfels-profile: freigegeben",
   "profile": {
     "id": "kampfmagier",
-    "name": "Der Kampfmagier"
+    "name": "Der Kampfmagier",
+    "portrait": "../../assets/Kampfmagier_Beruf.jpg"
   },
   "sourceData": {
     "source": "02_Charaktere/10.01_Landbewohner_Kampfmagier.md",
