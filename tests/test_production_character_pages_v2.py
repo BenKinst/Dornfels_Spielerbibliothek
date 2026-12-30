@@ -68,6 +68,9 @@ class ProductionCharacterPageTests(unittest.TestCase):
                 self.assertEqual(2, profile.get("schemaVersion"))
                 self.assertEqual("dornfels-profile: freigegeben", profile.get("publicationMarker"))
                 self.assertEqual(slug, profile.get("profile", {}).get("id"))
+                self.assertTrue(set(profile["profile"]).issubset({"id", "portrait"}))
+                self.assertNotIn("name", profile["profile"])
+                self.assertNotIn("title", profile["profile"])
                 self.assertEqual(15, len(profile.get("sourceData", {}).get("tables", [])))
                 # Charakterdaten sind eigenständig. Eine HGG-Markdown-Datei ist
                 # weder Voraussetzung für das JSON-Profil noch für dessen Prüfung.
@@ -110,6 +113,8 @@ class ProductionCharacterPageTests(unittest.TestCase):
     def test_all_published_profiles_are_marked_released_after_complete_sync(self):
         schema = json.loads((ROOT / "schemas" / "character-profile-v2.schema.json").read_text(encoding="utf-8"))
         self.assertIn("publicationMarker", schema["required"])
+        self.assertEqual(["id"], schema["$defs"]["profile"]["required"])
+        self.assertEqual({"id", "portrait"}, set(schema["$defs"]["profile"]["properties"]))
         self.assertIn("tooltips", schema["properties"])
         self.assertEqual(
             ["dornfels-profile: nicht-freigegeben", "dornfels-profile: freigegeben"],
