@@ -4,8 +4,7 @@
   "profile": {
     "id": "waldlaeufer",
     "name": "Der Waldläufer",
-    "portrait": "../../assets/Waldläufer_Beruf.jpg",
-    "portraitAlt": "Berufsillustration des Waldläufers"
+    "portrait": "../../assets/Waldläufer_Beruf.jpg"
   },
   "sourceData": {
     "source": "02_Charaktere/05.01_Silvan_Waldläufer.md",
