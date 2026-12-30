@@ -4,11 +4,7 @@
   "profile": {
     "id": "druide",
     "name": "Der Druide",
-    "title": "Der Druide",
-    "people": "Landbewohner",
-    "profession": "Druide",
-    "portrait": "../../assets/Druide_Beruf.jpg",
-    "portraitAlt": "Berufsillustration des Druiden"
+    "portrait": "../../assets/Druide_Beruf.jpg"
   },
   "sourceData": {
     "source": "02_Charaktere/07.01_Landbewohner_Druide.md",
@@ -250,138 +246,192 @@
         "headers": [
           "Fertigkeitsgruppe",
           "Fertigkeit",
-          "Grundwert"
+          "Grundwert",
+          "Berufs-/Rassenbonus",
+          "Individuelle Steigerungen"
         ],
         "rows": [
           {
             "Fertigkeitsgruppe": "Beweglichkeit",
             "Fertigkeit": "Boot",
-            "Grundwert": "20"
+            "Grundwert": "20",
+            "Berufs-/Rassenbonus": "0",
+            "Individuelle Steigerungen": "0"
           },
           {
             "Fertigkeitsgruppe": "Beweglichkeit",
             "Fertigkeit": "Klettern",
-            "Grundwert": "25"
+            "Grundwert": "25",
+            "Berufs-/Rassenbonus": "0",
+            "Individuelle Steigerungen": "0"
           },
           {
             "Fertigkeitsgruppe": "Beweglichkeit",
             "Fertigkeit": "Springen",
-            "Grundwert": "20"
+            "Grundwert": "20",
+            "Berufs-/Rassenbonus": "0",
+            "Individuelle Steigerungen": "0"
           },
           {
             "Fertigkeitsgruppe": "Beweglichkeit",
             "Fertigkeit": "Reiten",
-            "Grundwert": "25"
+            "Grundwert": "25",
+            "Berufs-/Rassenbonus": "0",
+            "Individuelle Steigerungen": "0"
           },
           {
             "Fertigkeitsgruppe": "Beweglichkeit",
             "Fertigkeit": "Schwimmen",
-            "Grundwert": "15"
+            "Grundwert": "15",
+            "Berufs-/Rassenbonus": "0",
+            "Individuelle Steigerungen": "0"
           },
           {
             "Fertigkeitsgruppe": "Beweglichkeit",
             "Fertigkeit": "Werfen",
-            "Grundwert": "20"
+            "Grundwert": "20",
+            "Berufs-/Rassenbonus": "0",
+            "Individuelle Steigerungen": "0"
           },
           {
             "Fertigkeitsgruppe": "Beweglichkeit",
             "Fertigkeit": "Verstecken",
-            "Grundwert": "15"
+            "Grundwert": "15",
+            "Berufs-/Rassenbonus": "0",
+            "Individuelle Steigerungen": "0"
           },
           {
             "Fertigkeitsgruppe": "Beweglichkeit",
             "Fertigkeit": "Schleichen",
-            "Grundwert": "15"
+            "Grundwert": "15",
+            "Berufs-/Rassenbonus": "0",
+            "Individuelle Steigerungen": "0"
           },
           {
             "Fertigkeitsgruppe": "Wissen",
             "Fertigkeit": "Pflanzen",
-            "Grundwert": "50"
+            "Grundwert": "50",
+            "Berufs-/Rassenbonus": "0",
+            "Individuelle Steigerungen": "0"
           },
           {
             "Fertigkeitsgruppe": "Wissen",
             "Fertigkeit": "Tier",
-            "Grundwert": "30"
+            "Grundwert": "30",
+            "Berufs-/Rassenbonus": "0",
+            "Individuelle Steigerungen": "0"
           },
           {
             "Fertigkeitsgruppe": "Wissen",
             "Fertigkeit": "Menschen",
-            "Grundwert": "5"
+            "Grundwert": "5",
+            "Berufs-/Rassenbonus": "0",
+            "Individuelle Steigerungen": "0"
           },
           {
             "Fertigkeitsgruppe": "Wissen",
             "Fertigkeit": "Welt",
-            "Grundwert": "5"
+            "Grundwert": "5",
+            "Berufs-/Rassenbonus": "0",
+            "Individuelle Steigerungen": "0"
           },
           {
             "Fertigkeitsgruppe": "Wissen",
             "Fertigkeit": "Handwerk",
-            "Grundwert": "40"
+            "Grundwert": "40",
+            "Berufs-/Rassenbonus": "0",
+            "Individuelle Steigerungen": "0"
           },
           {
             "Fertigkeitsgruppe": "Wissen",
             "Fertigkeit": "Erste Hilfe",
-            "Grundwert": "20"
+            "Grundwert": "20",
+            "Berufs-/Rassenbonus": "0",
+            "Individuelle Steigerungen": "0"
           },
           {
             "Fertigkeitsgruppe": "Beeinflussung",
             "Fertigkeit": "Stehlen",
-            "Grundwert": "5"
+            "Grundwert": "5",
+            "Berufs-/Rassenbonus": "0",
+            "Individuelle Steigerungen": "0"
           },
           {
             "Fertigkeitsgruppe": "Beeinflussung",
             "Fertigkeit": "Spielen",
-            "Grundwert": "15"
+            "Grundwert": "15",
+            "Berufs-/Rassenbonus": "0",
+            "Individuelle Steigerungen": "0"
           },
           {
             "Fertigkeitsgruppe": "Beeinflussung",
             "Fertigkeit": "Überreden",
-            "Grundwert": "10"
+            "Grundwert": "10",
+            "Berufs-/Rassenbonus": "0",
+            "Individuelle Steigerungen": "0"
           },
           {
             "Fertigkeitsgruppe": "Beeinflussung",
             "Fertigkeit": "Lügen",
-            "Grundwert": "5"
+            "Grundwert": "5",
+            "Berufs-/Rassenbonus": "0",
+            "Individuelle Steigerungen": "0"
           },
           {
             "Fertigkeitsgruppe": "Beeinflussung",
             "Fertigkeit": "Lehren",
-            "Grundwert": "10"
+            "Grundwert": "10",
+            "Berufs-/Rassenbonus": "0",
+            "Individuelle Steigerungen": "0"
           },
           {
             "Fertigkeitsgruppe": "Beeinflussung",
             "Fertigkeit": "Schätzen",
-            "Grundwert": "10"
+            "Grundwert": "10",
+            "Berufs-/Rassenbonus": "0",
+            "Individuelle Steigerungen": "0"
           },
           {
             "Fertigkeitsgruppe": "Wahrnehmung",
             "Fertigkeit": "Hören",
-            "Grundwert": "20"
+            "Grundwert": "20",
+            "Berufs-/Rassenbonus": "0",
+            "Individuelle Steigerungen": "0"
           },
           {
             "Fertigkeitsgruppe": "Wahrnehmung",
             "Fertigkeit": "Riechen",
-            "Grundwert": "20"
+            "Grundwert": "20",
+            "Berufs-/Rassenbonus": "0",
+            "Individuelle Steigerungen": "0"
           },
           {
             "Fertigkeitsgruppe": "Wahrnehmung",
             "Fertigkeit": "Spähen",
-            "Grundwert": "20"
+            "Grundwert": "20",
+            "Berufs-/Rassenbonus": "0",
+            "Individuelle Steigerungen": "0"
           },
           {
             "Fertigkeitsgruppe": "Wahrnehmung",
             "Fertigkeit": "Geschmack",
-            "Grundwert": "20"
+            "Grundwert": "20",
+            "Berufs-/Rassenbonus": "0",
+            "Individuelle Steigerungen": "0"
           },
           {
             "Fertigkeitsgruppe": "Wahrnehmung",
             "Fertigkeit": "Spurenlesen",
-            "Grundwert": "20"
+            "Grundwert": "20",
+            "Berufs-/Rassenbonus": "0",
+            "Individuelle Steigerungen": "0"
           },
           {
             "Fertigkeitsgruppe": "Wahrnehmung",
             "Fertigkeit": "Orientierung",
-            "Grundwert": "20"
+            "Grundwert": "20",
+            "Berufs-/Rassenbonus": "0",
+            "Individuelle Steigerungen": "0"
           }
         ]
       },
