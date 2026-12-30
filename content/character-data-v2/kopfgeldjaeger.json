@@ -3,12 +3,7 @@
   "publicationMarker": "dornfels-profile: freigegeben",
   "profile": {
     "id": "kopfgeldjaeger",
-    "name": "Der Kopfgeldjäger",
-    "title": "Der Kopfgeldjäger",
-    "people": "Zwerg",
-    "profession": "Kopfgeldjäger",
-    "portrait": "../../assets/Kopfgeldjäger_Beruf.jpg",
-    "portraitAlt": "Berufsillustration des Kopfgeldjägers"
+    "portrait": "../../assets/Kopfgeldjäger_Beruf.jpg"
   },
   "sourceData": {
     "source": "02_Charaktere/03.01_Zwerg_Kopfgeldjäger.md",
