@@ -75,15 +75,15 @@
             "Eigenschaft": "Stärke",
             "Grundwert": "14",
             "Weitere Boni": "+2 Natürlicher Athlet",
-            "Weitere Mali": "",
+            "Weitere Mali": "0",
             "Belastungsmalus": "0",
             "Behinderungsmalus": "0"
           },
           {
             "Eigenschaft": "Ausdauer",
             "Grundwert": "11",
-            "Weitere Boni": "",
-            "Weitere Mali": "",
+            "Weitere Boni": "0",
+            "Weitere Mali": "0",
             "Belastungsmalus": "0",
             "Behinderungsmalus": "0"
           },
@@ -91,15 +91,15 @@
             "Eigenschaft": "Geschick/ Gewandtheit",
             "Grundwert": "15",
             "Weitere Boni": "+1 Natürlicher Athlet",
-            "Weitere Mali": "",
+            "Weitere Mali": "0",
             "Belastungsmalus": "0",
             "Behinderungsmalus": "0"
           },
           {
             "Eigenschaft": "Intelligenz",
             "Grundwert": "15",
-            "Weitere Boni": "",
-            "Weitere Mali": "",
+            "Weitere Boni": "0",
+            "Weitere Mali": "0",
             "Belastungsmalus": "0",
             "Behinderungsmalus": "0"
           },
@@ -107,23 +107,23 @@
             "Eigenschaft": "Intuition",
             "Grundwert": "15",
             "Weitere Boni": "+1 Sensitiv",
-            "Weitere Mali": "",
+            "Weitere Mali": "0",
             "Belastungsmalus": "0",
             "Behinderungsmalus": "0"
           },
           {
             "Eigenschaft": "Erscheinung",
             "Grundwert": "9",
-            "Weitere Boni": "",
-            "Weitere Mali": "",
+            "Weitere Boni": "0",
+            "Weitere Mali": "0",
             "Belastungsmalus": "0",
             "Behinderungsmalus": "0"
           },
           {
             "Eigenschaft": "Größe",
             "Grundwert": "15",
-            "Weitere Boni": "",
-            "Weitere Mali": "",
+            "Weitere Boni": "0",
+            "Weitere Mali": "0",
             "Belastungsmalus": "0",
             "Behinderungsmalus": "0"
           },
@@ -131,7 +131,7 @@
             "Eigenschaft": "Reaktion",
             "Grundwert": "15",
             "Weitere Boni": "+2 Schnell wie der Blitz",
-            "Weitere Mali": "",
+            "Weitere Mali": "0",
             "Belastungsmalus": "0",
             "Behinderungsmalus": "0"
           },
@@ -139,31 +139,31 @@
             "Eigenschaft": "Initiative",
             "Grundwert": "1W6+18",
             "Weitere Boni": "+1W6 Blitzreaktion",
-            "Weitere Mali": "",
+            "Weitere Mali": "0",
             "Belastungsmalus": "0",
             "Behinderungsmalus": "0"
           },
           {
             "Eigenschaft": "Ausweichen",
             "Grundwert": "9",
-            "Weitere Boni": "",
-            "Weitere Mali": "",
+            "Weitere Boni": "0",
+            "Weitere Mali": "0",
             "Belastungsmalus": "0",
             "Behinderungsmalus": "0"
           },
           {
             "Eigenschaft": "Bewegungsreichweite",
             "Grundwert": "128,04 m/min; 21,34 m/KR (128,04 m/min; 21,34 m/KR)",
-            "Weitere Boni": "",
-            "Weitere Mali": "",
+            "Weitere Boni": "0",
+            "Weitere Mali": "0",
             "Belastungsmalus": "0",
             "Behinderungsmalus": "0"
           },
           {
             "Eigenschaft": "Tragkraft",
             "Grundwert": "48",
-            "Weitere Boni": "",
-            "Weitere Mali": "",
+            "Weitere Boni": "0",
+            "Weitere Mali": "0",
             "Belastungsmalus": "0",
             "Behinderungsmalus": "0"
           }
@@ -207,7 +207,7 @@
             "Fertigkeitsgruppe": "Beweglichkeit",
             "Gruppenbonus": "+4",
             "Weitere Boni": "+2 Kampfmagier",
-            "Weitere Mali": "",
+            "Weitere Mali": "0",
             "Belastungsmalus": "0",
             "Behinderungsmalus": "0"
           },
@@ -215,14 +215,14 @@
             "Fertigkeitsgruppe": "Wissen",
             "Gruppenbonus": "+5",
             "Weitere Boni": "+2 Kampfmagier",
-            "Weitere Mali": "",
+            "Weitere Mali": "0",
             "Belastungsmalus": "0",
             "Behinderungsmalus": "0"
           },
           {
             "Fertigkeitsgruppe": "Beeinflussung",
             "Gruppenbonus": "+3",
-            "Weitere Boni": "",
+            "Weitere Boni": "0",
             "Weitere Mali": "−5 Unauffällig",
             "Belastungsmalus": "0",
             "Behinderungsmalus": "0"
@@ -230,8 +230,8 @@
           {
             "Fertigkeitsgruppe": "Wahrnehmung",
             "Gruppenbonus": "+3",
-            "Weitere Boni": "",
-            "Weitere Mali": "",
+            "Weitere Boni": "0",
+            "Weitere Mali": "0",
             "Belastungsmalus": "0",
             "Behinderungsmalus": "0"
           }
