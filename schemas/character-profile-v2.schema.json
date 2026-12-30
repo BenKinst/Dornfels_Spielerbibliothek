@@ -35,32 +35,16 @@
       "type": "object",
       "additionalProperties": false,
       "required": [
-        "id",
-        "name"
+        "id"
       ],
       "properties": {
         "id": {
           "type": "string",
           "minLength": 1
         },
-        "name": {
+        "portrait": {
           "type": "string",
           "minLength": 1
-        },
-        "title": {
-          "type": "string"
-        },
-        "people": {
-          "type": "string"
-        },
-        "profession": {
-          "type": "string"
-        },
-        "portrait": {
-          "type": "string"
-        },
-        "portraitAlt": {
-          "type": "string"
         }
       }
     },
