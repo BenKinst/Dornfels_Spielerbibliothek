@@ -4,8 +4,7 @@
   "profile": {
     "id": "krieger",
     "name": "Der Krieger",
-    "portrait": "../../assets/Krieger_Beruf.jpg",
-    "portraitAlt": "Berufsillustration des Kriegers"
+    "portrait": "../../assets/Krieger_Beruf.jpg"
   },
   "sourceData": {
     "source": "02_Charaktere/08.01_Zwerg_Krieger.md",
