@@ -1,6 +1,6 @@
 <!-- dornfels-story: freigegeben -->
 
-<!-- dornfels-story: automatisch-generiert output-sha256=dd077a1f64afb71ddee2867993e2a8e20e33ac3200685f990632047ff54253e2 -->
+<!-- dornfels-story: automatisch-generiert output-sha256=90e29447327206badd5b7a1f2d67826e291749e73c00d2312b4e25b21bed29e2 -->
 
 ## Zwischen Stahl und Magie
 
@@ -20,14 +20,14 @@ Seitdem ließ mich dieser Gedanke nicht mehr los.
 
 In den sieben Jahren seit meiner Kindheit hat sich vieles verändert. Was damals mit Bewunderung und einem festen Wunsch begann, wurde nach und nach zu meinem eigenen Weg. Ich wollte die Magie erlernen, doch ebenso wenig wollte ich mich darauf beschränken. Ich hatte gesehen, dass es Augenblicke gibt, in denen man Magie nicht aus sicherer Entfernung wirken kann. Manchmal muss man selbst vorangehen, den Gefahren standhalten und bereit sein, die eigene Klinge zu ziehen.
 
-So begann ich, beide Wege miteinander zu verbinden. Es war nicht immer einfach. Magie verlangt Geduld, Konzentration und ein Verständnis für Dinge, die sich nicht allein mit Kraft begreifen lassen. Der Umgang mit dem Schwert wiederum fordert Übung, Körperbeherrschung und die Bereitschaft, sich unmittelbar einer Gefahr auszusetzen. Beides für sich zu meistern, wäre schon Herausforderung genug gewesen. Beides miteinander zu verbinden, verlangte mir einiges ab.
+So begann ich, beide Wege miteinander zu verbinden. Es war nicht immer einfach. Magie verlangt Geduld, Konzentration und ein Verständnis für Dinge, die sich nicht allein mit Kraft begreifen lassen. Der bewaffnete Kampf wiederum fordert Übung, Körperbeherrschung und die Bereitschaft, sich unmittelbar einer Gefahr auszusetzen. Beides für sich zu meistern, wäre schon Herausforderung genug gewesen. Beides miteinander zu verbinden, verlangte mir einiges ab.
 
 Mit der Zeit wurde mir jedoch klar, dass ich mich nicht für eine der beiden Seiten entscheiden musste. Meine Magie sollte meine kämpferischen Fähigkeiten ergänzen, nicht ersetzen. Und meine Klinge sollte nicht bloß eine Waffe sein, sondern ein Teil dessen, was ich mit meiner Magie erreichen wollte.
 
-Heute trage ich ein Schwert, das durch meinen Zauber dauerhaft an mich gebunden ist. Es ist mehr als ein gewöhnliches Stück Stahl geworden. Mit ihm kann ich meine Magie unmittelbar in den Kampf einbringen, es stärken und seine Möglichkeiten erweitern.
+Heute führe ich eine Waffe, die durch meinen Zauber dauerhaft an mich gebunden ist. Sie ist mehr als ein gewöhnliches Stück Stahl geworden. Mit ihr kann ich meine Magie unmittelbar in den Kampf einbringen, sie stärken und ihre Möglichkeiten erweitern.
 
-Ich weiß, dass ich noch viel zu lernen habe. Ein Schwert macht niemanden unbesiegbar, und Magie kann nicht jede Gefahr bannen. Vielleicht ist gerade das eine der wichtigsten Lektionen, die ich auf meinem bisherigen Weg gelernt habe: Es kommt nicht darauf an, möglichst viel Macht zu besitzen, sondern im richtigen Augenblick das Richtige damit zu tun.
+Ich weiß, dass ich noch viel zu lernen habe. Auch eine Waffe macht niemanden unbesiegbar, und Magie kann nicht jede Gefahr bannen. Vielleicht ist gerade das eine der wichtigsten Lektionen, die ich auf meinem bisherigen Weg gelernt habe: Es kommt nicht darauf an, möglichst viel Macht zu besitzen, sondern im richtigen Augenblick das Richtige damit zu tun.
 
-Manchmal frage ich mich, ob ich jemals so handeln werde wie jener Mensch, dem ich mein Leben verdanke. Sein Gesicht werde ich nicht vergessen. Vielleicht ist es vermessen, seinen Weg gehen zu wollen. Doch sollte eines Tages jemand vor einer Gefahr stehen, der er allein nicht gewachsen ist, dann soll er in mir nicht erst einen Magier oder einen Schwertkämpfer erkennen müssen.
+Manchmal frage ich mich, ob ich jemals so handeln werde wie jener Mensch, dem ich mein Leben verdanke. Sein Gesicht werde ich nicht vergessen. Vielleicht ist es vermessen, seinen Weg gehen zu wollen. Doch sollte eines Tages jemand vor einer Gefahr stehen, der er allein nicht gewachsen ist, dann soll er in mir nicht erst einen Magier oder einen Kämpfer erkennen müssen.
 
 **Nur jemanden, der bleibt.**
