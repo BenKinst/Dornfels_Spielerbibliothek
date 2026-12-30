@@ -108,9 +108,12 @@
   const validate = (d) => {
     if (!d || typeof d !== "object" || Array.isArray(d)) throw Error("Profildaten sind kein JSON-Objekt.");
     if (!d.profile || typeof d.profile !== "object") throw Error("Profilkopf fehlt.");
-    if (typeof d.profile.id !== "string" || !d.profile.id.trim()) throw Error("Profilkennung fehlt.");
-    if (d.schemaVersion === 1) return d;
+    if (d.schemaVersion === 1) {
+      if (typeof d.profile.name !== "string" || !d.profile.name.trim()) throw Error("Profilname fehlt.");
+      return d;
+    }
     if (d.schemaVersion !== 2) throw Error("Nicht unterstützte schemaVersion.");
+    if (typeof d.profile.id !== "string" || !d.profile.id.trim()) throw Error("Profilkennung fehlt.");
     if (!["dornfels-profile: nicht-freigegeben", PROFILE_RELEASE_MARKER].includes(d.publicationMarker)) {
       throw Error("Der Charakterdaten-Freigabemarker fehlt oder ist ungültig.");
     }
@@ -354,12 +357,12 @@
   function header(profile) {
     const title = document.querySelector("[data-profile-title]");
     const image = document.querySelector("[data-profile-image]");
-    const characterLabel = CHARACTER_LABELS[profile.id] || profile.id;
+    const characterLabel = profile.id ? (CHARACTER_LABELS[profile.id] || profile.id) : (profile.title || profile.name || "Charakterprofil");
     if (title) title.textContent = characterLabel;
     if (image) {
       if (profile.portrait) {
         image.src = new URL(profile.portrait, new URL(page.dataset.profileSrc, location.href)).href;
-        image.alt = "Berufsillustration: " + characterLabel; image.hidden = false;
+        image.alt = profile.portraitAlt || ("Berufsillustration: " + characterLabel); image.hidden = false;
       } else { image.hidden = true; image.removeAttribute("src"); image.alt = ""; }
     }
     document.title = characterLabel + " – Die Helden von Dornfels";
