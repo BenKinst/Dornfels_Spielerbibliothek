@@ -4,7 +4,8 @@
   "profile": {
     "id": "tierbaendiger",
     "name": "Der Tierbändiger",
-    "portrait": "../../assets/Tierbaendiger_Beruf.jpg"
+    "portrait": "../../assets/Tierbaendiger_Beruf.jpg",
+    "portraitAlt": "Berufsillustration des Tierbändigers"
   },
   "sourceData": {
     "source": "02_Charaktere/09.01_Landbewohner_Tierbändiger.md",
