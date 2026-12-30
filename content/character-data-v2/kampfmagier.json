@@ -489,16 +489,16 @@
         ],
         "rows": [
           {
-            "Waffe": "Breitschwert (Magierwaffe/Kriegerklinge)",
-            "Grund-A": "55 %",
-            "Grund-P": "43 %",
-            "Grundschaden": "1W+5",
+            "Waffe": "Hellebarde",
+            "Grund-A": "40 %",
+            "Grund-P": "30 %",
+            "Grundschaden": "1W+4",
             "Attributsbonus A/P": "+4 %",
             "Berufs-/Spezialbonus A/P": "",
             "Schadensbonus Attribut": "+1",
             "Schadensbonus Beruf/Spezial": "",
             "Zusätzliche A/P-Modifikatoren": "+1 % Verzaubern (A/P)",
-            "Belastung": "1,0"
+            "Belastung": "4,0"
           },
           {
             "Waffe": "Faustkampf",
