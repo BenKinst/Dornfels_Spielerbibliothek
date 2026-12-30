@@ -284,6 +284,54 @@
     {
       "id": "waffenpflege_6",
       "effect": "Waffe gegen Blut und Schmutz abweisend machen; Dauer: 1 Runde je Stufe."
+    },
+    {
+      "id": "kriegerklinge_1",
+      "effect": "Verzaubern: Verzaubert die Magierwaffe des Kampfmagiers zu seiner permanenten Kriegerklinge. Alle weiteren Sprüche dieser Liste wirken nur auf diese Waffe. Die Waffe erhält +1 je Stufe des Zaubernden auf Attacke und Parade. Für die Anpassung des Bonus an die aktuelle Stufe muss der Spruch erneut angewendet werden. Ist die alte Klinge zerstört, kann der Kampfmagier den Spruch auch ohne Magierwaffe eine Woche lang zweimal täglich anwenden, um eine neue Kriegerklinge herzustellen."
+    },
+    {
+      "id": "kriegerklinge_2",
+      "effect": "Lichtklinge: Die Kriegerklinge leuchtet für 10 Minuten je Stufe in der Stärke einer Fackel."
+    },
+    {
+      "id": "kriegerklinge_3",
+      "effect": "Klinge binden: Bindet die Kriegerklinge permanent an den Kampfmagier. Benutzt ein anderer die Klinge, erhält er −1 je Stufe des Kampfmagiers."
+    },
+    {
+      "id": "kriegerklinge_4",
+      "effect": "Klingenwurf: Die Waffe kann mit einer normalen Attacke 15 m + 1 m je Stärkepunkt weit geworfen werden."
+    },
+    {
+      "id": "kriegerklinge_5",
+      "effect": "Werkzeugsklinge: Für 1 Minute je Stufe spaltet die Magierwaffe Holz wie eine Axt, splittert Stein wie ein Hammer oder gräbt Erde wie eine Schaufel."
+    },
+    {
+      "id": "kriegerklinge_6",
+      "effect": "Spruchspeicher: Speichert einen Spruch auf der Kriegerklinge zur sofortigen Anwendung ohne Wurf. Der Wurf wird beim Speichern durchgeführt. Spruchspeicher kostet so viel wie der gespeicherte Spruch. Es kann nur ein Spruch gleichzeitig gespeichert werden."
+    },
+    {
+      "id": "schildwege_1",
+      "effect": "Schild: 1 Minute je Stufe; −25 % auf die Attacke eines Gegners (nur ein Gegner)."
+    },
+    {
+      "id": "schildwege_2",
+      "effect": "Verschwimmen: 1 Minute je Stufe; −10 % auf die Attacke des Gegners."
+    },
+    {
+      "id": "schildwege_3",
+      "effect": "Aura: 10 Minuten je Stufe; −10 auf die Attacke des Gegners."
+    },
+    {
+      "id": "schildwege_4",
+      "effect": "Schutzgebet I: 3 m Durchmesser; 5 % Gegenzauber gegen elementare Angriffe."
+    },
+    {
+      "id": "schildwege_5",
+      "effect": "Abwehr I: −50 auf einen Schuss."
+    },
+    {
+      "id": "schildwege_6",
+      "effect": "Luftwall: Konzentration; 3 × 3 × 0,3 m; −50 % auf alles."
     }
   ]
 }
