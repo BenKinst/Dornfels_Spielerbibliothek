@@ -67,7 +67,7 @@ jobs:
           if 'data-background-src="../../content/zauberer.md"' not in raw_html:
               raise SystemExit("Die Rohdaten-Testseite verweist nicht auf die zugehörige Hintergrundgeschichte.")
           raw_data = json.loads(raw_profile.read_text(encoding="utf-8"))
-          if raw_data.get("schemaVersion") != 2 or raw_data.get("profile", {}).get("name") != "Der Zauberer":
+          if raw_data.get("schemaVersion") != 2 or raw_data.get("profile", {}).get("id") != "zauberer":
               raise SystemExit("Die v2-Rohdatenquelle hat nicht die erwartete Grundstruktur.")
           source_data = raw_data.get("sourceData", {})
           if source_data.get("source") != "02_Charaktere/02.01_Stadtbewohner_Zauberer.md" or len(source_data.get("tables", [])) != 15:
