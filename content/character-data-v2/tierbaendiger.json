@@ -4,11 +4,7 @@
   "profile": {
     "id": "tierbaendiger",
     "name": "Der Tierbändiger",
-    "title": "Der Tierbändiger",
-    "people": "Landbewohner",
-    "profession": "Tierbändiger (Halbmagier)",
-    "portrait": "../../assets/Tierbaendiger_Beruf.jpg",
-    "portraitAlt": "Berufsillustration des Tierbändigers"
+    "portrait": "../../assets/Tierbaendiger_Beruf.jpg"
   },
   "sourceData": {
     "source": "02_Charaktere/09.01_Landbewohner_Tierbändiger.md",
