@@ -3,12 +3,7 @@
   "publicationMarker": "dornfels-profile: freigegeben",
   "profile": {
     "id": "zauberer",
-    "name": "Der Zauberer",
-    "title": "Der Zauberer",
-    "people": "Stadtbewohner",
-    "profession": "Zauberer (Elementarmagier)",
-    "portrait": "../../assets/Zauberer_Beruf.jpg",
-    "portraitAlt": "Berufsillustration des Zauberers"
+    "portrait": "../../assets/Zauberer_Beruf.jpg"
   },
   "sourceData": {
     "source": "02_Charaktere/02.01_Stadtbewohner_Zauberer.md",
