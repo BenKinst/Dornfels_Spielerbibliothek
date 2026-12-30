@@ -4,11 +4,7 @@
   "profile": {
     "id": "waldlaeufer",
     "name": "Der Waldläufer",
-    "title": "Der Waldläufer",
-    "people": "Silvan (Waldelben)",
-    "profession": "Waldläufer",
-    "portrait": "../../assets/Waldläufer_Beruf.jpg",
-    "portraitAlt": "Berufsillustration des Waldläufers"
+    "portrait": "../../assets/Waldläufer_Beruf.jpg"
   },
   "sourceData": {
     "source": "02_Charaktere/05.01_Silvan_Waldläufer.md",
