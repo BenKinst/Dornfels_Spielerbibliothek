@@ -108,7 +108,7 @@
   const validate = (d) => {
     if (!d || typeof d !== "object" || Array.isArray(d)) throw Error("Profildaten sind kein JSON-Objekt.");
     if (!d.profile || typeof d.profile !== "object") throw Error("Profilkopf fehlt.");
-    if (typeof d.profile.name !== "string" || !d.profile.name.trim()) throw Error("Profilname fehlt.");
+    if (typeof d.profile.id !== "string" || !d.profile.id.trim()) throw Error("Profilkennung fehlt.");
     if (d.schemaVersion === 1) return d;
     if (d.schemaVersion !== 2) throw Error("Nicht unterstützte schemaVersion.");
     if (!["dornfels-profile: nicht-freigegeben", PROFILE_RELEASE_MARKER].includes(d.publicationMarker)) {
@@ -354,14 +354,15 @@
   function header(profile) {
     const title = document.querySelector("[data-profile-title]");
     const image = document.querySelector("[data-profile-image]");
-    if (title) title.textContent = profile.title || profile.name || "Charakterprofil";
+    const characterLabel = CHARACTER_LABELS[profile.id] || profile.id;
+    if (title) title.textContent = characterLabel;
     if (image) {
       if (profile.portrait) {
         image.src = new URL(profile.portrait, new URL(page.dataset.profileSrc, location.href)).href;
-        image.alt = profile.portraitAlt || ""; image.hidden = false;
+        image.alt = "Berufsillustration: " + characterLabel; image.hidden = false;
       } else { image.hidden = true; image.removeAttribute("src"); image.alt = ""; }
     }
-    document.title = (profile.name || profile.title || "Charakterprofil") + " – Die Helden von Dornfels";
+    document.title = characterLabel + " – Die Helden von Dornfels";
   }
   function attributes(a) {
     window.__profileData = window.__profileData || {};
