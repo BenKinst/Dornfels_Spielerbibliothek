@@ -207,8 +207,8 @@
           {
             "Fertigkeitsgruppe": "Beweglichkeit",
             "Gruppenbonus": "+2",
-            "Weitere Boni": "Nicht vorhanden",
-            "Weitere Mali": "Nicht vorhanden",
+            "Weitere Boni": "0",
+            "Weitere Mali": "0",
             "Belastungsmalus": "0",
             "Behinderungsmalus": "0"
           },
@@ -216,23 +216,23 @@
             "Fertigkeitsgruppe": "Wissen",
             "Gruppenbonus": "+6",
             "Weitere Boni": "+3 (Magier-Berufsbonus)",
-            "Weitere Mali": "Nicht vorhanden",
+            "Weitere Mali": "0",
             "Belastungsmalus": "0",
             "Behinderungsmalus": "0"
           },
           {
             "Fertigkeitsgruppe": "Beeinflussung",
             "Gruppenbonus": "+5",
-            "Weitere Boni": "Nicht vorhanden",
-            "Weitere Mali": "Nicht vorhanden",
+            "Weitere Boni": "0",
+            "Weitere Mali": "0",
             "Belastungsmalus": "0",
             "Behinderungsmalus": "0"
           },
           {
             "Fertigkeitsgruppe": "Wahrnehmung",
             "Gruppenbonus": "+4",
-            "Weitere Boni": "Nicht vorhanden",
-            "Weitere Mali": "Nicht vorhanden",
+            "Weitere Boni": "0",
+            "Weitere Mali": "0",
             "Belastungsmalus": "0",
             "Behinderungsmalus": "0"
           }
