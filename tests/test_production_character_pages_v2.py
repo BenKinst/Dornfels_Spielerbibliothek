@@ -315,7 +315,7 @@ class ProductionCharacterPageTests(unittest.TestCase):
                 def numeric(value):
                     value = str(value).strip()
                     # Leere Zellen bedeuten keinen zusätzlichen Modifikator (also 0).
-                    if not value:
+                    if not value or value in {"–", "—", "-"}:
                         return 0.0
                     match = re.match(r"^([+\-−–]?\s*\d+(?:[.,]\d+)?)", value)
                     self.assertIsNotNone(match, f"Nichtnumerischer Gruppenmodifikator: {value!r}")
