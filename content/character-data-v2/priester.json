@@ -3,7 +3,8 @@
   "publicationMarker": "dornfels-profile: freigegeben",
   "profile": {
     "id": "priester",
-    "name": "Der Priester"
+    "name": "Der Priester",
+    "portrait": "../../assets/Priester_Beruf.jpg"
   },
   "sourceData": {
     "source": "02_Charaktere/12.01_Peredhil_Priester.md",
@@ -75,7 +76,7 @@
             "Eigenschaft": "Stärke",
             "Grundwert": "9",
             "Weitere Boni": "+2 (Natürlicher Athlet)",
-            "Weitere Mali": "–",
+            "Weitere Mali": "Nicht vorhanden",
             "Belastungsmalus": "0",
             "Behinderungsmalus": "0"
           },
@@ -83,7 +84,7 @@
             "Eigenschaft": "Ausdauer",
             "Grundwert": "10",
             "Weitere Boni": "+1 (Talent Ausdauer)",
-            "Weitere Mali": "–",
+            "Weitere Mali": "Nicht vorhanden",
             "Belastungsmalus": "0",
             "Behinderungsmalus": "0"
           },
@@ -91,15 +92,15 @@
             "Eigenschaft": "Geschick/ Gewandtheit",
             "Grundwert": "14",
             "Weitere Boni": "+1 (Natürlicher Athlet)",
-            "Weitere Mali": "–",
+            "Weitere Mali": "Nicht vorhanden",
             "Belastungsmalus": "0",
             "Behinderungsmalus": "0"
           },
           {
             "Eigenschaft": "Intelligenz",
             "Grundwert": "16",
-            "Weitere Boni": "–",
-            "Weitere Mali": "–",
+            "Weitere Boni": "Nicht vorhanden",
+            "Weitere Mali": "Nicht vorhanden",
             "Belastungsmalus": "0",
             "Behinderungsmalus": "0"
           },
@@ -107,65 +108,65 @@
             "Eigenschaft": "Intuition",
             "Grundwert": "16",
             "Weitere Boni": "+1 (Sensitiv)",
-            "Weitere Mali": "–",
+            "Weitere Mali": "Nicht vorhanden",
             "Belastungsmalus": "0",
             "Behinderungsmalus": "0"
           },
           {
             "Eigenschaft": "Erscheinung",
             "Grundwert": "16",
-            "Weitere Boni": "–",
-            "Weitere Mali": "–",
+            "Weitere Boni": "Nicht vorhanden",
+            "Weitere Mali": "Nicht vorhanden",
             "Belastungsmalus": "0",
             "Behinderungsmalus": "0"
           },
           {
             "Eigenschaft": "Größe",
             "Grundwert": "12",
-            "Weitere Boni": "–",
-            "Weitere Mali": "–",
-            "Belastungsmalus": "–",
-            "Behinderungsmalus": "–"
+            "Weitere Boni": "Nicht vorhanden",
+            "Weitere Mali": "Nicht vorhanden",
+            "Belastungsmalus": "Nicht vorhanden",
+            "Behinderungsmalus": "Nicht vorhanden"
           },
           {
             "Eigenschaft": "Reaktion",
             "Grundwert": "15",
-            "Weitere Boni": "–",
-            "Weitere Mali": "–",
-            "Belastungsmalus": "–",
-            "Behinderungsmalus": "–"
+            "Weitere Boni": "Nicht vorhanden",
+            "Weitere Mali": "Nicht vorhanden",
+            "Belastungsmalus": "Nicht vorhanden",
+            "Behinderungsmalus": "Nicht vorhanden"
           },
           {
             "Eigenschaft": "Initiative",
             "Grundwert": "1W6 + 16",
-            "Weitere Boni": "–",
-            "Weitere Mali": "–",
-            "Belastungsmalus": "–",
-            "Behinderungsmalus": "–"
+            "Weitere Boni": "Nicht vorhanden",
+            "Weitere Mali": "Nicht vorhanden",
+            "Belastungsmalus": "Nicht vorhanden",
+            "Behinderungsmalus": "Nicht vorhanden"
           },
           {
             "Eigenschaft": "Ausweichen",
             "Grundwert": "9",
-            "Weitere Boni": "–",
-            "Weitere Mali": "–",
-            "Belastungsmalus": "–",
-            "Behinderungsmalus": "–"
+            "Weitere Boni": "Nicht vorhanden",
+            "Weitere Mali": "Nicht vorhanden",
+            "Belastungsmalus": "Nicht vorhanden",
+            "Behinderungsmalus": "Nicht vorhanden"
           },
           {
             "Eigenschaft": "Bewegungsreichweite",
             "Grundwert": "118,80 m/min; 19,72 m/KR",
-            "Weitere Boni": "–",
-            "Weitere Mali": "–",
+            "Weitere Boni": "Nicht vorhanden",
+            "Weitere Mali": "Nicht vorhanden",
             "Belastungsmalus": "0",
             "Behinderungsmalus": "0"
           },
           {
             "Eigenschaft": "Tragkraft",
             "Grundwert": "33 (Belastung 14,76)",
-            "Weitere Boni": "–",
-            "Weitere Mali": "–",
-            "Belastungsmalus": "–",
-            "Behinderungsmalus": "–"
+            "Weitere Boni": "Nicht vorhanden",
+            "Weitere Mali": "Nicht vorhanden",
+            "Belastungsmalus": "Nicht vorhanden",
+            "Behinderungsmalus": "Nicht vorhanden"
           }
         ]
       },
@@ -206,8 +207,8 @@
           {
             "Fertigkeitsgruppe": "Beweglichkeit",
             "Gruppenbonus": "+2",
-            "Weitere Boni": "–",
-            "Weitere Mali": "–",
+            "Weitere Boni": "Nicht vorhanden",
+            "Weitere Mali": "Nicht vorhanden",
             "Belastungsmalus": "0",
             "Behinderungsmalus": "0"
           },
@@ -215,23 +216,23 @@
             "Fertigkeitsgruppe": "Wissen",
             "Gruppenbonus": "+6",
             "Weitere Boni": "+3 (Magier-Berufsbonus)",
-            "Weitere Mali": "–",
+            "Weitere Mali": "Nicht vorhanden",
             "Belastungsmalus": "0",
             "Behinderungsmalus": "0"
           },
           {
             "Fertigkeitsgruppe": "Beeinflussung",
             "Gruppenbonus": "+5",
-            "Weitere Boni": "–",
-            "Weitere Mali": "–",
+            "Weitere Boni": "Nicht vorhanden",
+            "Weitere Mali": "Nicht vorhanden",
             "Belastungsmalus": "0",
             "Behinderungsmalus": "0"
           },
           {
             "Fertigkeitsgruppe": "Wahrnehmung",
             "Gruppenbonus": "+4",
-            "Weitere Boni": "–",
-            "Weitere Mali": "–",
+            "Weitere Boni": "Nicht vorhanden",
+            "Weitere Mali": "Nicht vorhanden",
             "Belastungsmalus": "0",
             "Behinderungsmalus": "0"
           }
@@ -501,10 +502,10 @@
             "Grund-P": "45",
             "Grundschaden": "1W+4",
             "Attributsbonus A/P": "+1/+1",
-            "Berufs-/Spezialbonus A/P": "0",
-            "Schadensbonus Attribut": "–",
-            "Schadensbonus Beruf/Spezial": "–",
-            "Zusätzliche A/P-Modifikatoren": "–",
+            "Berufs-/Spezialbonus A/P": "Nicht vorhanden",
+            "Schadensbonus Attribut": "Nicht vorhanden",
+            "Schadensbonus Beruf/Spezial": "Nicht vorhanden",
+            "Zusätzliche A/P-Modifikatoren": "Nicht vorhanden",
             "Belastung": "1"
           },
           {
@@ -513,10 +514,10 @@
             "Grund-P": "5",
             "Grundschaden": "1W",
             "Attributsbonus A/P": "+1/+1",
-            "Berufs-/Spezialbonus A/P": "0",
-            "Schadensbonus Attribut": "–",
-            "Schadensbonus Beruf/Spezial": "–",
-            "Zusätzliche A/P-Modifikatoren": "–",
+            "Berufs-/Spezialbonus A/P": "Nicht vorhanden",
+            "Schadensbonus Attribut": "Nicht vorhanden",
+            "Schadensbonus Beruf/Spezial": "Nicht vorhanden",
+            "Zusätzliche A/P-Modifikatoren": "Nicht vorhanden",
             "Belastung": "0"
           }
         ]
