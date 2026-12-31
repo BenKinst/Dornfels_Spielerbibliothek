@@ -564,46 +564,46 @@
         ],
         "rows": [
           {
-            "Gegenstand": "Götterstatue",
+            "Gegenstand": "Rucksack, Leder-, 15 Stein",
             "Anzahl": "1",
-            "Belastung je Stück": "0,50",
-            "Gesamtbelastung": "0,50"
-          },
-          {
-            "Gegenstand": "Fackel",
-            "Anzahl": "4",
-            "Belastung je Stück": "0,10",
-            "Gesamtbelastung": "0,40"
-          },
-          {
-            "Gegenstand": "Seil, 15 Schritt",
-            "Anzahl": "15 m",
-            "Belastung je Stück": "0,10 je Schritt",
-            "Gesamtbelastung": "1,50"
-          },
-          {
-            "Gegenstand": "Proviant, 1 Person, 1 Tag",
-            "Anzahl": "7",
-            "Belastung je Stück": "1,00",
-            "Gesamtbelastung": "7,00"
+            "Belastung je Stück": "1,0",
+            "Gesamtbelastung": "1,0"
           },
           {
             "Gegenstand": "Wasserschlauch, leer",
             "Anzahl": "1",
-            "Belastung je Stück": "0,10",
-            "Gesamtbelastung": "0,10"
+            "Belastung je Stück": "0,1",
+            "Gesamtbelastung": "0,1"
           },
           {
             "Gegenstand": "Wasser (2 Tagesrationen)",
-            "Anzahl": "2 Tagesrationen",
-            "Belastung je Stück": "0,50",
-            "Gesamtbelastung": "1,00"
+            "Anzahl": "2",
+            "Belastung je Stück": "0,5",
+            "Gesamtbelastung": "1,0"
           },
           {
-            "Gegenstand": "Rucksack, Leder-, 15 Stein",
+            "Gegenstand": "Fackel",
+            "Anzahl": "4",
+            "Belastung je Stück": "0,1",
+            "Gesamtbelastung": "0,4"
+          },
+          {
+            "Gegenstand": "Seil, 15 Schritt",
             "Anzahl": "1",
-            "Belastung je Stück": "1,00",
-            "Gesamtbelastung": "1,00"
+            "Belastung je Stück": "1,5",
+            "Gesamtbelastung": "1,5"
+          },
+          {
+            "Gegenstand": "Proviant, 1 Person, 1 Tag",
+            "Anzahl": "7",
+            "Belastung je Stück": "1,0",
+            "Gesamtbelastung": "7,0"
+          },
+          {
+            "Gegenstand": "Götterstatue",
+            "Anzahl": "1",
+            "Belastung je Stück": "0,5",
+            "Gesamtbelastung": "0,5"
           }
         ]
       },
