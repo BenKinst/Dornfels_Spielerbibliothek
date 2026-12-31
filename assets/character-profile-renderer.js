@@ -823,7 +823,9 @@
           : "";
         const modifierFields = ["Weitere Boni", "Weitere Mali", "Belastungsmalus", "Behinderungsmalus"];
         const numericModifier = value => {
-          const match = String(value ?? "").trim().replace(/[−–]/g, "-").match(/^([+-]?\s*\d+(?:[.,]\d+)?)/);
+          const normalized = String(value ?? "").trim();
+          if (!normalized || ["–", "—", "-"].includes(normalized)) return 0;
+          const match = normalized.replace(/[−–]/g, "-").match(/^([+-]?\s*\d+(?:[.,]\d+)?)/);
           return match ? Number(match[1].replace(/\s+/g, "").replace(",", ".")) : NaN;
         };
         const modifierValues = modifierFields.map(field => numericModifier(modifier?.[field]));
