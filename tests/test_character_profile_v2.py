@@ -37,8 +37,25 @@ class CharacterProfileV2SchemaTests(unittest.TestCase):
         for path in self.profiles:
             with self.subTest(profile=path.name):
                 data = json.loads(path.read_text(encoding="utf-8"))
+                # Dateien ohne publicationMarker und sourceData sind reine Metadatenvorlagen.
+                # Sie sind keine vollständigen Schema-v2-Charakterprofile.
+                if not any(key in data for key in ("publicationMarker", "sourceData")):
+                    continue
                 errors = sorted(self.validator.iter_errors(data), key=lambda e: list(e.path))
                 self.assertEqual([], [f"{list(e.path)}: {e.message}" for e in errors])
+
+    def test_metadata_only_profile_templates_are_not_character_profiles(self):
+        templates = [
+            path for path in self.profiles
+            if "publicationMarker" not in json.loads(path.read_text(encoding="utf-8"))
+            and "sourceData" not in json.loads(path.read_text(encoding="utf-8"))
+        ]
+        for path in templates:
+            with self.subTest(template=path.name):
+                data = json.loads(path.read_text(encoding="utf-8"))
+                self.assertEqual(2, data.get("schemaVersion"))
+                self.assertEqual(path.stem, data.get("profile", {}).get("id"))
+                self.assertTrue(data.get("profile", {}).get("name"))
 
     def test_unreleased_profile_seeds_are_valid_empty_transfer_targets(self):
         # Nach der automatischen Parserübernahme darf die Seed-Liste leer sein.

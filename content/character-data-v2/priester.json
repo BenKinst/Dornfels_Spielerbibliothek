@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 2,
+  "profile": {
+    "id": "priester",
+    "name": "Der Priester",
+    "portrait": "../../assets/Priester_Beruf.jpg"
+  }
+}

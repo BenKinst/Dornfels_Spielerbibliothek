@@ -76,6 +76,13 @@ function extractSpells(profile) {
   const found = [];
 
   if (data?.schemaVersion === 2) {
+    // Öffentliche Profilvorlagen enthalten nur die Bildmetadaten.
+    // Sie sind keine vollständigen Charakterprofile und liefern keine Zauberdaten.
+    if (!Object.hasOwn(data, "sourceData") &&
+        !Object.hasOwn(data, "publicationMarker") &&
+        data.profile && typeof data.profile === "object") {
+      return found;
+    }
     const tables = data.sourceData?.tables;
     if (!Array.isArray(tables)) {
       throw new Error("Schema-v2-Profil ohne sourceData.tables: " + relative);

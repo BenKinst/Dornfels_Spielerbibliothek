@@ -73,6 +73,17 @@ try {
   writeJson(v2ProfileFile, v2Profile);
   const originalV2Text = fs.readFileSync(v2ProfileFile, "utf8");
 
+  // Eine reine öffentliche Profilvorlage enthält keine Zauber-Rohdaten.
+  // Sie muss beim Abgleich übersprungen werden, während vollständige v2-Profile geprüft bleiben.
+  writeJson(path.join(content, "character-data-v2", "priester.json"), {
+    schemaVersion: 2,
+    profile: {
+      id: "priester",
+      name: "Der Priester",
+      portrait: "../../assets/Priester_Beruf.jpg"
+    }
+  });
+
   let result = run();
   assert.equal(result.status, 0, result.stderr || result.stdout);
 
