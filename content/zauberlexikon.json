@@ -94,6 +94,34 @@
       "effect": "Konzentration; Reichweite: 30 m; Wirkungsdurchmesser: 3 m; senkt die Windgeschwindigkeit um 48 km/h."
     },
     {
+      "id": "heiliger_zorn_1",
+      "effect": "Entdeckt alle Feinde des Priesters und seines Gottes in 15 m Umkreis. Der Suchradius kann durch Konzentration bewegt werden. Dauer: 1 Minute je Stufe; Reichweite: 30 m je Stufe."
+    },
+    {
+      "id": "heiliger_zorn_2",
+      "effect": "Wie „Feinde entdecken“, wirkt jedoch auf Kreaturen der Dunkelheit (also böse Kreaturen)."
+    },
+    {
+      "id": "heiliger_zorn_3",
+      "effect": "Die nächste Attacke im Nah- oder Fernkampf erhält +15."
+    },
+    {
+      "id": "heiliger_zorn_4",
+      "effect": "Ruft eine leuchtende Säule aus Licht vom Himmel auf ein Ziel herab. Verursacht einen A-Holy-Spell-Critical; gegen Feinde des Priesters oder Kreaturen der Dunkelheit einen B-Critical."
+    },
+    {
+      "id": "heiliger_zorn_5",
+      "effect": "Der nächste Angriff gegen einen Feind oder eine Kreatur der Dunkelheit verursacht einen A-Holy-Weapon-Critical."
+    },
+    {
+      "id": "heiliger_zorn_6",
+      "effect": "Wie „Heiliger Angriff I“, die nächste Attacke im Nah- oder Fernkampf erhält jedoch +20."
+    },
+    {
+      "id": "heiliger_zorn_7",
+      "effect": "Ein Feind oder eine Kreatur der Dunkelheit erleidet 2W6 Schaden und −20 für 1 Runde je 5 Stufen."
+    },
+    {
       "id": "illusionen_1",
       "effect": "Geräusche machen."
     },
@@ -166,6 +194,30 @@
       "effect": "Ausweichen: +2 auf Ausweichen für 2 Runden."
     },
     {
+      "id": "kriegerklinge_1",
+      "effect": "Verzaubern: Verzaubert die Magierwaffe des Kampfmagiers zu seiner permanenten Kriegerklinge. Alle weiteren Sprüche dieser Liste wirken nur auf diese Waffe. Die Waffe erhält +1 je Stufe des Zaubernden auf Attacke und Parade. Für die Anpassung des Bonus an die aktuelle Stufe muss der Spruch erneut angewendet werden. Ist die alte Klinge zerstört, kann der Kampfmagier den Spruch auch ohne Magierwaffe eine Woche lang zweimal täglich anwenden, um eine neue Kriegerklinge herzustellen."
+    },
+    {
+      "id": "kriegerklinge_2",
+      "effect": "Lichtklinge: Die Kriegerklinge leuchtet für 10 Minuten je Stufe in der Stärke einer Fackel."
+    },
+    {
+      "id": "kriegerklinge_3",
+      "effect": "Klinge binden: Bindet die Kriegerklinge permanent an den Kampfmagier. Benutzt ein anderer die Klinge, erhält er −1 je Stufe des Kampfmagiers."
+    },
+    {
+      "id": "kriegerklinge_4",
+      "effect": "Klingenwurf: Die Waffe kann mit einer normalen Attacke 15 m + 1 m je Stärkepunkt weit geworfen werden."
+    },
+    {
+      "id": "kriegerklinge_5",
+      "effect": "Werkzeugsklinge: Für 1 Minute je Stufe spaltet die Magierwaffe Holz wie eine Axt, splittert Stein wie ein Hammer oder gräbt Erde wie eine Schaufel."
+    },
+    {
+      "id": "kriegerklinge_6",
+      "effect": "Spruchspeicher: Speichert einen Spruch auf der Kriegerklinge zur sofortigen Anwendung ohne Wurf. Der Wurf wird beim Speichern durchgeführt. Spruchspeicher kostet so viel wie der gespeicherte Spruch. Es kann nur ein Spruch gleichzeitig gespeichert werden."
+    },
+    {
       "id": "naturgestalt_1",
       "effect": "Tarnung: Der Zaubernde nimmt die Farbe eines berührten Objekts an und erhält +10 bis +50 auf Verstecken; Dauer: 1 Minute je Stufe."
     },
@@ -204,6 +256,30 @@
     {
       "id": "rituelle_reinigung_und_oberflaechenheilung_5",
       "effect": "Erleichtert Sucht 1: Eine Ausdauerprobe ist einmal in zwei Wochen statt einmal pro Woche erforderlich. Alternative Wirkung: Hitze- oder Kältewunden 2. Grades mit Trefferpunkten heilen."
+    },
+    {
+      "id": "schildwege_1",
+      "effect": "Schild: 1 Minute je Stufe; −25 % auf die Attacke eines Gegners (nur ein Gegner)."
+    },
+    {
+      "id": "schildwege_2",
+      "effect": "Verschwimmen: 1 Minute je Stufe; −10 % auf die Attacke des Gegners."
+    },
+    {
+      "id": "schildwege_3",
+      "effect": "Aura: 10 Minuten je Stufe; −10 auf die Attacke des Gegners."
+    },
+    {
+      "id": "schildwege_4",
+      "effect": "Schutzgebet I: 3 m Durchmesser; 5 % Gegenzauber gegen elementare Angriffe."
+    },
+    {
+      "id": "schildwege_5",
+      "effect": "Abwehr I: −50 auf einen Schuss."
+    },
+    {
+      "id": "schildwege_6",
+      "effect": "Luftwall: Konzentration; 3 × 3 × 0,3 m; −50 % auf alles."
     },
     {
       "id": "tiere_binden_3",
@@ -286,52 +362,36 @@
       "effect": "Waffe gegen Blut und Schmutz abweisend machen; Dauer: 1 Runde je Stufe."
     },
     {
-      "id": "kriegerklinge_1",
-      "effect": "Verzaubern: Verzaubert die Magierwaffe des Kampfmagiers zu seiner permanenten Kriegerklinge. Alle weiteren Sprüche dieser Liste wirken nur auf diese Waffe. Die Waffe erhält +1 je Stufe des Zaubernden auf Attacke und Parade. Für die Anpassung des Bonus an die aktuelle Stufe muss der Spruch erneut angewendet werden. Ist die alte Klinge zerstört, kann der Kampfmagier den Spruch auch ohne Magierwaffe eine Woche lang zweimal täglich anwenden, um eine neue Kriegerklinge herzustellen."
+      "id": "zeremonien_1",
+      "effect": "Zur Vorbereitung von Zeremonien: +10 auf Beeinflussung und Wissen. Dauer: 1 Minute je Stufe."
     },
     {
-      "id": "kriegerklinge_2",
-      "effect": "Lichtklinge: Die Kriegerklinge leuchtet für 10 Minuten je Stufe in der Stärke einer Fackel."
+      "id": "zeremonien_2",
+      "effect": "Weihe eines Gebäudes oder Ereignisses an Varda. Danach +5 auf alle Aktionen, die dem entsprechenden Valar gefallen."
     },
     {
-      "id": "kriegerklinge_3",
-      "effect": "Klinge binden: Bindet die Kriegerklinge permanent an den Kampfmagier. Benutzt ein anderer die Klinge, erhält er −1 je Stufe des Kampfmagiers."
+      "id": "zeremonien_3",
+      "effect": "Heiratszeremonie. Das Buch nennt keine weitere Wirkungsbeschreibung."
     },
     {
-      "id": "kriegerklinge_4",
-      "effect": "Klingenwurf: Die Waffe kann mit einer normalen Attacke 15 m + 1 m je Stärkepunkt weit geworfen werden."
+      "id": "zeremonien_4",
+      "effect": "Ein Gewand heiligen. Das Buch nennt keine weitere Wirkungsbeschreibung."
     },
     {
-      "id": "kriegerklinge_5",
-      "effect": "Werkzeugsklinge: Für 1 Minute je Stufe spaltet die Magierwaffe Holz wie eine Axt, splittert Stein wie ein Hammer oder gräbt Erde wie eine Schaufel."
+      "id": "zeremonien_5",
+      "effect": "Volljährigkeitszeremonie. Das Buch nennt keine weitere Wirkungsbeschreibung."
     },
     {
-      "id": "kriegerklinge_6",
-      "effect": "Spruchspeicher: Speichert einen Spruch auf der Kriegerklinge zur sofortigen Anwendung ohne Wurf. Der Wurf wird beim Speichern durchgeführt. Spruchspeicher kostet so viel wie der gespeicherte Spruch. Es kann nur ein Spruch gleichzeitig gespeichert werden."
+      "id": "zeremonien_6",
+      "effect": "Das heilige Gewand kann während der Spruchdauer nicht beschmutzt werden, erhält RS 3 und +10 auf alle Paraden. Dauer: 1 Minute je Stufe."
     },
     {
-      "id": "schildwege_1",
-      "effect": "Schild: 1 Minute je Stufe; −25 % auf die Attacke eines Gegners (nur ein Gegner)."
+      "id": "zeremonien_7",
+      "effect": "Der Zielperson wird eine für den entsprechenden Valar akzeptable und erfüllbare Aufgabe gestellt. Bei Nichterfüllung verliert sie 20 Ehre."
     },
     {
-      "id": "schildwege_2",
-      "effect": "Verschwimmen: 1 Minute je Stufe; −10 % auf die Attacke des Gegners."
-    },
-    {
-      "id": "schildwege_3",
-      "effect": "Aura: 10 Minuten je Stufe; −10 auf die Attacke des Gegners."
-    },
-    {
-      "id": "schildwege_4",
-      "effect": "Schutzgebet I: 3 m Durchmesser; 5 % Gegenzauber gegen elementare Angriffe."
-    },
-    {
-      "id": "schildwege_5",
-      "effect": "Abwehr I: −50 auf einen Schuss."
-    },
-    {
-      "id": "schildwege_6",
-      "effect": "Luftwall: Konzentration; 3 × 3 × 0,3 m; −50 % auf alles."
+      "id": "zeremonien_8",
+      "effect": "Erzeugt 0,5 Liter heiliges Wasser, das gegen Untote einen B-Holy-Spell-Critical verursacht."
     }
   ]
 }
